@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GitLog from '../components/GitLog.astro';
+import Disqus from '../components/Disqus.astro';
+import { getAllPostMetas, renderPost, type PostMeta } from '../lib/posts.ts';
+
+export async function getStaticPaths() {
+  const posts = getAllPostMetas();
+  return posts.map((post) => ({
+    params: { slug: post.routeSlug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: PostMeta;
+}
+
+const { post } = Astro.props;
+const rendered = await renderPost(post);
+---
+<BaseLayout
+  title={rendered.title}
+  description={rendered.summary || rendered.excerpt}
+  url={rendered.url}
+  layoutType={rendered.layout}
+  tocHtml={rendered.tocHtml}
+  robots={rendered.robots}
+  publishedDate={rendered.date}
+>
+  <Fragment set:html={rendered.html} />
+  {rendered.layout === 'post' && (
+    <>
+      <GitLog revisionData={rendered.revisionData} />
+      <Disqus url={rendered.url} enabled={rendered.comments} />
+    </>
+  )}
+</BaseLayout>

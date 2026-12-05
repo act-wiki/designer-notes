@@ -1,0 +1,40 @@
+---
+import { siteConfig } from '../config.ts';
+
+export interface Props {
+  url: string;
+  enabled?: boolean;
+}
+
+const { url, enabled = true } = Astro.props;
+const absoluteUrl = new URL(url, siteConfig.url).toString();
+const shortname = siteConfig.disqus.shortname;
+---
+{enabled && (
+  <>
+    <div class="comment-guide git-log">
+      <p class="comment-guide__title">~: 你的看法很重要！</p>
+      <p class="comment-guide__text">读完这篇文章，你有什么新的想法、疑问，或者不同观点吗？</p>
+      <p class="comment-guide__text">欢迎在下方评论区分享你的故事、经验或建议。</p>
+      <p class="comment-guide__text">不管是几句话，还是长篇分析，都能让更多人受益！</p>
+      <p class="comment-guide__signature">😊我会认真阅读每一条留言。</p>
+    </div>
+
+    <div id="disqus_thread"></div>
+    <script is:inline define:vars={{ absoluteUrl, shortname }}>
+      var disqus_config = function () {
+        this.page.url = absoluteUrl;
+        this.page.identifier = absoluteUrl;
+      };
+
+      window.addEventListener('load', function () {
+        var d = document, s = d.createElement('script');
+        s.src = 'https://' + shortname + '.disqus.com/embed.js';
+        s.async = true;
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments.</noscript>
+  </>
+)}

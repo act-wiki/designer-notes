@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config.ts';
+import { getPostMap, type PostMeta } from '../lib/posts.ts';
+
+const postMap = getPostMap();
+const sections = siteConfig.home.sections
+  .map((section) => ({
+    name: section.name,
+    items: section.posts
+      .map((relPath) => postMap.get(relPath))
+      .filter((post): post is PostMeta => Boolean(post)),
+  }))
+  .filter((section) => section.items.length > 0);
+---
+<BaseLayout title="/Home" url="/" layoutType="home">
+  <h1>设计者笔记</h1>
+  <p>想做游戏的初衷是『制造欢乐，传播感动』，将相关的记录和文章收录到了这里。</p>
+
+  {sections.map((section) => (
+    <ul class="home-index">
+      <p class="home-index__category">{section.name}</p>
+      {section.items.map((post) => (
+        <li>
+          [{post.date}]&nbsp;<a href={post.url}>{post.title}</a>
+          {post.pro && '⭐️'}
+        </li>
+      ))}
+    </ul>
+  ))}
+</BaseLayout>

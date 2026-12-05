@@ -1,0 +1,30 @@
+---
+import { siteConfig } from '../config.ts';
+import { detectGitHubRepo } from '../lib/git.ts';
+
+export interface Props {
+  hitsEnabled?: boolean;
+}
+
+const { hitsEnabled = siteConfig.hits.enabled === true } = Astro.props;
+const githubRepo = detectGitHubRepo();
+const currentYear = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <p class="site-footer__message">{siteConfig.footer}</p>
+  <div class="site-footer__badges">
+    {githubRepo && (
+      <img src={`https://img.shields.io/github/last-commit/${githubRepo}`} alt="Last commit" />
+    )}
+    {githubRepo === 'jskyzero/design.jskyzero.com' && (
+      <img
+        src="https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/jskyzero/2b7d19a42054b8eff6e4b9b228a80079/raw/clarity-stats.json"
+        alt="Clarity sessions"
+      />
+    )}
+    {hitsEnabled && <img id="hits-badge" alt="hits" style="display:none" />}
+    <img src="https://img.shields.io/badge/made with-♥-red" alt="Made with heart" />
+  </div>
+  <p class="site-footer__copyright">&copy; 2017-{currentYear} {siteConfig.title}. All rights reserved.</p>
+</footer>
+{hitsEnabled && <script is:inline src="/assets/js/hits.js" defer></script>}

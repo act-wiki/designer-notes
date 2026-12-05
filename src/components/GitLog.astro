@@ -1,0 +1,36 @@
+---
+import { siteConfig } from '../config.ts';
+import {
+  formatGitDateYearMonth,
+  formatGitDateYmd,
+  type PostRevisionData,
+} from '../lib/git.ts';
+
+export interface Props {
+  revisionData?: PostRevisionData;
+}
+
+const { revisionData } = Astro.props;
+const revisions = revisionData?.revisions ?? [];
+const summary = revisionData?.summary ?? null;
+
+const logLines = revisions
+  .map((rev) =>
+    rev.omitted
+      ? rev.message
+      : `${formatGitDateYmd(rev.date)} - ${rev.author ?? ''} - ${rev.message}`
+  )
+  .join('\n');
+
+const summaryText = summary
+  ? `（本文编写于${formatGitDateYearMonth(summary.createdAt)}，最后修改于${formatGitDateYearMonth(summary.updatedAt)}，共修改${summary.count}次。）`
+  : '';
+---
+{siteConfig.gitLog && (
+  <div class="git-log-window"><pre class="post-log post-content controls__inner git-log"><output>{`~: git log${logLines ? `\n${logLines}\n` : '\n'}`}{summaryText && <em>{summaryText}</em>}
+
+<img alt="Creative Commons License" src="/assets/img/CC.png" />
+
+This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 License</a>.
+</output></pre></div>
+)}

@@ -1,0 +1,74 @@
+name: 🚀 Astro 自动构建与部署 (GitHub Pages)
+
+on:
+  push:
+    branches: [ jekyll, main ]
+  pull_request:
+    branches: [ jekyll, main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 构建站点
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 获取完整历史，供 src/lib/git.ts 读取 git log --follow
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: 缓存响应式图片
+        uses: actions/cache@v4
+        with:
+          path: |
+            assets/generated/img
+            _data/responsive_images.json
+          key: responsive-images-v3-${{ runner.os }}-${{ hashFiles('scripts/generate-responsive-images.mjs', 'package.json', 'package-lock.json') }}-${{ hashFiles('assets/img/**/*') }}
+          restore-keys: |
+            responsive-images-v3-${{ runner.os }}-${{ hashFiles('scripts/generate-responsive-images.mjs', 'package.json', 'package-lock.json') }}-
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 生成响应式图片
+        run: npm run images
+
+      - name: 运行插件与配置回归校验
+        run: npm run verify
+
+      - name: 构建 Astro 站点
+        run: npm run build
+
+      - name: 上传 Pages 构建产物
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    name: 部署到 GitHub Pages
+    needs: build
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: 部署至 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

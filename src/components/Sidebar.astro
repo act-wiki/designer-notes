@@ -1,0 +1,55 @@
+---
+import { siteConfig } from '../config.ts';
+import { getPostMap, type PostMeta } from '../lib/posts.ts';
+
+export interface Props {
+  currentUrl: string;
+}
+
+const { currentUrl } = Astro.props;
+const postMap = getPostMap();
+const sections = siteConfig.home.sections
+  .map((section) => ({
+    name: section.name,
+    items: section.posts
+      .map((relPath) => postMap.get(relPath))
+      .filter((post): post is PostMeta => Boolean(post)),
+  }))
+  .filter((section) => section.items.length > 0);
+---
+<aside class="nav-sidebar sidebar" id="sidebar">
+  <button class="sidebar-close" type="button" aria-controls="sidebar" aria-expanded="true">×</button>
+
+  <!-- 搜索框 -->
+  <div class="sidebar-search">
+    <input type="text" id="search-input" aria-label="search" placeholder=" " />
+    <span class="sidebar-search__prompt" aria-hidden="true">search...</span>
+    <div id="search-results" class="search-results"></div>
+  </div>
+
+  <!-- 文章分类导航 -->
+  <nav class="sidebar-nav" aria-label="文章分类">
+    {sections.map((section) => (
+      <section class="sidebar-group">
+        <div class="sidebar-group-title">{section.name}</div>
+        <ul>
+          {section.items.map((post) => {
+            const isCurrent = currentUrl === post.url;
+            return (
+              <li class={isCurrent ? 'current' : undefined}>
+                <a
+                  href={post.url}
+                  class={isCurrent ? 'current' : undefined}
+                  aria-current={isCurrent ? 'page' : undefined}
+                >
+                  {post.title}
+                </a>
+                {post.pro && <span class="pro-star">⭐️</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </nav>
+</aside>

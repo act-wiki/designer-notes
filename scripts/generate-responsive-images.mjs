@@ -16,8 +16,8 @@ const pipelineHash = createHash('sha256')
   .update(JSON.stringify({ widths, webpOptions, versions: sharp.versions }))
   .digest('hex');
 const sourceExtensions = new Set(['.jpg', '.jpeg', '.png']);
-const contentExtensions = new Set(['.html', '.md', '.markdown']);
-const ignoredDirs = new Set(['.git', '_site', 'node_modules', 'vendor', 'assets/generated']);
+const contentExtensions = new Set(['.html', '.md', '.markdown', '.astro']);
+const ignoredDirs = new Set(['.git', '.astro', 'dist', '_site', 'node_modules', 'vendor', 'assets/generated']);
 
 async function pathExists(filePath) {
   try {

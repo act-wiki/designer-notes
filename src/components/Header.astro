@@ -1,0 +1,25 @@
+---
+import { siteConfig } from '../config.ts';
+---
+<header class="site-header">
+  <div class="site-menu menu">
+    <a class="site-logo" href="/">
+      <img
+        src="/assets/img/logo.2.png"
+        alt={siteConfig.title}
+        width="128"
+        height="128"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </a>
+    <button class="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <ul class="site-menu__items">
+      {siteConfig.nav.headerPages.map((item) => (
+        <li class="site-menu__item">
+          <a href={item.url}>{item.title}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>

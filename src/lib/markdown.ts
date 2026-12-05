@@ -1,0 +1,364 @@
+import { unified } from 'unified';
+import remarkParse from 'remark-parse';
+import remarkGfm from 'remark-gfm';
+import remarkRehype from 'remark-rehype';
+import rehypeRaw from 'rehype-raw';
+import rehypeSlug from 'rehype-slug';
+import rehypeStringify from 'rehype-stringify';
+import rehypeShiki from '@shikijs/rehype';
+import { visit } from 'unist-util-visit';
+import type { Element, Root } from 'hast';
+import { renderArbTable } from './arb.ts';
+import { detectGitHubRepo } from './git.ts';
+import { rehypeResponsiveImages } from './responsive-images.ts';
+import { rehypeSectionProcessor } from './section-processor.ts';
+import { siteConfig } from '../config.ts';
+
+export interface PostRef {
+  relPath: string;
+  title: string;
+  url: string;
+  date: string; // YYYY-MM-DD
+  pro?: boolean;
+}
+
+export interface RenderMarkdownOptions {
+  isPost: boolean;
+  enableSections?: boolean;
+  categories?: string[];
+  dateSlash?: string; // YYYY/MM/DD
+  frontmatter?: Record<string, unknown>;
+  postMap?: Map<string, PostRef>;
+  sourceDir?: string;
+}
+
+export interface RenderedMarkdown {
+  html: string;
+  tocHtml: string;
+  hasMermaid: boolean;
+}
+
+const inlineProcessor = unified()
+  .use(remarkParse)
+  .use(remarkGfm)
+  .use(remarkRehype, { allowDangerousHtml: true })
+  .use(rehypeRaw)
+  .use(rehypeStringify, { allowDangerousHtml: true });
+
+function renderInlineMarkdown(text: string): string {
+  const rendered = String(inlineProcessor.processSync(text.trim())).trim();
+  const unwrapped = rendered.match(/^<p>([\s\S]*)<\/p>$/);
+  return unwrapped ? unwrapped[1] : rendered;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderPostListHtml(
+  postPaths: string[],
+  titleText: string,
+  postMap: Map<string, PostRef>
+): string {
+  const items: string[] = [];
+  for (const relPath of postPaths) {
+    const post = postMap.get(relPath);
+    if (!post) continue;
+    const ym = post.date.slice(0, 7);
+    const star = post.pro ? '⭐️' : '';
+    items.push(
+      `    <li>\n      [${ym}] \n      <a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a>${star}\n    </li>`
+    );
+  }
+  return `<ul class="post-list">\n    <p class="post-list__title">${escapeHtml(titleText)}</p>\n${items.join('\n')}\n</ul>`;
+}
+
+function parseTableRow(line: string): string[] {
+  let trimmed = line.trim();
+  if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
+  if (trimmed.endsWith('|')) trimmed = trimmed.slice(0, -1);
+  return trimmed.split('|').map((c) => c.trim());
+}
+
+function isSeparatorRow(line: string): boolean {
+  return /^\s*\|?(?:\s*:?-+:?\s*\|)+\s*:?-*:?\s*\|?\s*$/.test(line) && line.includes('-');
+}
+
+function parseIalClasses(line: string): string[] | null {
+  const m = line.trim().match(/^\{:\s*([^}]+)\}$/);
+  if (!m) return null;
+  const classes: string[] = [];
+  for (const token of m[1].trim().split(/\s+/)) {
+    if (token.startsWith('.')) classes.push(token.slice(1));
+  }
+  return classes.length > 0 ? classes : null;
+}
+
+/**
+ * 兼容历史 Markdown 中的少量 Liquid 标签与 Kramdown 表格语法：
+ * - {% if site.github_repo == '...' %}...{% endif %}
+ * - {% mermaid %}...{% endmermaid %}
+ * - {% include arb.html filter="..." %}
+ * - {% for list in page.lists %} / {% include lists.html ... %}
+ * - Kramdown 无表头表格（|--|--| 开头或无分隔行）及紧跟表格的 {: .class}
+ */
+function preprocessMarkdown(
+  raw: string,
+  options: RenderMarkdownOptions
+): { markdown: string; hasMermaid: boolean } {
+  const sourceDir = options.sourceDir ?? process.cwd();
+  const githubRepo = detectGitHubRepo(sourceDir);
+  const fm = options.frontmatter ?? {};
+  const postMap = options.postMap ?? new Map<string, PostRef>();
+  let hasMermaid = false;
+
+  let text = raw.replace(/\r\n/g, '\n');
+
+  // 1. {% if site.github_repo == '...' %}...{% endif %}
+  text = text.replace(
+    /\{%-?\s*if\s+site\.github_repo\s*==\s*['"]([^'"]+)['"]\s*-?%\}([\s\S]*?)\{%-?\s*endif\s*-?%\}/g,
+    (_m, expectedRepo: string, inner: string) => (githubRepo === expectedRepo ? inner : '')
+  );
+
+  // 2. {% mermaid %}...{% endmermaid %}
+  text = text.replace(
+    /\{%-?\s*mermaid\s*-?%\}([\s\S]*?)\{%-?\s*endmermaid\s*-?%\}/g,
+    (_m, body: string) => {
+      hasMermaid = true;
+      const escaped = body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return `\n<div class="mermaid">${escaped}</div>\n`;
+    }
+  );
+
+  // 3. {% include arb.html filter = "..." %}
+  text = text.replace(
+    /\{%-?\s*include\s+arb\.html\s+filter\s*=\s*['"]([^'"]+)['"]\s*-?%\}/g,
+    (_m, filter: string) => `\n${renderArbTable(filter, sourceDir)}\n`
+  );
+
+  // 4. {% for list in page.lists %} ... {% include lists.html ... %} ... {% endfor %}
+  text = text.replace(
+    /\{%-?\s*for\s+list\s+in\s+page\.lists\s*-?%\}[\s\S]*?\{%-?\s*endfor\s*-?%\}/g,
+    () => {
+      const lists = Array.isArray(fm.lists)
+        ? (fm.lists as Array<{ text?: string; posts?: string[] }>)
+        : [];
+      return lists
+        .map((item) => renderPostListHtml(item.posts ?? [], item.text ?? '', postMap))
+        .join('\n\n');
+    }
+  );
+
+  // 5. {% include lists.html posts=page.<field> text="..." %}
+  text = text.replace(
+    /\{%-?\s*include\s+lists\.html\s+posts=page\.([A-Za-z0-9_]+)\s+text=['"]([^'"]+)['"]\s*-?%\}/g,
+    (_m, field: string, titleText: string) => {
+      const arr = Array.isArray(fm[field]) ? (fm[field] as string[]) : [];
+      return renderPostListHtml(arr, titleText, postMap);
+    }
+  );
+
+  // 5.5 兼容 Kramdown 风格的中文标点相邻 **加粗**（CommonMark 严格左右边界规则会漏匹配）
+  {
+    const boldLines = text.split('\n');
+    let boldFence = false;
+    text = boldLines
+      .map((line) => {
+        if (/^\s*```/.test(line)) {
+          boldFence = !boldFence;
+          return line;
+        }
+        if (boldFence || !line.includes('**')) return line;
+        // 按行内反引号拆分，避免改动代码段
+        const segments = line.split(/(`[^`]*`)/g);
+        return segments
+          .map((seg, idx) => {
+            if (idx % 2 === 1) return seg;
+            return seg.replace(
+              /\*\*([^\s*](?:[^*\n]*?[^\s*])?)\*\*/g,
+              (full, inner: string, offset: number, str: string) => {
+                const before = offset > 0 ? str[offset - 1] : '';
+                const after = offset + full.length < str.length ? str[offset + full.length] : '';
+                const firstInner = inner[0] ?? '';
+                const lastInner = inner[inner.length - 1] ?? '';
+                const isPunc = (ch: string) => /[\p{P}\p{S}]/u.test(ch);
+                const isNonSpaceNonPunc = (ch: string) => Boolean(ch) && !/\s/.test(ch) && !isPunc(ch);
+                const failsOpen = isPunc(firstInner) && isNonSpaceNonPunc(before);
+                const failsClose = isPunc(lastInner) && isNonSpaceNonPunc(after);
+                if (!failsOpen && !failsClose) return full;
+                return `<strong>${renderInlineMarkdown(inner)}</strong>`;
+              }
+            );
+          })
+          .join('');
+      })
+      .join('\n');
+  }
+
+  // 6. Kramdown 无表头表格与 {: .class}
+  const lines = text.split('\n');
+  const outLines: string[] = [];
+  let inFence = false;
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    if (/^\s*```/.test(line)) {
+      inFence = !inFence;
+      outLines.push(line);
+      i += 1;
+      continue;
+    }
+
+    if (!inFence && /^\s*\|/.test(line)) {
+      // 收集连续以 | 开头的行
+      const blockStart = i;
+      while (i < lines.length && /^\s*\|/.test(lines[i])) {
+        i += 1;
+      }
+      const block = lines.slice(blockStart, i);
+
+      // 检查紧随其后的 Kramdown IAL（例如 {: .nowrap-col-1}）
+      let ialClasses: string[] | null = null;
+      if (i < lines.length) {
+        ialClasses = parseIalClasses(lines[i]);
+        if (ialClasses) {
+          i += 1;
+        }
+      }
+
+      const isStandardGfm =
+        block.length >= 2 && !isSeparatorRow(block[0]) && isSeparatorRow(block[1]);
+
+      if (isStandardGfm && !ialClasses) {
+        outLines.push(...block);
+      } else if (isStandardGfm && ialClasses) {
+        // 标准 GFM 表格但带 IAL 类名：直接渲染为 HTML 保留类名
+        const headers = parseTableRow(block[0]);
+        const bodyRows = block.slice(2).map(parseTableRow);
+        const classAttr = ` class="${escapeHtml(ialClasses.join(' '))}"`;
+        const thead = `  <thead>\n    <tr>\n${headers.map((c) => `      <th>${renderInlineMarkdown(c)}</th>`).join('\n')}\n    </tr>\n  </thead>`;
+        const tbody = `  <tbody>\n${bodyRows
+          .map(
+            (r) =>
+              `    <tr>\n${r.map((c) => `      <td>${renderInlineMarkdown(c)}</td>`).join('\n')}\n    </tr>`
+          )
+          .join('\n')}\n  </tbody>`;
+        outLines.push(`<table${classAttr}>\n${thead}\n${tbody}\n</table>`);
+      } else {
+        // Kramdown 无表头表格（|--|--| 开头或无分隔行）
+        const dataLines = block.filter((l, idx) => !(idx === 0 && isSeparatorRow(l)));
+        const classAttr = ialClasses ? ` class="${escapeHtml(ialClasses.join(' '))}"` : '';
+        const tbody = dataLines
+          .map((l) => {
+            const cells = parseTableRow(l);
+            return `    <tr>\n${cells.map((c) => `      <td>${renderInlineMarkdown(c)}</td>`).join('\n')}\n    </tr>`;
+          })
+          .join('\n');
+        outLines.push(`<table${classAttr}>\n  <tbody>\n${tbody}\n  </tbody>\n</table>`);
+      }
+      continue;
+    }
+
+    outLines.push(line);
+    i += 1;
+  }
+
+  return { markdown: outLines.join('\n'), hasMermaid };
+}
+
+/**
+ * 保证 Shiki 不会因文章里自定义/罕见的语言标识报错，同时保持终端代码块样式一致。
+ */
+function rehypeNormalizeCodeLangs() {
+  return (tree: Root) => {
+    visit(tree, 'element', (node: Element) => {
+      if (node.tagName !== 'code' || !Array.isArray(node.properties?.className)) return;
+      const classes = node.properties.className as string[];
+      node.properties.className = classes.map((cls) => {
+        if (typeof cls !== 'string' || !cls.startsWith('language-')) return cls;
+        const lang = cls.slice('language-'.length).toLowerCase();
+        if (lang === 'c++') return 'language-cpp';
+        if (lang === 'c#') return 'language-csharp';
+        if (lang === 'sh' || lang === 'shell') return 'language-bash';
+        if (lang === 'yml') return 'language-yaml';
+        if (lang === 'js') return 'language-javascript';
+        if (lang === 'ts') return 'language-typescript';
+        if (lang === 'py') return 'language-python';
+        return cls;
+      });
+    });
+  };
+}
+
+export async function renderMarkdown(
+  raw: string,
+  options: RenderMarkdownOptions
+): Promise<RenderedMarkdown> {
+  const { markdown, hasMermaid } = preprocessMarkdown(raw, options);
+  const enableSections = options.enableSections ?? true;
+
+  const processor = unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(rehypeRaw)
+    .use(rehypeSlug)
+    .use(rehypeNormalizeCodeLangs)
+    .use(rehypeShiki, {
+      theme: 'monokai',
+      fallbackLanguage: 'text',
+      defaultLanguage: 'text',
+    })
+    .use(rehypeResponsiveImages, {
+      sourceDir: options.sourceDir ?? process.cwd(),
+      baseurl: siteConfig.baseurl,
+    });
+
+  if (enableSections) {
+    processor.use(rehypeSectionProcessor, {
+      isPost: options.isPost,
+      categories: options.categories ?? [],
+      date: options.dateSlash ?? '',
+    });
+  }
+
+  processor.use(rehypeStringify, { allowDangerousHtml: true });
+
+  const file = await processor.process(markdown);
+  let html = String(file);
+  if (hasMermaid) {
+    html = `<script src="/assets/js/mermaid.min.js" defer></script>\n${html}`;
+  }
+
+  return {
+    html,
+    tocHtml: typeof file.data.tocHtml === 'string' ? file.data.tocHtml : '',
+    hasMermaid,
+  };
+}
+
+export function stripHtmlToExcerpt(html: string, maxLength = 200): string {
+  const text = html
+    .replace(/<div class="post-meta-badges" id="pro">[\s\S]*?<\/div>/gi, ' ')
+    .replace(/<div class="inline-outline toc-inline" id="toc-inline"[^>]*>[\s\S]*?<\/nav><\/div>/gi, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&#x26;/gi, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (text.length <= maxLength) return text;
+  return `${text.slice(0, maxLength - 3)}...`;
+}

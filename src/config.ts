@@ -1,0 +1,146 @@
+export interface HomeSection {
+  name: string;
+  posts: string[];
+}
+
+export interface NavItem {
+  title: string;
+  url: string;
+}
+
+export interface SiteConfig {
+  lang: string;
+  title: string;
+  email: string;
+  description: string;
+  baseurl: string;
+  url: string;
+  twitterUsername: string;
+  githubUsername: string;
+  footer: string;
+  gitLog: boolean;
+  revision?: {
+    maxCount?: number;
+  };
+  hits: {
+    enabled: boolean;
+  };
+  nav: {
+    headerPages: NavItem[];
+  };
+  home: {
+    sections: HomeSection[];
+  };
+  fonts: {
+    cjkCss: string;
+    monoCss: string;
+  };
+  disqus: {
+    shortname: string;
+  };
+  analytics: {
+    gaId: string;
+    clarityId: string;
+  };
+}
+
+export const siteConfig: SiteConfig = {
+  lang: 'zh-CN',
+  title: '设计者笔记',
+  email: 'jskyzero@outlook.com',
+  description: "jskyzero's notes about game designer.",
+  baseurl: '',
+  url: 'https://design.jskyzero.com',
+  twitterUsername: 'jskyzero',
+  githubUsername: 'xuvoxuvo',
+  footer: 'Enjoy :)',
+  gitLog: true,
+  hits: {
+    enabled: false, // 设置为 true 才加载访问量统计及徽标
+  },
+  nav: {
+    headerPages: [
+      { title: '/Home', url: '/' },
+      { title: '/Github', url: '/github/' },
+      { title: '/Resume', url: '/Resume/' },
+      { title: '/Project', url: '/project/' },
+    ],
+  },
+  home: {
+    // 使用 posts 精确控制每篇文章在首页和侧栏的显示顺序。
+    // 条目为文章相对于仓库根目录的路径。
+    sections: [
+      {
+        name: '动作游戏设计',
+        posts: [
+          '_posts/1.动作游戏分析/经典/2024-05-14-ActionGameDesign.md',
+          '_posts/1.动作游戏分析/经典/2025-03-25-SSS.md',
+          '_posts/1.动作游戏分析/外链/2024-04-04-12_action_design_type.md',
+          '_posts/1.动作游戏分析/经典/2023-11-13-ACT_with_GDC.md',
+        ],
+      },
+      {
+        name: '动作游戏分析',
+        posts: [
+          '_posts/1.动作游戏分析/2023-10-10-sekiro_lion_tamarin_AI.md',
+          '_posts/1.动作游戏分析/2023-02-17-sekiro_lion_tamarin.md',
+          '_posts/1.动作游戏分析/2022-07-22-mhrsb_ai.md',
+          '_posts/1.动作游戏分析/2022-09-22-wolong_action_system.md',
+        ],
+      },
+      {
+        name: '游戏AI',
+        posts: [
+          '_posts/2.游戏AI/2021-07-19-GameAI.md',
+          '_posts/2.游戏AI/GameAIPro/2021-09-09-RandomInGameAI.md',
+          '_posts/2.游戏AI/GameAIPro/2022-05-24-GameAISkill.md',
+          '_posts/2.游戏AI/GameAIPro/2023-03-27-GameAIProIndex.md',
+        ],
+      },
+      {
+        name: '专题报告',
+        posts: [
+          '_posts/4.专题报告/2024-01-26-dota2.md',
+          '_posts/4.专题报告/2021-11-20-mhwi.md',
+          '_posts/4.专题报告/2019-10-15-横板格斗.md',
+          '_posts/4.专题报告/2019-10-15-开放世界.md',
+          '_posts/4.专题报告/2021-09-21-eastward.md',
+        ],
+      },
+      {
+        name: '一期一会',
+        posts: [
+          '_posts/7.一期一会/2017-10-22-MiniGame.md',
+          '_posts/7.一期一会/一期一会/2020-01-05-sakura_nagashi.md',
+          '_posts/7.一期一会/一期一会/2021-01-17-one_last_kiss.md',
+        ],
+      },
+      {
+        name: '游戏开发',
+        posts: [
+          '_posts/3.游戏开发/2021-08-18-LevelDesignEditor.md',
+          '_posts/3.游戏开发/2022-02-15-GameDesignAbility.md',
+          '_posts/3.游戏开发/2023-10-23-BattleDesignAbility.md',
+        ],
+      },
+      {
+        name: '摘录与杂谈',
+        posts: [
+          '_posts/6.摘录与杂谈/阅读笔记/2021-11-14-possessiveness.md',
+          '_posts/6.摘录与杂谈/2025-07-05-collect.md',
+        ],
+      },
+    ],
+  },
+  fonts: {
+    cjkCss: 'https://fontsapi.zeoseven.com/159/main/result.css',
+    monoCss: 'https://fonts.bunny.net/css?family=jetbrains-mono:400&display=swap',
+  },
+  disqus: {
+    shortname: 'designer-notes',
+  },
+  analytics: {
+    gaId: 'G-V2SSPG3YGX',
+    clarityId: 'jt8gmzbake',
+  },
+};

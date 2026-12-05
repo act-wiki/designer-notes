@@ -1,0 +1,7 @@
+@use "light" as *;
+@use "base" as *;
+
+// Shiki 默认在 <pre class="shiki"> 上注入主题背景色，覆盖为原终端风纯黑背景
+pre.shiki {
+  background-color: #050505 !important;
+}

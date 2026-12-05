@@ -1,13 +1,8 @@
-*.gem
-.bundle
-vendor
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
 node_modules
+dist
+.astro
 assets/generated/img
 _data/responsive_images.json
 .DS_Store
-_site
 *.drawio.bkp
 *.drawio.dtmp

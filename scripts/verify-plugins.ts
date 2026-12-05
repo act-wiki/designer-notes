@@ -1,0 +1,159 @@
+// Run with: npm run verify:plugins
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { unified } from 'unified';
+import remarkParse from 'remark-parse';
+import remarkRehype from 'remark-rehype';
+import rehypeRaw from 'rehype-raw';
+import rehypeStringify from 'rehype-stringify';
+import {
+  clearGitCaches,
+  getPostRevisions,
+  parseGitHubNwo,
+} from '../src/lib/git.ts';
+import {
+  loadResponsiveImagesManifest,
+  rehypeResponsiveImages,
+  resetResponsiveImagesManifestCache,
+} from '../src/lib/responsive-images.ts';
+import { rehypeSectionProcessor } from '../src/lib/section-processor.ts';
+
+function withTempDir(prefix: string, fn: (dir: string) => void): void {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  try {
+    fn(dir);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// 1. GitHub NWO parsing
+assert.equal(parseGitHubNwo('https://github.com/xuvoxuvo/design.jskyzero.com.git'), 'xuvoxuvo/design.jskyzero.com');
+assert.equal(parseGitHubNwo('git@github.com:jskyzero/design.jskyzero.com.git'), 'jskyzero/design.jskyzero.com');
+assert.equal(parseGitHubNwo(''), null);
+
+// 2. Git revision fixture (25 commits)
+withTempDir('revision-fixture-', (dir) => {
+  const article = '_posts/2.游戏AI/2021-07-19-GameAI.md';
+  const fullPath = path.join(dir, article);
+  fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+  execFileSync('git', ['-C', dir, 'init', '-q']);
+  execFileSync('git', ['-C', dir, 'config', 'core.autocrlf', 'false']);
+  execFileSync('git', ['-C', dir, 'config', 'user.name', 'fixture']);
+  execFileSync('git', ['-C', dir, 'config', 'user.email', 'fixture@example.com']);
+
+  const baseEpoch = Date.UTC(2020, 0, 1, 12, 0, 0);
+  for (let i = 0; i < 25; i++) {
+    const dt = new Date(baseEpoch + i * 3600 * 1000);
+    const stamp = `${dt.toISOString().slice(0, 19)} +0000`;
+    fs.writeFileSync(fullPath, `# GameAI ${i}\n`);
+    const env = { ...process.env, GIT_AUTHOR_DATE: stamp, GIT_COMMITTER_DATE: stamp };
+    execFileSync('git', ['-C', dir, 'add', '-A'], { env });
+    execFileSync('git', ['-C', dir, 'commit', '-q', '-m', `commit ${i}`], { env });
+  }
+
+  clearGitCaches();
+  const history = execFileSync('git', ['-C', dir, 'log', '--follow', '--format=%ci', '--', article], {
+    encoding: 'utf8',
+  })
+    .trim()
+    .split(/\r?\n/);
+
+  const limited = getPostRevisions(dir, article, { maxCount: 2 });
+  assert.ok(limited.summary && limited.revisions);
+  assert.equal(limited.summary.createdAt, history[history.length - 1], 'Creation date must use full history');
+  assert.equal(limited.summary.count, history.length, 'Count must include full history');
+  assert.deepEqual(
+    limited.revisions.slice(-3).map((r) => r.date),
+    history.slice(-3),
+    'Keep the oldest three entries after omission'
+  );
+  assert.equal(
+    limited.revisions.filter((r) => r.omitted).length,
+    1,
+    'Long history must have one omission marker'
+  );
+  assert.notEqual(limited.summary.createdAt, limited.revisions[1].date, 'Fixture must exceed display limit');
+
+  const defaultResult = getPostRevisions(dir, article);
+  assert.ok(defaultResult.revisions);
+  assert.equal(defaultResult.revisions.length, 21, 'Default long history displays 17 recent, omission, 3 oldest');
+  assert.equal(defaultResult.revisions[17].omitted, true, 'Omission follows the recent 17 entries');
+
+  const disabled = getPostRevisions(dir, article, { enabled: false });
+  assert.equal(disabled.revisions, null);
+  assert.equal(disabled.summary, null);
+});
+
+// 3. Responsive images plugin fixture
+withTempDir('responsive-plugin-', (dir) => {
+  fs.mkdirSync(path.join(dir, '_data'), { recursive: true });
+  const manifestFile = path.join(dir, '_data', 'responsive_images.json');
+  fs.writeFileSync(
+    manifestFile,
+    JSON.stringify({
+      '/assets/img/test.png': {
+        width: 800,
+        height: 600,
+        webp: [{ src: '/assets/generated/img/test.webp', width: 480 }],
+      },
+    })
+  );
+
+  resetResponsiveImagesManifestCache(dir);
+  const inputHtml =
+    '<div><img src="/notes/assets/img/test.png" alt="A &amp; B" class="diagram" style="width:50%" title="details" data-test="kept" loading="lazy"><picture><img src="/notes/assets/img/test.png"></picture></div>';
+
+  const output = String(
+    unified()
+      .use(remarkParse)
+      .use(remarkRehype, { allowDangerousHtml: true })
+      .use(rehypeRaw)
+      .use(rehypeResponsiveImages, { sourceDir: dir, baseurl: '/notes' })
+      .use(rehypeStringify, { allowDangerousHtml: true })
+      .processSync(inputHtml)
+  );
+
+  assert.match(output, /<picture><source type="image\/webp" srcset="\/notes\/assets\/generated\/img\/test\.webp 480w"/);
+  assert.match(output, /class="diagram"/);
+  assert.match(output, /style="width:50%"/);
+  assert.match(output, /title="details"/);
+  assert.match(output, /data-test="kept"/);
+  assert.match(output, /alt="A &#x26; B"|alt="A &amp; B"/);
+  assert.match(output, /loading="lazy"/);
+  assert.match(output, /width="800"/);
+  assert.match(output, /height="600"/);
+  assert.equal((output.match(/<picture>/g) ?? []).length, 2, 'Existing picture must not be wrapped again');
+  assert.equal((output.match(/<source /g) ?? []).length, 1, 'Existing picture must remain untouched');
+
+  const cached = loadResponsiveImagesManifest(dir);
+  fs.writeFileSync(manifestFile, '{}');
+  assert.equal(loadResponsiveImagesManifest(dir), cached, 'Manifest must be cached per build');
+  resetResponsiveImagesManifestCache(dir);
+  assert.equal(Object.keys(loadResponsiveImagesManifest(dir)).length, 0, 'Reset must reload manifest');
+});
+
+// 4. Section processor fixture
+{
+  const input = '<h1 id="title">Title</h1><p>Intro</p><h2 id="s1">Sec 1</h2><p>Body 1</p><h3 id="s1-1">Sub 1</h3><p>Sub body</p>';
+  const file = unified()
+    .use(remarkParse)
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(rehypeRaw)
+    .use(rehypeSectionProcessor, { isPost: true, categories: ['动作游戏设计'], date: '2026/05/01' })
+    .use(rehypeStringify, { allowDangerousHtml: true })
+    .processSync(input);
+
+  const html = String(file);
+  assert.match(html, /id="pro"/, 'Post should render PRO metadata badges');
+  assert.match(html, /id="toc-inline"/, 'Document with h1 should render inline TOC');
+  assert.match(html, /<span class="heading-counter">1\.<\/span>/, 'h2 should be numbered 1.');
+  assert.match(html, /<span class="heading-counter">1\.1\.<\/span>/, 'h3 should be numbered 1.1.');
+  assert.match(html, /<section class="content-section">/, 'Headings should be wrapped in content-section');
+  assert.match(String(file.data.tocHtml), /href="#s1-1"/, 'Sidebar TOC should include nested headings');
+}
+
+console.log('PASS: revision date/config switch, image attributes/entities/baseurl, existing pictures, manifest cache/reset, section processor');
