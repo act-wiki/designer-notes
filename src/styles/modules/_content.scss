@@ -8,12 +8,15 @@
 // 段落与文本基础
 // ------------------------------------------------------------------
 
-// 段落自动换行、保留空白
 p {
   word-wrap: break-word;
   word-break: break-word;
-  white-space: pre-wrap;
   margin: 8px 0;
+}
+
+// 正文段落保留作者源码中的软换行
+.site-main p {
+  white-space: pre-wrap;
 }
 
 // 段落内链接斜体
@@ -33,7 +36,7 @@ strong {
 footer {
   color: var(--text-color);
   border-top: var(--border);
-  margin: 20px auto 20px;
+  margin: 20px auto;
   padding-top: 10px;
   text-align: right;
 }
@@ -59,7 +62,9 @@ header p {
 p > img {
   display: block;
   margin: 0 auto;
-  width: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
 }
 
 p > picture {
@@ -69,7 +74,9 @@ p > picture {
 
 p > picture > img {
   display: block;
-  width: 100%;
+  margin: 0 auto;
+  max-width: 100%;
+  width: auto;
   height: auto;
 }
 
@@ -78,19 +85,19 @@ img {
 }
 
 // ------------------------------------------------------------------
-// 列表
+// 正文列表（限定于 .site-main，避免覆盖侧栏/TOC/导航缩进）
 // ------------------------------------------------------------------
 
 li > p {
   display: inline; // 列表内段落不产生额外块
 }
 
-ul {
-  padding-inline-start: 8px !important;
+.site-main ul {
+  padding-inline-start: 8px;
   margin: 8px 0;
 }
 
-li > ul {
+.site-main li > ul {
   margin: 0;
 }
 
@@ -100,7 +107,7 @@ li > ul {
 
 blockquote {
   position: relative;
-  padding: 0px 18px;
+  padding: 0 18px;
   font-style: italic;
   background: none;
   text-align: center;
@@ -147,13 +154,13 @@ th {
   white-space: nowrap;
 }
 
-// ------------------------------------------------------------------
-// 首页索引
-// ------------------------------------------------------------------
-
-#index {
-  ul {
-    margin: 0;
+// 窄屏下宽表格横向滚动，避免撑破容器
+@media (max-width: 640px) {
+  .site-main table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
   }
 }
 
@@ -163,11 +170,12 @@ th {
 
 #pro {
   display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   margin-top: 15px;
 
   img {
     width: fit-content;
-    margin-right: 8px;
   }
 }
 
@@ -182,7 +190,7 @@ th {
   padding: 32px 16px 16px;
   border: 1px solid rgba(0, 0, 0, 0.82);
   border-radius: 12px;
-  background: black;
+  background: #050505;
   overflow: hidden;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.08) inset,
@@ -201,51 +209,38 @@ th {
     box-shadow: 18px 0 0 #ffbd2e, 36px 0 0 #28c840;
   }
 
-  // CRT 扫描线叠加层
+  // CRT 扫描线叠加层（与 _code.scss 一致的微弱浅色扫描线）
   &::after {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='2' viewBox='0 0 1 2'%3E%3Crect x='0' y='0' width='1' height='1' fill='rgba(0,0,0,0.15)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='2' viewBox='0 0 1 2'%3E%3Crect x='0' y='0' width='1' height='1' fill='rgba(255,255,255,0.05)'/%3E%3C/svg%3E");
     background-repeat: repeat;
     background-size: 1px 2px;
     pointer-events: none;
   }
 }
 
-// .git-log —— 内部内容（终端风格等宽字体 + 绿色辉光）
+// .git-log —— 内部内容（终端等宽字体 + 柔和辉光）
 .git-log {
   position: relative;
   z-index: 1;
   padding: 0;
-  background-color: black;
+  background-color: transparent;
   border-radius: 0;
   margin: 0;
-  color: white;
-  font: 0.8rem Inconsolata, monospace;
-  line-height: 1.35;
+  color: #f1f1f1;
+  font-family: $code-font-family;
+  font-size: 0.8rem;
+  line-height: 1.45;
   overflow-x: auto;
   overflow-y: hidden;
   white-space: pre;
-  text-shadow: 0 0 5px #C8C8C8;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
-
-  &::-webkit-scrollbar {
-    height: 5px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.18);
-    border-radius: 4px;
-  }
+  text-shadow: 0 0 5px rgba(200, 200, 200, 0.45);
+  @include thin-scrollbar(rgba(255, 255, 255, 0.18), 5px, x);
 
   a {
-    color: white;
+    color: #fff;
   }
 
   // 选中时清除辉光，便于阅读
@@ -267,6 +262,7 @@ th {
 .comment-guide.git-log {
   margin-bottom: 20px;
   padding: 1rem 1rem 0.9rem;
+  background-color: #050505;
   border: 1px solid rgba(0, 0, 0, 0.82);
   border-radius: 1rem;
   font-family: $code-font-family;

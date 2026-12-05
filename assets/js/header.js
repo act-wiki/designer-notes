@@ -2,7 +2,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('header');
   if (!header) return;
 
-  const media = window.matchMedia('(max-width: 900px)');
+  // 与 _settings.scss 的 $layout-wide-breakpoint - 1px（1319px）保持一致
+  const media = window.matchMedia('(max-width: 1319px)');
   let lastScrollY = window.scrollY;
 
   function update() {

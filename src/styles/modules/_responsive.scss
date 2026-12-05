@@ -15,26 +15,29 @@
     overflow: hidden;
   }
 
-  // 侧栏从左侧滑入
+  // 侧栏从左侧滑入（平板显示抽屉 + 可点击遮罩；极窄屏铺满视口）
   .sidebar {
     position: fixed;
     left: 0;
     top: 0;
     bottom: 0;
     z-index: 200;
-    right: 0;
-    width: auto;
+    right: auto;
+    width: min(100vw, 340px);
     height: 100vh;
     height: 100dvh;
     padding-top: max(20px, env(safe-area-inset-top));
     padding-bottom: max(20px, env(safe-area-inset-bottom));
+    padding-right: 16px;
+    border-right: var(--border);
+    box-shadow: 6px 0 24px rgba(0, 0, 0, 0.08);
     animation: none;
     visibility: hidden;
     pointer-events: none;
     box-sizing: border-box;
     transform: translateX(-100%);
     opacity: 0;
-    transition: opacity 1s ease;
+    transition: transform 240ms ease-out, opacity 240ms ease-out, visibility 240ms ease-out;
 
     .page-wrapper.no-sidebar & {
       visibility: hidden;
@@ -48,14 +51,19 @@
       opacity: 1;
     }
 
+    // 移动端抽屉内给关闭按钮留出顶距，避免遮挡搜索框
+    .sidebar-search {
+      margin-top: 22px;
+    }
+
     // 关闭按钮显示
     .sidebar-close {
       display: block;
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: max(12px, env(safe-area-inset-top));
+      right: 12px;
       z-index: 1;
-      padding: 0 4px;
+      padding: 0 5px;
       border: none;
       background: transparent;
       color: var(--text-color);
@@ -63,10 +71,23 @@
       font-family: $base-font-family;
       font-size: 20px;
       line-height: 1;
+
+      &:hover {
+        color: var(--background-color);
+        background: var(--base-color);
+      }
     }
   }
 
-  // 遮罩层
+  @media (max-width: 480px) {
+    .sidebar {
+      width: 100vw;
+      border-right: none;
+      box-shadow: none;
+    }
+  }
+
+  // 遮罩层（侧栏展开后可点击关闭）
   .sidebar-overlay {
     display: block;
     opacity: 0;
@@ -75,7 +96,7 @@
 
   .sidebar.open + .sidebar-overlay {
     opacity: 1;
-    pointer-events: none;
+    pointer-events: auto;
   }
 
   body.sidebar-open .site-header {

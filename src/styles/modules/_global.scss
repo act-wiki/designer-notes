@@ -28,6 +28,13 @@ h1, h2, h3, h4, h5, h6 {
   line-height: $base-line-height;
 }
 
+// 窄屏 sticky header 下，目录锚点跳转留出顶部偏移
+@media (max-width: ($layout-wide-breakpoint - 1px)) {
+  h1, h2, h3, h4, h5, h6 {
+    scroll-margin-top: 64px;
+  }
+}
+
 // 禁用原有 ::after 伪元素（已用 .svg-heading-rule 替代）
 h1:after, h2:after, h3:after, h4:after, h5:after, h6:after {
   content: none;
@@ -44,13 +51,6 @@ h1:after, h2:after, h3:after, h4:after, h5:after, h6:after {
   background-repeat: repeat;
   background-position: 0 0;
   transition: opacity 600ms ease;
-}
-
-// 标题文字标签（flex 自适应）
-.svg-heading-label {
-  flex: 0 1 auto;
-  min-width: 0;
-  white-space: nowrap;
 }
 
 // 禁用 h2-h5 的 ::before 装饰
@@ -93,11 +93,11 @@ h4 .heading-label, h5 .heading-label, h6 .heading-label {
   content: none;
 }
 
-// 区块边框（SVG 无关，纯 CSS border 即可捕获）
+// 区块边框（纯 CSS border 即可捕获）
 .content-section-frame {
   position: absolute;
   inset: ($base-line-height * 0.5em) 0 0;
-  border: 1px solid rgba(128, 128, 128, 0.45);
+  border: 1px solid var(--muted-border);
   pointer-events: none;
   z-index: 0;
 }
@@ -154,7 +154,7 @@ h6:hover .svg-heading-rule {
   box-sizing: border-box;
   margin: 14px 0;
   padding: 14px;
-  border: 1px solid rgba(128, 128, 128, 0.45);
+  border: 1px solid var(--muted-border);
 }
 
 // 段落与列表文字颜色
@@ -174,9 +174,18 @@ a:hover {
   background-color: var(--base-color);
 }
 
-// 小屏设备字体缩小
-@media only screen and (max-device-width: 500px) {
+// 小屏设备字体微调（替换已废弃的 max-device-width）
+@media (max-width: 500px) {
   body {
     font-size: $mobile-font-size;
+  }
+}
+
+// 尊重系统减少动态效果偏好
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

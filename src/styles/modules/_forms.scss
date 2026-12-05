@@ -1,15 +1,15 @@
 @use "../settings" as *;
 
 // ============================================================
-// 表单控件——继承终端字体与主题变量
+// 表单控件与键盘焦点轮廓——继承终端字体与主题变量
 // ============================================================
 
 // 基础重置
 input, select, textarea {
   padding: 0;
   margin: 0;
-  -webkit-appearance: none;
-  -webkit-border-radius: 0;
+  appearance: none;
+  border-radius: 0;
   border: none;
 }
 
@@ -25,23 +25,10 @@ input[type=text], select, textarea {
   line-height: $base-line-height;
 }
 
-// 占位文本缩进归零
-input, select, textarea, textarea::-webkit-input-placeholder {
-  text-indent: 0;
-}
-
 // 占位符颜色
 ::placeholder {
   color: var(--placeholder-color);
   opacity: 1;
-}
-
-:-ms-input-placeholder {
-  color: var(--placeholder-color);
-}
-
-::-ms-input-placeholder {
-  color: var(--placeholder-color);
 }
 
 // 提交按钮
@@ -59,9 +46,14 @@ input[type=submit]:hover {
   background-color: var(--base-color);
 }
 
-// 去除聚焦轮廓
-*:focus {
+// 鼠标点击不显示默认轮廓；键盘 Tab 导航展示终端风格虚线框
+:focus:not(:focus-visible) {
   outline: none;
+}
+
+:focus-visible {
+  outline: 1px dashed var(--base-color);
+  outline-offset: 2px;
 }
 
 // 文本域顶部对齐

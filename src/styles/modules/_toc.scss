@@ -21,7 +21,7 @@
   align-items: center;
   justify-content: flex-end;
   text-align: right;
-  transition: opacity 1s ease;
+  transition: opacity 260ms ease-out;
 
   // 可见状态
   &.visible {
@@ -30,21 +30,7 @@
   }
 
   // 长大纲滚动条保持极简
-  scrollbar-width: thin;
-  scrollbar-color: rgba(128, 128, 128, 0.28) transparent;
-
-  &::-webkit-scrollbar {
-    width: 3px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: rgba(128, 128, 128, 0.28);
-    border-radius: 4px;
-  }
+  @include thin-scrollbar(rgba(128, 128, 128, 0.28), 3px, y);
 }
 
 // TOC 导航容器
@@ -66,6 +52,7 @@
     gap: clamp(8px, 1.8vh, 18px);
     list-style: none;
     padding-left: 0;
+    padding-inline-start: 0;
     margin: 4px 0;
 
     ul {
@@ -194,21 +181,7 @@
   background-position: 0 0;
   background-attachment: local;
   overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(128, 128, 128, 0.25) transparent;
-
-  &::-webkit-scrollbar {
-    height: 4px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: rgba(128, 128, 128, 0.25);
-    border-radius: 4px;
-  }
+  @include thin-scrollbar(rgba(128, 128, 128, 0.25), 4px, x);
 
   &:hover {
     background-position: 64px 0;
@@ -271,10 +244,10 @@
     padding: 1px 2px 1px 1px;
     text-decoration: none;
     white-space: nowrap;
-    background: #fff;
+    background: var(--background-color);
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
-    box-shadow: 0 0 0 2px #fff;
+    box-shadow: 0 0 0 2px var(--background-color);
   }
 
   .toc-nav li:has(> ul) {
@@ -438,7 +411,7 @@
   .toc-nav a.active,
   .toc-nav a:hover {
     color: var(--text-color);
-    background: #fff;
+    background: var(--background-color);
   }
 
   .toc-nav a:hover {

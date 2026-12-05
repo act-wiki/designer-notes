@@ -102,7 +102,7 @@
     z-index: 150;
     background: var(--background-color);
     padding: 8px 10px 3px;
-    transition: transform 1s;
+    transition: transform 240ms ease-out;
   }
 
   // 滚动隐藏头部

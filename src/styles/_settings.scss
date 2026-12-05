@@ -1,16 +1,13 @@
 /*
- * 主题设置——所有 Sass 模块共享的变量。
- *
- * 本文件仅持有字体栈、断点、栏宽和内容列限制。
- * 组件样式应通过 @use "settings" as * 读取这些值。
+ * 主题设置——所有 Sass 模块共享的变量与通用 Mixin。
  *
  * Sarasa 处理 CJK 文本；JetBrains Mono 提供轻量级拉丁/ASCII
  * 及代码字符（ZeoSeven 的 Sarasa 分割 CSS 不含此部分）。
  */
 
 // 字体
-$base-font-family: "JetBrains Mono", "Sarasa Mono SC" !default;
-$code-font-family: "JetBrains Mono" !default;
+$base-font-family: "JetBrains Mono", "Sarasa Mono SC", monospace !default;
+$code-font-family: "JetBrains Mono", "Sarasa Mono SC", monospace !default;
 $base-font-size: 12.5px !default;
 $mobile-font-size: 12px !default;
 $base-line-height: 1.5 !default;
@@ -21,3 +18,26 @@ $container-max-width: 600px !default;
 $sidebar-width: 280px !default;
 $toc-width: 440px !default;
 $layout-wide-breakpoint: $container-max-width + $sidebar-width + $toc-width !default;
+
+// 通用极简滚动条
+@mixin thin-scrollbar($thumb: rgba(128, 128, 128, 0.35), $size: 4px, $axis: y) {
+  scrollbar-width: thin;
+  scrollbar-color: $thumb transparent;
+
+  &::-webkit-scrollbar {
+    @if $axis == x {
+      height: $size;
+    } @else {
+      width: $size;
+    }
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $thumb;
+    border-radius: $size;
+  }
+}

@@ -20,11 +20,28 @@ const sections = siteConfig.home.sections
 <aside class="nav-sidebar sidebar" id="sidebar">
   <button class="sidebar-close" type="button" aria-controls="sidebar" aria-expanded="true">×</button>
 
-  <!-- 搜索框 -->
-  <div class="sidebar-search">
-    <input type="text" id="search-input" aria-label="search" placeholder=" " />
-    <span class="sidebar-search__prompt" aria-hidden="true">search...</span>
-    <div id="search-results" class="search-results"></div>
+  <!-- 终端命令行风格搜索框 -->
+  <div class="sidebar-search" role="search">
+    <label class="sidebar-search__box" for="search-input">
+      <span class="sidebar-search__sigil" aria-hidden="true">~:</span>
+      <input
+        type="text"
+        id="search-input"
+        aria-label="搜索文章"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="grep..."
+      />
+      <kbd class="sidebar-search__kbd" aria-hidden="true">/</kbd>
+      <button
+        type="button"
+        id="search-clear"
+        class="sidebar-search__clear"
+        aria-label="清空搜索"
+        hidden
+      >×</button>
+    </label>
+    <div id="search-results" class="search-results" role="listbox" aria-label="搜索结果"></div>
   </div>
 
   <!-- 文章分类导航 -->
