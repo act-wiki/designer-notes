@@ -22,7 +22,7 @@ npm run images           # 响应式图片管线（Sharp -> WebP）
 
 ## 目录约定
 
-- 文章：`_posts/<分类>/YYYY-MM-DD-<slug>.md`（保持原目录结构不变，以保留 `git log --follow` 历史与 `gdc-trigger-dispatch.yml` 路径监控），草稿放 `_drafts/`。
+- 文章：`_posts/<分类>/YYYY-MM-DD-<slug>.md`（保持原目录结构不变，以保留 `git log --follow` 历史），草稿放 `_drafts/`。
 - 独立 Markdown 页面：`src/data/pages/`（`project.md`、`resume.md`）。
 - 站点配置：`src/config.ts`（首页与侧栏文章顺序、导航、字体 CDN、Disqus、统计开关等）。
 - 布局与组件：`src/layouts/`、`src/components/`、`src/pages/`。
@@ -39,5 +39,4 @@ npm run images           # 响应式图片管线（Sharp -> WebP）
 ## CI 与部署（GitHub Actions）
 
 - `.github/workflows/deploy.yml`：使用官方 `actions/upload-pages-artifact` + `actions/deploy-pages` 直接部署到 GitHub Pages（不再维护 `gh-pages` 分支；仓库 Settings → Pages → Source 需选择 **GitHub Actions**）。
-- `.github/workflows/sync.yml`：每日同步 Clarity 数据至 Gist（仅在原仓库运行）。
-- `.github/workflows/gdc-trigger-dispatch.yml`：监听 `_posts/1.动作游戏分析/经典/2023-11-13-ACT_with_GDC.md` 变更并触发远程仓库构建。
+- `.github/workflows/sync.yml`：每日同步 Clarity 数据至 Gist（通过仓库变量 `CLARITY_SYNC_ENABLED=true` 开启，并读取 `CLARITY_GIST_ID`）。

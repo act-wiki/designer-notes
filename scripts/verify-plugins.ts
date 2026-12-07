@@ -31,8 +31,9 @@ function withTempDir(prefix: string, fn: (dir: string) => void): void {
 }
 
 // 1. GitHub NWO parsing
-assert.equal(parseGitHubNwo('https://github.com/xuvoxuvo/design.jskyzero.com.git'), 'xuvoxuvo/design.jskyzero.com');
-assert.equal(parseGitHubNwo('git@github.com:jskyzero/design.jskyzero.com.git'), 'jskyzero/design.jskyzero.com');
+assert.equal(parseGitHubNwo('https://github.com/act-wiki/designer-notes.git'), 'act-wiki/designer-notes');
+assert.equal(parseGitHubNwo('https://github.com/act-wiki/designer-notes'), 'act-wiki/designer-notes');
+assert.equal(parseGitHubNwo('git@github.com:act-wiki/designer-notes.git'), 'act-wiki/designer-notes');
 assert.equal(parseGitHubNwo(''), null);
 
 // 2. Git revision fixture (25 commits)

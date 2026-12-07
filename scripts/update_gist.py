@@ -3,10 +3,10 @@ import sys
 import requests
 import json
 
-# 配置（敏感信息与 Gist ID 均可通过环境变量/secret 覆盖）
+# 配置（敏感信息与 Gist ID 均通过环境变量/secret/variable 提供）
 CLARITY_TOKEN = os.environ.get('CLARITY_TOKEN')
 GIST_TOKEN = os.environ.get('GIST_TOKEN')
-GIST_ID = os.environ.get('GIST_ID', "2b7d19a42054b8eff6e4b9b228a80079")
+GIST_ID = os.environ.get('GIST_ID')
 FILE_NAME = "clarity-stats.json"
 REQUEST_TIMEOUT = 30  # 秒
 
@@ -18,8 +18,8 @@ def fail(msg):
 
 
 def update_gist():
-    if not CLARITY_TOKEN or not GIST_TOKEN:
-        fail("缺少 CLARITY_TOKEN 或 GIST_TOKEN 环境变量")
+    if not CLARITY_TOKEN or not GIST_TOKEN or not GIST_ID:
+        fail("缺少 CLARITY_TOKEN、GIST_TOKEN 或 GIST_ID 环境变量")
 
     gist_url = f"https://api.github.com/gists/{GIST_ID}"
     headers = {

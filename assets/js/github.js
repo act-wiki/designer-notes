@@ -1,1 +1,1 @@
-window.location.replace("https://github.com/xuvoxuvo");
+window.location.replace("https://github.com/jskyzero");

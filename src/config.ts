@@ -52,7 +52,7 @@ export const siteConfig: SiteConfig = {
   baseurl: '',
   url: 'https://design.jskyzero.com',
   twitterUsername: 'jskyzero',
-  githubUsername: 'xuvoxuvo',
+  githubUsername: 'jskyzero',
   footer: 'Enjoy :)',
   gitLog: true,
   hits: {

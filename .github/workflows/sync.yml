@@ -14,8 +14,11 @@ concurrency:
 jobs:
   update:
     name: 更新 Gist 统计
-    # 仅在原始仓库 jskyzero/design.jskyzero.com 运行；fork/迁移到其他仓库后跳过。
-    if: github.repository == 'jskyzero/design.jskyzero.com'
+    # 自动同步开关：
+    #   在仓库 Settings → Secrets and variables → Actions → Variables
+    #   新建变量 CLARITY_SYNC_ENABLED 并设为 true，同时配置 CLARITY_GIST_ID 变量与
+    #   CLARITY_TOKEN / GIST_TOKEN Secrets 即开启定时同步；默认关闭以避免未配置时定时报错。
+    if: github.event_name == 'workflow_dispatch' || vars.CLARITY_SYNC_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: 检出代码
@@ -35,4 +38,5 @@ jobs:
         env:
           CLARITY_TOKEN: ${{ secrets.CLARITY_TOKEN }}
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          GIST_ID: ${{ vars.CLARITY_GIST_ID }}
         run: python scripts/update_gist.py

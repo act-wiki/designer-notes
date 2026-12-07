@@ -2,9 +2,9 @@ name: 🚀 Astro 自动构建与部署 (GitHub Pages)
 
 on:
   push:
-    branches: [ jekyll, main ]
+    branches: [ main ]
   pull_request:
-    branches: [ jekyll, main ]
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:

@@ -46,6 +46,13 @@ export function detectGitHubRepo(sourceDir = process.cwd()): string | null {
     result = null;
   }
 
+  if (!result && key === path.resolve(process.cwd()) && process.env.GITHUB_REPOSITORY) {
+    const envRepo = process.env.GITHUB_REPOSITORY.trim();
+    if (/^[^/\s]+\/[^/\s]+$/.test(envRepo)) {
+      result = envRepo;
+    }
+  }
+
   repoCache.set(key, result);
   return result;
 }

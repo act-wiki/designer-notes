@@ -23,8 +23,8 @@ permalink: /project/
 
 |时间|标签|课题|
 |--|--|--|
-|🚩已完成|游戏设计|[动作游戏设计知识库](https://xuvoxuvo.github.io/action-game-design-by-ai/)|
-|🚩已完成|游戏设计|[画框之道](https://xuvoxuvo.github.io/act-hitbox/)|
+|🚩已完成|游戏设计|[动作游戏设计知识库](https://jsky.wiki/ai-digest/)|
+|🚩已完成|游戏设计|[画框之道](https://jsky.wiki/act-hitbox/)|
 |进行中|游戏设计|动作游戏中的节奏感|
 
 
@@ -86,7 +86,7 @@ permalink: /project/
 |时间|标签|课题|
 |--|--|--|
 |🚩已经完成|不务正业|[阅读《自制力》](https://design.jskyzero.com/2021/11/14/possessiveness/)|
-|🚩已经完成|游戏设计|[设计分析工具梳理：系统流转图](https://https://design.jskyzero.com/recently/#%E6%A0%BC%E5%BC%8F)|
+|🚩已经完成|游戏设计|[设计分析工具梳理：系统流转图](https://design.jskyzero.com/recently/#%E6%A0%BC%E5%BC%8F)|
 |🚩已经完成|不务正业|[混吃等死之目标设定](https://design.jskyzero.com/2021/08/26/self/#%E5%AD%A4%E8%BA%AB%E4%B8%80%E4%BA%BA%E2%80%94%E2%80%94%E5%85%B6%E5%8D%81%E5%85%AD)|
 |🚩已经完成|不务正业|[阅读《非暴力沟通》](https://design.jskyzero.com/2021/09/14/reading/#%E9%9D%9E%E6%9A%B4%E5%8A%9B%E6%B2%9F%E9%80%9A)|
 |🚩已经完成|不务正业|[阅读《高中历史-必修一》，制作历史年表](https://design.jskyzero.com/2021/09/09/history-1/)|

@@ -1,8 +1,6 @@
 # Designer-Notes
-<!-- 以下徽章依赖已被封禁的 jskyzero 仓库地址，无法自适应，暂时注释掉 -->
-<!-- [![Deploy](https://github.com/jskyzero/design.jskyzero.com/actions/workflows/deploy.yml/badge.svg)](https://github.com/jskyzero/design.jskyzero.com/actions/workflows/deploy.yml) -->
-<!-- ![GitHub last commit](https://img.shields.io/github/last-commit/jskyzero/design.jskyzero.com) -->
-<!-- ![clarity sessions](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/jskyzero/2b7d19a42054b8eff6e4b9b228a80079/raw/clarity-stats.json) -->
+[![Deploy](https://github.com/act-wiki/designer-notes/actions/workflows/deploy.yml/badge.svg)](https://github.com/act-wiki/designer-notes/actions/workflows/deploy.yml)
+![GitHub last commit](https://img.shields.io/github/last-commit/act-wiki/designer-notes)
 
 <!-- jskyzero's notes about game designer. -->
 

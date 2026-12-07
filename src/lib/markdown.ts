@@ -9,7 +9,6 @@ import rehypeShiki from '@shikijs/rehype';
 import { visit } from 'unist-util-visit';
 import type { Element, Root } from 'hast';
 import { renderArbTable } from './arb.ts';
-import { detectGitHubRepo } from './git.ts';
 import { rehypeResponsiveImages } from './responsive-images.ts';
 import { rehypeSectionProcessor } from './section-processor.ts';
 import { siteConfig } from '../config.ts';
@@ -100,7 +99,6 @@ function parseIalClasses(line: string): string[] | null {
 
 /**
  * 兼容历史 Markdown 中的少量 Liquid 标签与 Kramdown 表格语法：
- * - {% if site.github_repo == '...' %}...{% endif %}
  * - {% mermaid %}...{% endmermaid %}
  * - {% include arb.html filter="..." %}
  * - {% for list in page.lists %} / {% include lists.html ... %}
@@ -111,20 +109,13 @@ function preprocessMarkdown(
   options: RenderMarkdownOptions
 ): { markdown: string; hasMermaid: boolean } {
   const sourceDir = options.sourceDir ?? process.cwd();
-  const githubRepo = detectGitHubRepo(sourceDir);
   const fm = options.frontmatter ?? {};
   const postMap = options.postMap ?? new Map<string, PostRef>();
   let hasMermaid = false;
 
   let text = raw.replace(/\r\n/g, '\n');
 
-  // 1. {% if site.github_repo == '...' %}...{% endif %}
-  text = text.replace(
-    /\{%-?\s*if\s+site\.github_repo\s*==\s*['"]([^'"]+)['"]\s*-?%\}([\s\S]*?)\{%-?\s*endif\s*-?%\}/g,
-    (_m, expectedRepo: string, inner: string) => (githubRepo === expectedRepo ? inner : '')
-  );
-
-  // 2. {% mermaid %}...{% endmermaid %}
+  // 1. {% mermaid %}...{% endmermaid %}
   text = text.replace(
     /\{%-?\s*mermaid\s*-?%\}([\s\S]*?)\{%-?\s*endmermaid\s*-?%\}/g,
     (_m, body: string) => {
