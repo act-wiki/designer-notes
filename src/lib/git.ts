@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 
 export interface RevisionEntry {
@@ -19,8 +20,17 @@ export interface PostRevisionData {
   summary: RevisionSummary | null;
 }
 
+interface LegacyGitLogFile {
+  source?: string;
+  branch?: string;
+  headCommit?: string;
+  reinitCommit?: string;
+  posts?: Record<string, RevisionEntry[]>;
+}
+
 const repoCache = new Map<string, string | null>();
 const gitRootCache = new Map<string, string | null>();
+const legacyLogCache = new Map<string, LegacyGitLogFile | null>();
 const revisionCache = new Map<string, RevisionEntry[]>();
 
 export function parseGitHubNwo(url: string | null | undefined): string | null {
@@ -83,6 +93,79 @@ function getGitTopLevel(sourceDir: string): string | null {
   return root;
 }
 
+function loadLegacyGitLog(sourceDir: string): LegacyGitLogFile | null {
+  const key = path.resolve(sourceDir);
+  if (legacyLogCache.has(key)) return legacyLogCache.get(key) ?? null;
+
+  const filePath = path.join(key, '_data', 'legacy_git_log.json');
+  let parsed: LegacyGitLogFile | null = null;
+  if (fs.existsSync(filePath)) {
+    try {
+      parsed = JSON.parse(fs.readFileSync(filePath, 'utf8')) as LegacyGitLogFile;
+    } catch {
+      parsed = null;
+    }
+  }
+
+  legacyLogCache.set(key, parsed);
+  return parsed;
+}
+
+function resolveLegacyEntries(
+  resolvedSource: string,
+  gitTopLevel: string | null,
+  relPath: string,
+  legacy: LegacyGitLogFile | null
+): RevisionEntry[] {
+  const postsMap = legacy?.posts;
+  if (!postsMap) return [];
+
+  if (Array.isArray(postsMap[relPath]) && postsMap[relPath].length > 0) {
+    return postsMap[relPath];
+  }
+
+  // 若旧文章在重新初始化后被移动/重命名，则按首次添加路径回查历史记录
+  if (gitTopLevel && Object.keys(postsMap).length > 0) {
+    try {
+      const names = execFileSync(
+        'git',
+        [
+          '-C',
+          resolvedSource,
+          '-c',
+          'core.quotepath=false',
+          'log',
+          '--follow',
+          '--diff-filter=A',
+          '--name-only',
+          '--pretty=format:',
+          '--',
+          relPath,
+        ],
+        {
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'ignore'],
+        }
+      )
+        .trim()
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      for (let i = names.length - 1; i >= 0; i--) {
+        const candidate = names[i];
+        if (Array.isArray(postsMap[candidate]) && postsMap[candidate].length > 0) {
+          return postsMap[candidate];
+        }
+      }
+    } catch {
+      // 忽略路径追溯失败，直接按无历史记录处理
+    }
+  }
+
+  return [];
+}
+
 function getAllRevisions(sourceDir: string, filePath: string): RevisionEntry[] {
   const resolvedSource = path.resolve(sourceDir);
   const absFile = path.isAbsolute(filePath)
@@ -92,36 +175,66 @@ function getAllRevisions(sourceDir: string, filePath: string): RevisionEntry[] {
   if (revisionCache.has(cacheKey)) return revisionCache.get(cacheKey)!;
 
   const gitTopLevel = getGitTopLevel(resolvedSource);
-  if (!gitTopLevel) {
-    revisionCache.set(cacheKey, []);
-    return [];
-  }
+  const baseRoot = gitTopLevel ?? resolvedSource;
+  const relPath = path.relative(baseRoot, absFile).split(path.sep).join('/');
 
-  const relPath = path.relative(gitTopLevel, absFile).split(path.sep).join('/');
   let output = '';
-  try {
-    output = execFileSync(
-      'git',
-      ['-C', resolvedSource, 'log', '--follow', '--pretty=%ci|%an|%s', '--', relPath],
-      {
-        encoding: 'utf8',
-        stdio: ['ignore', 'pipe', 'ignore'],
-      }
-    ).trim();
-  } catch {
-    output = '';
+  if (gitTopLevel) {
+    try {
+      output = execFileSync(
+        'git',
+        ['-C', resolvedSource, 'log', '--follow', '--pretty=%H%x1f%ci%x1f%an%x1f%s', '--', relPath],
+        {
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'ignore'],
+        }
+      ).trim();
+    } catch {
+      output = '';
+    }
   }
 
-  const entries: RevisionEntry[] = output
+  const currentWithHash = output
     ? output.split(/\r?\n/).filter(Boolean).map((line) => {
-        const parts = line.split('|');
+        const parts = line.split('\x1f');
         return {
-          date: (parts[0] ?? '').trim(),
-          author: (parts[1] ?? '').trim(),
-          message: parts.slice(2).join('|').trim(),
+          hash: (parts[0] ?? '').trim(),
+          date: (parts[1] ?? '').trim(),
+          author: (parts[2] ?? '').trim(),
+          message: parts.slice(3).join('\x1f').trim(),
         };
       })
     : [];
+
+  const legacy = loadLegacyGitLog(resolvedSource);
+  const legacyEntries = resolveLegacyEntries(resolvedSource, gitTopLevel, relPath, legacy);
+
+  let entries: RevisionEntry[];
+  if (legacyEntries.length > 0) {
+    const reinitCommit = legacy?.reinitCommit?.trim();
+    const filteredCurrent: RevisionEntry[] = currentWithHash
+      .filter((item) => !(reinitCommit && item.hash && item.hash.startsWith(reinitCommit)))
+      .map(({ date, author, message }) => ({ date, author, message }));
+
+    const seen = new Set<string>();
+    entries = [];
+    for (const item of [...filteredCurrent, ...legacyEntries]) {
+      const sig = `${item.date ?? ''}\x1f${item.author ?? ''}\x1f${item.message}`;
+      if (seen.has(sig)) continue;
+      seen.add(sig);
+      entries.push({
+        date: item.date ?? null,
+        author: item.author ?? null,
+        message: item.message,
+      });
+    }
+  } else {
+    entries = currentWithHash.map(({ date, author, message }) => ({
+      date,
+      author,
+      message,
+    }));
+  }
 
   revisionCache.set(cacheKey, entries);
   return entries;
@@ -167,6 +280,7 @@ export function getPostRevisions(
 export function clearGitCaches(): void {
   repoCache.clear();
   gitRootCache.clear();
+  legacyLogCache.clear();
   revisionCache.clear();
 }
 

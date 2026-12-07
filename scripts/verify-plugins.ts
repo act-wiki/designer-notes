@@ -89,6 +89,73 @@ withTempDir('revision-fixture-', (dir) => {
   assert.equal(disabled.summary, null);
 });
 
+// 2.5 Legacy git log merge fixture
+withTempDir('legacy-revision-fixture-', (dir) => {
+  const oldPost = '_posts/old-post.md';
+  const newPost = '_posts/new-post.md';
+  const oldPath = path.join(dir, oldPost);
+  const newPath = path.join(dir, newPost);
+  fs.mkdirSync(path.dirname(oldPath), { recursive: true });
+  fs.mkdirSync(path.join(dir, '_data'), { recursive: true });
+
+  execFileSync('git', ['-C', dir, 'init', '-q']);
+  execFileSync('git', ['-C', dir, 'config', 'core.autocrlf', 'false']);
+  execFileSync('git', ['-C', dir, 'config', 'user.name', 'fixture']);
+  execFileSync('git', ['-C', dir, 'config', 'user.email', 'fixture@example.com']);
+
+  fs.writeFileSync(oldPath, '# Old Post\n');
+  execFileSync('git', ['-C', dir, 'add', '-A']);
+  execFileSync('git', ['-C', dir, 'commit', '-q', '-m', 'Initial commit: reinit'], {
+    env: {
+      ...process.env,
+      GIT_AUTHOR_DATE: '2026-10-18 17:40:18 +0800',
+      GIT_COMMITTER_DATE: '2026-10-18 17:40:18 +0800',
+    },
+  });
+  const reinitHash = execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+
+  fs.writeFileSync(oldPath, '# Old Post updated\n');
+  fs.writeFileSync(newPath, '# New Post\n');
+  execFileSync('git', ['-C', dir, 'add', '-A']);
+  execFileSync('git', ['-C', dir, 'commit', '-q', '-m', 'post-reinit update'], {
+    env: {
+      ...process.env,
+      GIT_AUTHOR_DATE: '2026-12-08 03:00:00 +0800',
+      GIT_COMMITTER_DATE: '2026-12-08 03:00:00 +0800',
+    },
+  });
+
+  fs.writeFileSync(
+    path.join(dir, '_data', 'legacy_git_log.json'),
+    JSON.stringify({
+      reinitCommit: reinitHash,
+      posts: {
+        [oldPost]: [
+          { date: '2024-05-14 12:00:00 +0800', author: 'jskyzero', message: 'legacy edit' },
+          { date: '2021-07-19 10:00:00 +0800', author: 'jskyzero', message: 'legacy create' },
+        ],
+      },
+    })
+  );
+
+  clearGitCaches();
+  const merged = getPostRevisions(dir, oldPost);
+  assert.ok(merged.summary && merged.revisions);
+  assert.equal(merged.summary.count, 3, 'Merged old post should skip reinit commit and count new + legacy');
+  assert.equal(merged.summary.createdAt, '2021-07-19 10:00:00 +0800');
+  assert.equal(merged.summary.updatedAt, '2026-12-08 03:00:00 +0800');
+  assert.equal(
+    merged.revisions.some((r) => r.message === 'Initial commit: reinit'),
+    false,
+    'Synthetic reinit commit must be omitted when legacy history exists'
+  );
+
+  const brandNew = getPostRevisions(dir, newPost);
+  assert.ok(brandNew.summary && brandNew.revisions);
+  assert.equal(brandNew.summary.count, 1, 'New post without legacy entry uses current git log directly');
+  assert.equal(brandNew.revisions[0].message, 'post-reinit update');
+});
+
 // 3. Responsive images plugin fixture
 withTempDir('responsive-plugin-', (dir) => {
   fs.mkdirSync(path.join(dir, '_data'), { recursive: true });

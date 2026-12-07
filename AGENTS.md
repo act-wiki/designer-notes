@@ -30,7 +30,7 @@ npm run images           # 响应式图片管线（Sharp -> WebP）
 - 构建管线插件：`src/lib/`
   - `section-processor.ts`：Rehype 标题编号、`<section class="content-section">` 分节、PRO 徽章与内联/侧栏 TOC。
   - `responsive-images.ts`：Rehype 响应式 `<picture>` 注入（读取 `_data/responsive_images.json`）。
-  - `git.ts`：GitHub 仓库自动探测与 `git log --follow` 修订历史。
+  - `git.ts`：GitHub 仓库自动探测与 `git log --follow` 修订历史（自动合并 `_data/legacy_git_log.json` 中的历史记录）。
   - `arb.ts`：`_data/ARB.csv` BOSS 表格渲染。
   - `markdown.ts`：Markdown（Remark/Rehype + Shiki Monokai）及历史 Liquid/Kramdown 语法兼容层。
 - 静态资源集成：`src/integrations/site-assets.ts`（开发期直出 `assets/`；构建期复制 `assets/` 到 `dist/assets/` 并排除 `assets/draw.io`、`*.pptx`、`*.drawio`、`*.xmind`，同时复制 `CNAME`）。

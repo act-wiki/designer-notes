@@ -4,7 +4,7 @@
 
 <!-- jskyzero's notes about game designer. -->
 
-<img alt="design jskyzero com_(iPad Mini)" src="https://github.com/user-attachments/assets/63868fa0-8475-42b7-a4c0-7ecb85009683" />
+<img alt="design.jskyzero.com preview (iPad Mini)" src="docs/preview.png" />
 
 ## Local Development
 

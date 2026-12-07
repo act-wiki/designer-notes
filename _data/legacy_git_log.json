@@ -1,0 +1,6422 @@
+{
+  "source": "https://github.com/oYOvOYo/design.jskyzero.com",
+  "branch": "jekyll",
+  "headCommit": "bdc9d4fdca4b826645cf8d473fffea6880f3bd24",
+  "reinitCommit": "4f4aae1973293970959c55105394e9d52770be1d",
+  "posts": {
+    "_posts/1.动作游戏分析/2022-07-22-mhrsb_ai.md": [
+      {
+        "date": "2024-10-27 22:48:01 +0800",
+        "author": "jskyzero",
+        "message": "✨ update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-12-29 12:35:41 +0800",
+        "author": "jskyzero",
+        "message": "📝 update index"
+      },
+      {
+        "date": "2023-07-18 16:03:57 +0800",
+        "author": "jskyzero",
+        "message": "🐛 修错别字"
+      },
+      {
+        "date": "2023-07-18 01:41:28 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish 怪物猎人中的AI出招设计"
+      },
+      {
+        "date": "2023-07-17 19:47:40 +0800",
+        "author": "jskyzero",
+        "message": "📝 update mhrsb ai"
+      },
+      {
+        "date": "2023-07-06 11:26:07 +0800",
+        "author": "jskyzero",
+        "message": "finish mhrsb ai"
+      },
+      {
+        "date": "2023-07-06 11:07:26 +0800",
+        "author": "jskyzero",
+        "message": "🔥 rm drawio"
+      },
+      {
+        "date": "2023-07-05 01:40:52 +0800",
+        "author": "jskyzero",
+        "message": "add 爵银龙"
+      },
+      {
+        "date": "2023-05-30 19:56:58 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish 盲人摸象"
+      },
+      {
+        "date": "2023-05-29 20:31:36 +0800",
+        "author": "jskyzero",
+        "message": "update 盲人摸象"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2023-05-27 14:50:58 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:change file folder"
+      },
+      {
+        "date": "2023-05-27 14:33:21 +0800",
+        "author": "jskyzero",
+        "message": "🚚 change file folder"
+      },
+      {
+        "date": "2023-05-26 20:49:54 +0800",
+        "author": "jskyzero",
+        "message": "finish 繁多的状态机 part"
+      },
+      {
+        "date": "2023-05-26 12:26:14 +0800",
+        "author": "jskyzero",
+        "message": "update 前言 & 拆包"
+      },
+      {
+        "date": "2023-05-17 17:26:05 +0800",
+        "author": "jskyzero",
+        "message": "📝 start 拆包 part"
+      },
+      {
+        "date": "2023-05-11 19:40:08 +0800",
+        "author": "jskyzero",
+        "message": "update index in 动作分析：怪猎AI设计"
+      },
+      {
+        "date": "2023-01-18 22:17:43 +0800",
+        "author": "jskyzero",
+        "message": "🐛 hide unfinished works"
+      },
+      {
+        "date": "2022-12-05 18:59:27 +0800",
+        "author": "jskyzero",
+        "message": "📝 add long-term-maintenance"
+      },
+      {
+        "date": "2022-10-07 19:19:04 +0800",
+        "author": "jskyzero",
+        "message": "update pro tag"
+      },
+      {
+        "date": "2022-09-18 18:23:57 +0800",
+        "author": "jskyzero",
+        "message": "update mh part"
+      },
+      {
+        "date": "2022-09-02 19:33:50 +0800",
+        "author": "jskyzero",
+        "message": "update 怪物猎人的战斗数值设计"
+      },
+      {
+        "date": "2022-07-22 19:32:31 +0800",
+        "author": "jskyzero",
+        "message": "📝 add mhrsb ai"
+      }
+    ],
+    "_posts/1.动作游戏分析/2022-09-22-wolong_action_system.md": [
+      {
+        "date": "2024-05-14 02:54:42 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 动作游戏的本质 & update structure"
+      },
+      {
+        "date": "2024-05-07 12:04:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-12-29 12:35:41 +0800",
+        "author": "jskyzero",
+        "message": "📝 update index"
+      },
+      {
+        "date": "2023-10-30 00:01:08 +0800",
+        "author": "jskyzero",
+        "message": "✨ update pro tag"
+      },
+      {
+        "date": "2023-10-20 22:11:23 +0800",
+        "author": "jskyzero",
+        "message": "📝 update config"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2023-04-01 11:28:24 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2022-10-12 18:37:38 +0800",
+        "author": "jskyzero",
+        "message": "🐛 修改错别字与表述问题"
+      },
+      {
+        "date": "2022-10-12 12:46:33 +0800",
+        "author": "jskyzero",
+        "message": "finish 简短总结"
+      },
+      {
+        "date": "2022-10-11 08:11:14 +0800",
+        "author": "jskyzero",
+        "message": "update 攻防转换一瞬间：气势槽"
+      },
+      {
+        "date": "2022-10-11 00:05:31 +0800",
+        "author": "jskyzero",
+        "message": "update 铺垫2：玩家与怪物的体力槽"
+      },
+      {
+        "date": "2022-10-08 00:10:49 +0800",
+        "author": "jskyzero",
+        "message": "finish 必要铺垫：角色行为拆分"
+      },
+      {
+        "date": "2022-10-07 19:19:04 +0800",
+        "author": "jskyzero",
+        "message": "update pro tag"
+      },
+      {
+        "date": "2022-09-28 16:46:08 +0800",
+        "author": "jskyzero",
+        "message": "🍱 update gif"
+      },
+      {
+        "date": "2022-09-27 21:03:28 +0800",
+        "author": "jskyzero",
+        "message": "update 角色能力"
+      },
+      {
+        "date": "2022-09-26 18:46:04 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gif"
+      },
+      {
+        "date": "2022-09-22 20:28:24 +0800",
+        "author": "jskyzero",
+        "message": "mv 《卧龙》气势槽设计杂谈"
+      },
+      {
+        "date": "2022-09-22 20:18:32 +0800",
+        "author": "jskyzero",
+        "message": "add 《卧龙》气势槽设计杂谈"
+      }
+    ],
+    "_posts/1.动作游戏分析/2023-02-17-sekiro_lion_tamarin.md": [
+      {
+        "date": "2024-10-27 22:48:01 +0800",
+        "author": "jskyzero",
+        "message": "✨ update structure"
+      },
+      {
+        "date": "2024-09-20 21:39:37 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2024-05-14 02:54:42 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 动作游戏的本质 & update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-12-29 12:35:41 +0800",
+        "author": "jskyzero",
+        "message": "📝 update index"
+      },
+      {
+        "date": "2023-10-30 00:01:08 +0800",
+        "author": "jskyzero",
+        "message": "✨ update pro tag"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2023-05-27 14:33:21 +0800",
+        "author": "jskyzero",
+        "message": "🚚 change file folder"
+      },
+      {
+        "date": "2023-04-01 11:28:24 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2023-03-30 12:32:57 +0800",
+        "author": "jskyzero",
+        "message": "📝 fix error"
+      },
+      {
+        "date": "2023-02-25 23:31:27 +0800",
+        "author": "jskyzero",
+        "message": "📝 修措辞"
+      },
+      {
+        "date": "2023-02-25 21:16:37 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish 拆包看狮子猿动作设计"
+      },
+      {
+        "date": "2023-02-24 13:35:59 +0800",
+        "author": "jskyzero",
+        "message": "almost finish 拆包看狮子猿动作设计"
+      },
+      {
+        "date": "2023-02-23 20:30:54 +0800",
+        "author": "jskyzero",
+        "message": "📝 update index"
+      },
+      {
+        "date": "2023-02-19 09:50:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 分布总览"
+      },
+      {
+        "date": "2023-02-18 18:03:17 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 《只狼》狮子猿动作设计分析"
+      },
+      {
+        "date": "2023-02-17 20:26:10 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 《只狼》狮子猿动作设计分析"
+      }
+    ],
+    "_posts/1.动作游戏分析/2023-10-10-sekiro_lion_tamarin_AI.md": [
+      {
+        "date": "2024-10-27 22:48:01 +0800",
+        "author": "jskyzero",
+        "message": "✨ update structure"
+      },
+      {
+        "date": "2024-07-19 19:56:14 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2024-06-24 19:09:52 +0800",
+        "author": "jskyzero",
+        "message": "update 参考"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-12-29 12:35:41 +0800",
+        "author": "jskyzero",
+        "message": "📝 update index"
+      },
+      {
+        "date": "2023-11-13 19:34:59 +0800",
+        "author": "jskyzero",
+        "message": "📝 add GDC"
+      },
+      {
+        "date": "2023-11-09 12:32:00 +0800",
+        "author": "jskyzero",
+        "message": "add 相关阅读"
+      },
+      {
+        "date": "2023-11-07 00:45:27 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix error"
+      },
+      {
+        "date": "2023-11-06 14:39:46 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix error"
+      },
+      {
+        "date": "2023-11-06 14:02:34 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish 拆包看狮子猿AI设计"
+      },
+      {
+        "date": "2023-11-03 19:45:26 +0800",
+        "author": "jskyzero",
+        "message": "📝 almost finish"
+      },
+      {
+        "date": "2023-11-01 17:17:04 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 小结"
+      },
+      {
+        "date": "2023-11-01 14:09:23 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 感受与细节设计"
+      },
+      {
+        "date": "2023-10-31 17:21:42 +0800",
+        "author": "jskyzero",
+        "message": "📝 almost finish 其他架构逻辑"
+      },
+      {
+        "date": "2023-10-30 21:03:59 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 行为队列 & 条件检测"
+      },
+      {
+        "date": "2023-10-30 00:00:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 update main structure"
+      },
+      {
+        "date": "2023-10-27 15:49:01 +0800",
+        "author": "jskyzero",
+        "message": "add 初步的体验反推"
+      },
+      {
+        "date": "2023-10-26 20:01:11 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 拆包看狮子猿AI设计"
+      },
+      {
+        "date": "2023-10-10 18:09:14 +0800",
+        "author": "jskyzero",
+        "message": "add 拆包看狮子猿AI设计"
+      }
+    ],
+    "_posts/1.动作游戏分析/archive/2022-03-07-ActionReferencePlayer.md": [
+      {
+        "date": "2024-07-31 14:30:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 update project 2024"
+      },
+      {
+        "date": "2024-07-31 14:30:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 change structure"
+      },
+      {
+        "date": "2023-05-27 14:50:58 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:change file folder"
+      },
+      {
+        "date": "2023-01-18 22:17:43 +0800",
+        "author": "jskyzero",
+        "message": "🐛 hide unfinished works"
+      },
+      {
+        "date": "2022-11-22 14:48:47 +0800",
+        "author": "jskyzero",
+        "message": "update 动作设计参考"
+      },
+      {
+        "date": "2022-09-13 10:17:29 +0800",
+        "author": "jskyzero",
+        "message": "add 动作设计参考与赏析·BOSS篇"
+      },
+      {
+        "date": "2022-06-17 16:41:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 update action game"
+      },
+      {
+        "date": "2022-06-17 16:08:02 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 街霸VI"
+      },
+      {
+        "date": "2022-06-17 14:48:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update index"
+      },
+      {
+        "date": "2022-04-29 13:04:33 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 动作游戏设计参考"
+      },
+      {
+        "date": "2022-04-19 12:32:54 +0800",
+        "author": "jskyzero",
+        "message": "update MOBA游戏 王者荣耀"
+      },
+      {
+        "date": "2022-04-15 12:20:03 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 王者荣耀"
+      },
+      {
+        "date": "2022-04-15 11:58:12 +0800",
+        "author": "jskyzero",
+        "message": "📝 update article"
+      },
+      {
+        "date": "2022-04-13 23:54:09 +0800",
+        "author": "jskyzero",
+        "message": "📝 update config & 动作游戏设计参考"
+      },
+      {
+        "date": "2022-04-13 13:28:53 +0800",
+        "author": "jskyzero",
+        "message": "update 学术讨论"
+      },
+      {
+        "date": "2022-04-12 13:36:34 +0800",
+        "author": "jskyzero",
+        "message": "📝 update article"
+      },
+      {
+        "date": "2022-04-06 08:59:31 +0800",
+        "author": "jskyzero",
+        "message": "📝 施工中"
+      },
+      {
+        "date": "2022-03-30 12:40:06 +0800",
+        "author": "jskyzero",
+        "message": "📝 update article"
+      },
+      {
+        "date": "2022-03-29 12:55:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 标准体验"
+      },
+      {
+        "date": "2022-03-15 01:11:54 +0800",
+        "author": "jskyzero",
+        "message": "📝 add content"
+      },
+      {
+        "date": "2022-03-10 21:20:04 +0800",
+        "author": "jskyzero",
+        "message": "🎨 change file name"
+      },
+      {
+        "date": "2022-03-09 23:40:18 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix error"
+      },
+      {
+        "date": "2022-03-09 14:04:36 +0800",
+        "author": "jskyzero",
+        "message": "add NOT-孤身一人——其四十四"
+      },
+      {
+        "date": "2022-03-08 14:57:50 +0800",
+        "author": "jskyzero",
+        "message": "📝 add a lot reference & delete useless file"
+      },
+      {
+        "date": "2022-03-07 20:56:09 +0800",
+        "author": "jskyzero",
+        "message": "update 动作设计参考库"
+      },
+      {
+        "date": "2022-03-07 20:14:04 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 动作设计参考库"
+      }
+    ],
+    "_posts/1.动作游戏分析/archive/2022-09-13-ActionReferenceBoss.md": [
+      {
+        "date": "2026-04-30 00:10:10 +0800",
+        "author": "jskyzero",
+        "message": "refine theme structure and article sections"
+      },
+      {
+        "date": "2024-07-31 14:30:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 update project 2024"
+      },
+      {
+        "date": "2024-07-31 14:30:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 change structure"
+      },
+      {
+        "date": "2024-05-13 01:09:36 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla & rm boss"
+      },
+      {
+        "date": "2024-05-07 12:04:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:47:59 +0800",
+        "author": "jskyzero",
+        "message": "🎨 re:test change structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-12-29 12:35:41 +0800",
+        "author": "jskyzero",
+        "message": "📝 update index"
+      },
+      {
+        "date": "2023-10-23 20:44:09 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2023-10-16 19:55:36 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 装甲核心6"
+      },
+      {
+        "date": "2023-10-05 12:36:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 狂野之心"
+      },
+      {
+        "date": "2023-07-28 00:55:27 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 动作设计参考·BOSS篇"
+      },
+      {
+        "date": "2023-07-12 12:42:38 +0800",
+        "author": "jskyzero",
+        "message": "📝 update index"
+      },
+      {
+        "date": "2023-07-10 20:31:24 +0800",
+        "author": "jskyzero",
+        "message": "✨ almost finish arb"
+      },
+      {
+        "date": "2023-07-10 01:22:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update ARB"
+      },
+      {
+        "date": "2023-07-07 17:35:42 +0800",
+        "author": "jskyzero",
+        "message": "📝 update FF16"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2023-05-27 14:30:57 +0800",
+        "author": "jskyzero",
+        "message": "add 塞尔达传说王国之泪"
+      },
+      {
+        "date": "2023-05-27 14:14:44 +0800",
+        "author": "jskyzero",
+        "message": "🚚 test change file folder"
+      },
+      {
+        "date": "2023-04-18 18:38:16 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 战神诸神黄昏"
+      },
+      {
+        "date": "2023-04-03 16:12:31 +0800",
+        "author": "jskyzero",
+        "message": "update 动作设计参考·BOSS篇"
+      },
+      {
+        "date": "2023-04-01 16:27:19 +0800",
+        "author": "jskyzero",
+        "message": "update 动作参考"
+      },
+      {
+        "date": "2023-04-01 11:28:24 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2023-03-14 12:11:35 +0800",
+        "author": "jskyzero",
+        "message": "add 怪物猎人"
+      },
+      {
+        "date": "2023-03-13 23:35:10 +0800",
+        "author": "jskyzero",
+        "message": "fix UNKNOWN"
+      },
+      {
+        "date": "2023-03-13 20:57:18 +0800",
+        "author": "jskyzero",
+        "message": "fix table error"
+      },
+      {
+        "date": "2023-03-13 20:53:49 +0800",
+        "author": "jskyzero",
+        "message": "add 最终幻想起源"
+      },
+      {
+        "date": "2023-03-13 20:37:34 +0800",
+        "author": "jskyzero",
+        "message": "finish 仁王2"
+      },
+      {
+        "date": "2023-03-13 15:09:20 +0800",
+        "author": "jskyzero",
+        "message": "update 一些「生活」中的参考 & NIOH"
+      },
+      {
+        "date": "2023-03-13 10:22:37 +0800",
+        "author": "jskyzero",
+        "message": "finish 卧龙"
+      },
+      {
+        "date": "2023-03-11 17:32:04 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 卧龙"
+      },
+      {
+        "date": "2023-03-10 18:14:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 add ⭐️"
+      },
+      {
+        "date": "2023-03-10 17:49:10 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 卧龙"
+      },
+      {
+        "date": "2023-03-10 12:17:47 +0800",
+        "author": "jskyzero",
+        "message": "update project & ACT BOSS"
+      },
+      {
+        "date": "2023-03-07 20:49:12 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2023-02-17 20:26:10 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 《只狼》狮子猿动作设计分析"
+      },
+      {
+        "date": "2023-02-05 19:12:13 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla & 空洞骑士"
+      },
+      {
+        "date": "2023-02-03 20:10:20 +0800",
+        "author": "jskyzero",
+        "message": "finish 空洞骑士"
+      },
+      {
+        "date": "2023-02-02 19:06:20 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 空洞骑士"
+      },
+      {
+        "date": "2023-02-02 16:36:28 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 空洞骑士"
+      },
+      {
+        "date": "2023-01-25 19:49:29 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 空洞骑士"
+      },
+      {
+        "date": "2023-01-18 22:17:43 +0800",
+        "author": "jskyzero",
+        "message": "🐛 hide unfinished works"
+      },
+      {
+        "date": "2023-01-07 23:06:52 +0800",
+        "author": "jskyzero",
+        "message": "update 空洞骑士"
+      },
+      {
+        "date": "2022-12-02 20:44:02 +0800",
+        "author": "jskyzero",
+        "message": "add 怪物猎人世界"
+      },
+      {
+        "date": "2022-12-01 21:40:52 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 空洞骑士"
+      },
+      {
+        "date": "2022-11-22 14:48:47 +0800",
+        "author": "jskyzero",
+        "message": "update 动作设计参考"
+      },
+      {
+        "date": "2022-09-18 18:28:16 +0800",
+        "author": "jskyzero",
+        "message": "add 动作设计参考与赏析·BOSS篇"
+      },
+      {
+        "date": "2022-09-13 10:17:29 +0800",
+        "author": "jskyzero",
+        "message": "add 动作设计参考与赏析·BOSS篇"
+      }
+    ],
+    "_posts/1.动作游戏分析/外链/2024-04-04-12_action_design_type.md": [
+      {
+        "date": "2025-08-05 01:47:38 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-10-27 22:55:14 +0800",
+        "author": "jskyzero",
+        "message": "🎨 add 动作游戏设计"
+      },
+      {
+        "date": "2024-09-20 21:39:37 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2024-07-31 18:21:05 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2024-05-14 02:54:42 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 动作游戏的本质 & update structure"
+      },
+      {
+        "date": "2024-05-07 12:04:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-04-12 00:44:41 +0800",
+        "author": "jskyzero",
+        "message": "add 战斗玩法：十二种动作机制"
+      }
+    ],
+    "_posts/1.动作游戏分析/外链/2024-07-31-action_design_pve.md": [
+      {
+        "date": "2024-10-27 22:55:14 +0800",
+        "author": "jskyzero",
+        "message": "🎨 add 动作游戏设计"
+      },
+      {
+        "date": "2024-09-20 21:39:37 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2024-07-31 18:21:05 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2024-07-31 14:30:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 update project 2024"
+      }
+    ],
+    "_posts/1.动作游戏分析/经典/2023-11-13-ACT_with_GDC.md": [
+      {
+        "date": "2026-08-20 23:05:53 +0800",
+        "author": "jskyzero",
+        "message": "add 动作游戏设计知识库.AI驱动"
+      },
+      {
+        "date": "2026-04-06 04:01:57 +0800",
+        "author": "jskyzero",
+        "message": "update GDC"
+      },
+      {
+        "date": "2026-04-06 03:46:39 +0800",
+        "author": "jskyzero",
+        "message": "update GDC"
+      },
+      {
+        "date": "2026-04-06 03:41:28 +0800",
+        "author": "jskyzero",
+        "message": "update GDC"
+      },
+      {
+        "date": "2026-04-06 01:45:34 +0800",
+        "author": "jskyzero",
+        "message": "update gdc"
+      },
+      {
+        "date": "2026-04-06 01:32:22 +0800",
+        "author": "jskyzero",
+        "message": "update GDC"
+      },
+      {
+        "date": "2026-04-06 01:19:58 +0800",
+        "author": "jskyzero",
+        "message": "update GDC 动作游戏分享精选"
+      },
+      {
+        "date": "2026-02-05 18:23:53 +0800",
+        "author": "jskyzero",
+        "message": "add 2017-仁王"
+      },
+      {
+        "date": "2026-02-05 15:39:51 +0800",
+        "author": "jskyzero",
+        "message": "add SSS"
+      },
+      {
+        "date": "2026-02-05 14:46:04 +0800",
+        "author": "jskyzero",
+        "message": "add mhw"
+      },
+      {
+        "date": "2025-11-15 17:04:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update nier"
+      },
+      {
+        "date": "2025-11-15 16:19:33 +0800",
+        "author": "jskyzero",
+        "message": "update 2018-尼尔"
+      },
+      {
+        "date": "2025-02-05 21:21:23 +0800",
+        "author": "jskyzero",
+        "message": "add 知久 温-关卡设计术语"
+      },
+      {
+        "date": "2024-11-06 01:45:36 +0800",
+        "author": "jskyzero",
+        "message": "📝 rm space in title"
+      },
+      {
+        "date": "2024-10-27 22:55:14 +0800",
+        "author": "jskyzero",
+        "message": "🎨 add 动作游戏设计"
+      },
+      {
+        "date": "2024-10-27 22:48:01 +0800",
+        "author": "jskyzero",
+        "message": "✨ update structure"
+      },
+      {
+        "date": "2024-09-22 23:37:48 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gdc"
+      },
+      {
+        "date": "2024-09-20 22:57:17 +0800",
+        "author": "jskyzero",
+        "message": "📝 test trigger"
+      },
+      {
+        "date": "2024-09-20 22:32:07 +0800",
+        "author": "jskyzero",
+        "message": "📝 test gdc trigger"
+      },
+      {
+        "date": "2024-09-20 21:39:37 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2024-09-18 20:44:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 update GDC动作游戏分享精选"
+      },
+      {
+        "date": "2024-05-15 01:14:39 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-05-14 12:29:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-05-14 02:54:42 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 动作游戏的本质 & update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-02-02 14:52:29 +0800",
+        "author": "jskyzero",
+        "message": "⚡️ rm some parts"
+      },
+      {
+        "date": "2024-02-02 02:44:27 +0800",
+        "author": "jskyzero",
+        "message": "update GDC：ACT相关分享汇总"
+      },
+      {
+        "date": "2024-01-26 14:04:49 +0800",
+        "author": "jskyzero",
+        "message": "📝 add more title todo"
+      },
+      {
+        "date": "2024-01-02 20:55:15 +0800",
+        "author": "jskyzero",
+        "message": "✨ add gdc-4"
+      },
+      {
+        "date": "2024-01-02 19:47:59 +0800",
+        "author": "jskyzero",
+        "message": "🎨 re:test change structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-12-29 12:35:41 +0800",
+        "author": "jskyzero",
+        "message": "📝 update index"
+      },
+      {
+        "date": "2023-11-13 19:34:59 +0800",
+        "author": "jskyzero",
+        "message": "📝 add GDC"
+      }
+    ],
+    "_posts/1.动作游戏分析/经典/2024-05-14-ActionGameDesign.md": [
+      {
+        "date": "2025-09-20 18:37:47 +0800",
+        "author": "jskyzero",
+        "message": "add 反馈（Feedback）"
+      },
+      {
+        "date": "2025-08-05 17:14:46 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 动作游戏的本质"
+      },
+      {
+        "date": "2025-08-05 01:47:38 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2025-08-04 21:57:02 +0800",
+        "author": "jskyzero",
+        "message": "update 动作游戏的本质"
+      },
+      {
+        "date": "2025-08-04 21:32:22 +0800",
+        "author": "jskyzero",
+        "message": "update 动作游戏的本质"
+      },
+      {
+        "date": "2025-07-24 02:27:45 +0800",
+        "author": "jskyzero",
+        "message": "update 动作游戏的本质"
+      },
+      {
+        "date": "2025-03-11 16:09:53 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 游戏设计：风险与回报"
+      },
+      {
+        "date": "2025-01-29 22:09:28 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 认知目标"
+      },
+      {
+        "date": "2025-01-29 21:30:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 修改措辞"
+      },
+      {
+        "date": "2024-12-27 21:39:29 +0800",
+        "author": "jskyzero",
+        "message": "📝 修复错别字"
+      },
+      {
+        "date": "2024-12-27 21:22:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 动作游戏的本质"
+      },
+      {
+        "date": "2024-10-27 22:55:14 +0800",
+        "author": "jskyzero",
+        "message": "🎨 add 动作游戏设计"
+      },
+      {
+        "date": "2024-09-20 21:39:37 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2024-09-09 13:32:38 +0800",
+        "author": "jskyzero",
+        "message": "📝 fix 错别字"
+      },
+      {
+        "date": "2024-09-07 13:50:58 +0800",
+        "author": "jskyzero",
+        "message": "📝 add xmind"
+      },
+      {
+        "date": "2024-09-03 12:34:18 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 奖惩导向"
+      },
+      {
+        "date": "2024-09-02 02:33:09 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 动作游戏的本质"
+      },
+      {
+        "date": "2024-05-14 12:50:54 +0800",
+        "author": "jskyzero",
+        "message": "📝 修措辞"
+      },
+      {
+        "date": "2024-05-14 02:54:42 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 动作游戏的本质 & update structure"
+      }
+    ],
+    "_posts/1.动作游戏分析/经典/2025-03-16-ActionGameDesign2.md": [
+      {
+        "date": "2026-05-24 11:44:21 +0800",
+        "author": "jskyzero",
+        "message": "update design2"
+      },
+      {
+        "date": "2025-08-04 21:46:02 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 动作游戏的哲学"
+      },
+      {
+        "date": "2025-03-25 21:48:06 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 游戏设计的SSS方法"
+      },
+      {
+        "date": "2025-03-16 16:56:35 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 动作游戏的哲学"
+      }
+    ],
+    "_posts/1.动作游戏分析/经典/2025-03-25-SSS.md": [
+      {
+        "date": "2025-09-22 18:55:32 +0800",
+        "author": "jskyzero",
+        "message": "📝 替换重要"
+      },
+      {
+        "date": "2025-09-22 18:50:53 +0800",
+        "author": "jskyzero",
+        "message": "📝 修错别字"
+      },
+      {
+        "date": "2025-09-20 18:39:51 +0800",
+        "author": "jskyzero",
+        "message": "✨ 修改措辞"
+      },
+      {
+        "date": "2025-09-20 18:37:47 +0800",
+        "author": "jskyzero",
+        "message": "add 反馈（Feedback）"
+      },
+      {
+        "date": "2025-09-12 11:53:49 +0800",
+        "author": "jskyzero",
+        "message": "📝 修改措辞"
+      },
+      {
+        "date": "2025-09-11 19:12:56 +0800",
+        "author": "jskyzero",
+        "message": "📝 修措辞"
+      },
+      {
+        "date": "2025-09-11 13:52:05 +0800",
+        "author": "jskyzero",
+        "message": "🔥 修改错别字"
+      },
+      {
+        "date": "2025-09-11 13:36:27 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish SSS"
+      },
+      {
+        "date": "2025-09-11 09:48:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 update SSS"
+      },
+      {
+        "date": "2025-09-09 18:06:27 +0800",
+        "author": "jskyzero",
+        "message": "📝 update SSS"
+      },
+      {
+        "date": "2025-09-09 02:30:24 +0800",
+        "author": "jskyzero",
+        "message": "update SSS"
+      },
+      {
+        "date": "2025-09-08 02:27:46 +0800",
+        "author": "jskyzero",
+        "message": "📝 update SSS"
+      },
+      {
+        "date": "2025-09-08 01:58:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 📝 update SSS"
+      },
+      {
+        "date": "2025-09-06 18:56:46 +0800",
+        "author": "jskyzero",
+        "message": "修改措辞"
+      },
+      {
+        "date": "2025-09-05 13:58:59 +0800",
+        "author": "jskyzero",
+        "message": "📝 update SSS"
+      },
+      {
+        "date": "2025-09-05 13:15:56 +0800",
+        "author": "jskyzero",
+        "message": "📝 update SSS"
+      },
+      {
+        "date": "2025-09-05 09:54:16 +0800",
+        "author": "jskyzero",
+        "message": "🎨 add 用于关卡设计"
+      },
+      {
+        "date": "2025-09-04 09:15:32 +0800",
+        "author": "jskyzero",
+        "message": "📝 📝 update SSS"
+      },
+      {
+        "date": "2025-09-04 01:54:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 布局修改"
+      },
+      {
+        "date": "2025-09-04 01:46:44 +0800",
+        "author": "jskyzero",
+        "message": "✨ update SSS"
+      },
+      {
+        "date": "2025-09-03 08:21:27 +0800",
+        "author": "jskyzero",
+        "message": "📝 修改措辞"
+      },
+      {
+        "date": "2025-09-03 01:30:32 +0800",
+        "author": "jskyzero",
+        "message": "🎨 修改措辞"
+      },
+      {
+        "date": "2025-09-03 01:18:56 +0800",
+        "author": "jskyzero",
+        "message": "🎨 update 有关“情形-解决”的进一步讨论"
+      },
+      {
+        "date": "2025-09-03 00:07:32 +0800",
+        "author": "jskyzero",
+        "message": "🎨 rewrite:finish 上文"
+      },
+      {
+        "date": "2025-09-02 12:21:09 +0800",
+        "author": "jskyzero",
+        "message": "🎨 rewrite title"
+      },
+      {
+        "date": "2025-09-02 01:00:33 +0800",
+        "author": "jskyzero",
+        "message": "📝 hide SSS"
+      },
+      {
+        "date": "2025-09-01 23:52:31 +0800",
+        "author": "jskyzero",
+        "message": "📝 update SSS"
+      },
+      {
+        "date": "2025-08-30 22:13:30 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 说辞"
+      },
+      {
+        "date": "2025-08-25 13:43:38 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 独特性：回归特色核心"
+      },
+      {
+        "date": "2025-08-25 02:58:58 +0800",
+        "author": "jskyzero",
+        "message": "update 后续文章概要"
+      },
+      {
+        "date": "2025-08-25 02:53:40 +0800",
+        "author": "jskyzero",
+        "message": "📝 add EG"
+      },
+      {
+        "date": "2025-08-23 13:20:39 +0800",
+        "author": "jskyzero",
+        "message": "📝 update v1.2"
+      },
+      {
+        "date": "2025-08-22 21:05:27 +0800",
+        "author": "jskyzero",
+        "message": "📝 update SSS"
+      },
+      {
+        "date": "2025-08-22 03:14:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 update v1.2"
+      },
+      {
+        "date": "2025-08-22 02:51:58 +0800",
+        "author": "jskyzero",
+        "message": "📝 add v1.1"
+      },
+      {
+        "date": "2025-08-21 22:29:34 +0800",
+        "author": "jskyzero",
+        "message": "📝 update SSS"
+      },
+      {
+        "date": "2025-08-14 21:24:18 +0800",
+        "author": "jskyzero",
+        "message": "📝 update SSS & add font"
+      },
+      {
+        "date": "2025-08-14 02:18:22 +0800",
+        "author": "jskyzero",
+        "message": "add 本文尚在施工"
+      },
+      {
+        "date": "2025-08-05 22:05:53 +0800",
+        "author": "jskyzero",
+        "message": "update 根据定位分类"
+      },
+      {
+        "date": "2025-08-04 21:04:46 +0800",
+        "author": "jskyzero",
+        "message": "update 范式：固定的，可复用的，明确的情形"
+      },
+      {
+        "date": "2025-08-03 02:37:09 +0800",
+        "author": "jskyzero",
+        "message": "update 范式"
+      },
+      {
+        "date": "2025-07-24 02:39:45 +0800",
+        "author": "jskyzero",
+        "message": "📝 update SSS"
+      },
+      {
+        "date": "2025-07-24 02:10:33 +0800",
+        "author": "jskyzero",
+        "message": "update 动作游戏的本质，与相关设计方法论"
+      },
+      {
+        "date": "2025-07-14 22:37:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 update Situation / 情形"
+      },
+      {
+        "date": "2025-07-12 14:04:14 +0800",
+        "author": "jskyzero",
+        "message": "📝 修复错别字"
+      },
+      {
+        "date": "2025-07-12 13:37:02 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 动作游戏设计的SSS方法"
+      },
+      {
+        "date": "2025-07-05 15:52:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 归档文章"
+      },
+      {
+        "date": "2025-05-13 18:44:32 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 情形"
+      },
+      {
+        "date": "2025-05-13 12:24:26 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 情形"
+      },
+      {
+        "date": "2025-04-27 18:52:34 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2025-04-02 12:28:18 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 动作游戏设计的SSS方法"
+      },
+      {
+        "date": "2025-03-31 12:24:04 +0800",
+        "author": "jskyzero",
+        "message": "📝 update SSS在强调内容的玩法设计"
+      },
+      {
+        "date": "2025-03-27 19:56:02 +0800",
+        "author": "jskyzero",
+        "message": "📝 add SSS在强调玩法的设计"
+      },
+      {
+        "date": "2025-03-25 21:48:06 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 游戏设计的SSS方法"
+      }
+    ],
+    "_posts/2.游戏AI/2021-07-19-GameAI.md": [
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-07-17 01:02:36 +0800",
+        "author": "jskyzero",
+        "message": "📝 change title"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2023-05-27 14:50:58 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:change file folder"
+      },
+      {
+        "date": "2023-03-30 21:04:34 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix title"
+      },
+      {
+        "date": "2022-02-10 20:23:38 +0800",
+        "author": "jskyzero",
+        "message": "✨ change categories"
+      },
+      {
+        "date": "2021-11-20 16:53:33 +0800",
+        "author": "jskyzero",
+        "message": "✨ 🚚 add 《MHWI》内容设计分析"
+      },
+      {
+        "date": "2021-10-24 12:13:55 +0800",
+        "author": "jskyzero",
+        "message": "🐛 update tag"
+      },
+      {
+        "date": "2021-09-21 23:19:10 +0800",
+        "author": "jskyzero",
+        "message": "📝 change title"
+      },
+      {
+        "date": "2021-09-21 20:56:24 +0800",
+        "author": "jskyzero",
+        "message": "✨ add pro tag"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 14:18:40 +0800",
+        "author": "jskyzero",
+        "message": "✨ update tags"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-18 17:32:17 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 好的编辑器的若干特性"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-08-11 15:44:25 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-08-09 13:34:07 +0800",
+        "author": "jskyzero",
+        "message": "📝 format code"
+      },
+      {
+        "date": "2021-07-26 20:18:52 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix error"
+      },
+      {
+        "date": "2021-07-26 20:08:29 +0800",
+        "author": "jskyzero",
+        "message": "📝 Finish GAME AI"
+      },
+      {
+        "date": "2021-07-25 15:25:48 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update GAME AI"
+      },
+      {
+        "date": "2021-07-23 21:38:08 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update GAME AI"
+      },
+      {
+        "date": "2021-07-23 13:32:44 +0800",
+        "author": "jskyzero",
+        "message": "📝 update GameAI"
+      },
+      {
+        "date": "2021-07-23 01:44:46 +0800",
+        "author": "jskyzero",
+        "message": "📝 更新节点说明"
+      },
+      {
+        "date": "2021-07-22 23:57:13 +0800",
+        "author": "jskyzero",
+        "message": "update GameAI"
+      },
+      {
+        "date": "2021-07-22 12:14:43 +0800",
+        "author": "jskyzero",
+        "message": "update AI行为树"
+      },
+      {
+        "date": "2021-07-19 21:09:00 +0800",
+        "author": "jskyzero",
+        "message": "📝 update GameAI"
+      },
+      {
+        "date": "2021-07-19 20:26:51 +0800",
+        "author": "jskyzero",
+        "message": "add AI 行为树"
+      }
+    ],
+    "_posts/2.游戏AI/GameAIPro/2021-09-09-RandomInGameAI.md": [
+      {
+        "date": "2024-10-27 22:48:01 +0800",
+        "author": "jskyzero",
+        "message": "✨ update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-12-29 12:41:58 +0800",
+        "author": "jskyzero",
+        "message": "📝 re:update index"
+      },
+      {
+        "date": "2023-12-29 12:35:41 +0800",
+        "author": "jskyzero",
+        "message": "📝 update index"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2023-05-27 14:50:58 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:change file folder"
+      },
+      {
+        "date": "2023-03-30 21:04:34 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix title"
+      },
+      {
+        "date": "2022-10-07 19:19:04 +0800",
+        "author": "jskyzero",
+        "message": "update pro tag"
+      },
+      {
+        "date": "2022-02-10 20:23:38 +0800",
+        "author": "jskyzero",
+        "message": "✨ change categories"
+      },
+      {
+        "date": "2021-10-24 12:13:55 +0800",
+        "author": "jskyzero",
+        "message": "🐛 update tag"
+      },
+      {
+        "date": "2021-09-21 20:56:24 +0800",
+        "author": "jskyzero",
+        "message": "✨ add pro tag"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-09-13 00:07:40 +0800",
+        "author": "jskyzero",
+        "message": "🐛 修改错别字"
+      },
+      {
+        "date": "2021-09-10 17:32:47 +0800",
+        "author": "jskyzero",
+        "message": "finish 用于AI的高级随机技术"
+      },
+      {
+        "date": "2021-09-09 21:28:28 +0800",
+        "author": "jskyzero",
+        "message": "🐛  change jpg to JPG"
+      },
+      {
+        "date": "2021-09-09 21:01:35 +0800",
+        "author": "jskyzero",
+        "message": "🎨 add 用于AI的高级随机技术 & update histroy"
+      }
+    ],
+    "_posts/2.游戏AI/GameAIPro/2022-05-24-GameAISkill.md": [
+      {
+        "date": "2024-10-27 22:48:01 +0800",
+        "author": "jskyzero",
+        "message": "✨ update structure"
+      },
+      {
+        "date": "2024-07-19 19:56:14 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-02-19 20:46:16 +0800",
+        "author": "jskyzero",
+        "message": "📝 修复错别字"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-12-29 12:41:58 +0800",
+        "author": "jskyzero",
+        "message": "📝 re:update index"
+      },
+      {
+        "date": "2023-12-29 12:35:41 +0800",
+        "author": "jskyzero",
+        "message": "📝 update index"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2023-05-27 14:50:58 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:change file folder"
+      },
+      {
+        "date": "2023-03-30 21:04:34 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix title"
+      },
+      {
+        "date": "2022-10-07 19:19:04 +0800",
+        "author": "jskyzero",
+        "message": "update pro tag"
+      },
+      {
+        "date": "2022-06-17 14:48:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update index"
+      },
+      {
+        "date": "2022-06-10 09:49:18 +0800",
+        "author": "jskyzero",
+        "message": "📝 修改错别字"
+      },
+      {
+        "date": "2022-06-09 18:35:51 +0800",
+        "author": "jskyzero",
+        "message": "📝 修改措辞"
+      },
+      {
+        "date": "2022-06-08 13:48:16 +0800",
+        "author": "jskyzero",
+        "message": "finish 游戏AI开发技巧"
+      },
+      {
+        "date": "2022-06-08 13:02:02 +0800",
+        "author": "jskyzero",
+        "message": "update 游戏AI开发技巧"
+      },
+      {
+        "date": "2022-06-07 15:43:03 +0800",
+        "author": "jskyzero",
+        "message": "update 游戏AI开发技巧"
+      },
+      {
+        "date": "2022-06-07 13:32:25 +0800",
+        "author": "jskyzero",
+        "message": "add 分治法"
+      },
+      {
+        "date": "2022-06-07 12:58:35 +0800",
+        "author": "jskyzero",
+        "message": "add some index"
+      },
+      {
+        "date": "2022-05-24 18:42:39 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 游戏AI开发技巧"
+      }
+    ],
+    "_posts/2.游戏AI/GameAIPro/2023-03-27-GameAIProIndex.md": [
+      {
+        "date": "2024-10-27 22:48:01 +0800",
+        "author": "jskyzero",
+        "message": "✨ update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-12-29 12:41:58 +0800",
+        "author": "jskyzero",
+        "message": "📝 re:update index"
+      },
+      {
+        "date": "2023-12-29 12:35:41 +0800",
+        "author": "jskyzero",
+        "message": "📝 update index"
+      },
+      {
+        "date": "2023-10-10 18:09:14 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2023-05-27 14:50:58 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:change file folder"
+      },
+      {
+        "date": "2023-05-27 14:14:44 +0800",
+        "author": "jskyzero",
+        "message": "🚚 test change file folder"
+      },
+      {
+        "date": "2023-04-04 16:32:19 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2023-03-31 14:31:26 +0800",
+        "author": "jskyzero",
+        "message": "🍱 finish Game AI Pro 索引"
+      },
+      {
+        "date": "2023-03-30 21:04:34 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix title"
+      },
+      {
+        "date": "2023-03-29 17:30:14 +0800",
+        "author": "jskyzero",
+        "message": "📝 update Game AI Pro"
+      },
+      {
+        "date": "2023-03-27 20:38:40 +0800",
+        "author": "jskyzero",
+        "message": "📝 update Game AI Pro 索引"
+      },
+      {
+        "date": "2023-03-27 18:56:50 +0800",
+        "author": "jskyzero",
+        "message": "init Game AI Pro 大全"
+      }
+    ],
+    "_posts/3.游戏开发/2021-08-18-LevelDesignEditor.md": [
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2023-03-30 21:04:34 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix title"
+      },
+      {
+        "date": "2023-03-30 12:32:57 +0800",
+        "author": "jskyzero",
+        "message": "📝 fix error"
+      },
+      {
+        "date": "2022-10-07 19:19:04 +0800",
+        "author": "jskyzero",
+        "message": "update pro tag"
+      },
+      {
+        "date": "2022-04-24 20:28:21 +0800",
+        "author": "jskyzero",
+        "message": "update 一些编辑器的脚本（最小）集"
+      },
+      {
+        "date": "2022-02-10 20:23:38 +0800",
+        "author": "jskyzero",
+        "message": "✨ change categories"
+      },
+      {
+        "date": "2021-09-21 20:56:24 +0800",
+        "author": "jskyzero",
+        "message": "✨ add pro tag"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-20 01:29:34 +0800",
+        "author": "jskyzero",
+        "message": "update tags"
+      },
+      {
+        "date": "2021-08-19 22:29:14 +0800",
+        "author": "jskyzero",
+        "message": "update 好的编辑器的若干特性"
+      },
+      {
+        "date": "2021-08-19 14:18:40 +0800",
+        "author": "jskyzero",
+        "message": "✨ update tags"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-19 00:45:28 +0800",
+        "author": "jskyzero",
+        "message": "update level desigin tools"
+      },
+      {
+        "date": "2021-08-18 17:32:17 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 好的编辑器的若干特性"
+      },
+      {
+        "date": "2021-07-23 00:43:44 +0800",
+        "author": "jskyzero",
+        "message": "update mermaid"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-06-25 16:05:50 +0800",
+        "author": "jskyzero",
+        "message": "📝 reset playmaker"
+      },
+      {
+        "date": "2021-06-25 15:40:03 +0800",
+        "author": "jskyzero",
+        "message": "update  游戏专业概论 & 更新mermaid"
+      },
+      {
+        "date": "2021-06-23 13:45:09 +0800",
+        "author": "jskyzero",
+        "message": "📝 update playmaker"
+      },
+      {
+        "date": "2021-06-22 20:32:12 +0800",
+        "author": "jskyzero",
+        "message": "📝 写了个开头 PlayerMaker与关卡脚本"
+      },
+      {
+        "date": "2021-06-22 12:35:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 update playmaker"
+      },
+      {
+        "date": "2021-06-17 13:16:30 +0800",
+        "author": "jskyzero",
+        "message": "📝 update mhr"
+      },
+      {
+        "date": "2021-06-15 11:23:09 +0800",
+        "author": "jskyzero",
+        "message": "✨ add PlayMaker"
+      }
+    ],
+    "_posts/3.游戏开发/2022-02-15-GameDesignAbility.md": [
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-06-13 00:00:59 +0800",
+        "author": "jskyzero",
+        "message": "update 能力模型"
+      },
+      {
+        "date": "2023-03-30 21:04:34 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix title"
+      },
+      {
+        "date": "2022-10-07 19:19:04 +0800",
+        "author": "jskyzero",
+        "message": "update pro tag"
+      },
+      {
+        "date": "2022-03-30 12:40:06 +0800",
+        "author": "jskyzero",
+        "message": "📝 update article"
+      },
+      {
+        "date": "2022-03-10 21:20:04 +0800",
+        "author": "jskyzero",
+        "message": "🎨 change file name"
+      },
+      {
+        "date": "2022-03-04 21:30:19 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix bug"
+      },
+      {
+        "date": "2022-03-04 14:20:28 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix titile"
+      },
+      {
+        "date": "2022-03-04 10:41:35 +0800",
+        "author": "jskyzero",
+        "message": "finish 游戏设计所需要的能力"
+      },
+      {
+        "date": "2022-03-03 16:57:27 +0800",
+        "author": "jskyzero",
+        "message": "finish 游戏设计所需要的能力 & add index to title"
+      },
+      {
+        "date": "2022-02-16 01:01:18 +0800",
+        "author": "jskyzero",
+        "message": "📝 test wsl commit"
+      },
+      {
+        "date": "2022-02-15 23:10:42 +0800",
+        "author": "jskyzero",
+        "message": "📝 update build2 test"
+      },
+      {
+        "date": "2022-02-15 23:00:07 +0800",
+        "author": "jskyzero",
+        "message": "📝 test build"
+      },
+      {
+        "date": "2022-02-15 21:33:58 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 为什么要读这篇文章 to 游戏设计所需要的能力"
+      }
+    ],
+    "_posts/3.游戏开发/2023-10-23-BattleDesignAbility.md": [
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-10-26 19:29:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2023-10-23 20:44:09 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish 游戏设计：战斗策划能力要求"
+      },
+      {
+        "date": "2023-10-23 20:44:09 +0800",
+        "author": "jskyzero",
+        "message": "add 游戏设计：战斗策划能力要求"
+      }
+    ],
+    "_posts/3.游戏开发/水文/2019-02-18-Excel.md": [
+      {
+        "date": "2025-07-05 15:52:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 归档文章"
+      },
+      {
+        "date": "2025-04-15 11:08:54 +0800",
+        "author": "jskyzero",
+        "message": "Update 2019-02-18-Excel.md"
+      },
+      {
+        "date": "2024-10-27 22:48:01 +0800",
+        "author": "jskyzero",
+        "message": "✨ update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-03-30 21:04:34 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix title"
+      },
+      {
+        "date": "2023-02-09 14:58:24 +0800",
+        "author": "jskyzero",
+        "message": "update excel"
+      },
+      {
+        "date": "2022-09-20 17:02:30 +0800",
+        "author": "jskyzero",
+        "message": "更新标点符号"
+      },
+      {
+        "date": "2022-09-20 16:08:14 +0800",
+        "author": "jskyzero",
+        "message": "update 增补：一些常用需求"
+      },
+      {
+        "date": "2022-04-15 12:23:04 +0800",
+        "author": "jskyzero",
+        "message": "📝 update Excel使用与数据字段设计"
+      },
+      {
+        "date": "2022-03-08 14:57:50 +0800",
+        "author": "jskyzero",
+        "message": "📝 add a lot reference & delete useless file"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 14:18:40 +0800",
+        "author": "jskyzero",
+        "message": "✨ update tags"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2020-01-10 00:24:53 +0800",
+        "author": "jskyzero",
+        "message": "update toc again"
+      },
+      {
+        "date": "2019-03-09 14:20:10 +0800",
+        "author": "jskyzero",
+        "message": "update excel.md"
+      },
+      {
+        "date": "2019-02-20 21:57:55 +0800",
+        "author": "jskyzero",
+        "message": "fix error"
+      },
+      {
+        "date": "2019-02-20 15:12:32 +0800",
+        "author": "jskyzero",
+        "message": "half finish excel"
+      },
+      {
+        "date": "2019-02-19 22:37:11 +0800",
+        "author": "jskyzero",
+        "message": "add Excel.md"
+      }
+    ],
+    "_posts/3.游戏开发/水文/2021-08-18-LevelDesignEditor.Min.md": [
+      {
+        "date": "2025-07-05 15:52:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 归档文章"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      }
+    ],
+    "_posts/3.游戏开发/水文/2021-11-21-ProceduralContentGeneration.md": [
+      {
+        "date": "2024-10-27 22:48:01 +0800",
+        "author": "jskyzero",
+        "message": "✨ update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-03-30 21:04:34 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix title"
+      },
+      {
+        "date": "2023-01-18 22:18:51 +0800",
+        "author": "jskyzero",
+        "message": "🐛 update titile"
+      },
+      {
+        "date": "2022-10-07 19:19:04 +0800",
+        "author": "jskyzero",
+        "message": "update pro tag"
+      },
+      {
+        "date": "2022-03-10 21:20:04 +0800",
+        "author": "jskyzero",
+        "message": "🎨 change file name"
+      },
+      {
+        "date": "2022-03-07 20:14:04 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 动作设计参考库"
+      },
+      {
+        "date": "2021-11-22 22:05:50 +0800",
+        "author": "jskyzero",
+        "message": "🐛 修改错别字"
+      },
+      {
+        "date": "2021-11-21 23:10:08 +0800",
+        "author": "jskyzero",
+        "message": "🎨 finish PCG"
+      },
+      {
+        "date": "2021-11-21 15:48:32 +0800",
+        "author": "jskyzero",
+        "message": "🎉 add pcg"
+      }
+    ],
+    "_posts/3.游戏开发/水文/2023-04-01-GameMarket.md": [
+      {
+        "date": "2025-07-05 15:52:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 归档文章"
+      },
+      {
+        "date": "2024-10-27 22:48:01 +0800",
+        "author": "jskyzero",
+        "message": "✨ update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-02-22 18:45:52 +0800",
+        "author": "jskyzero",
+        "message": "📝 change title & categories"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2023-05-06 00:19:09 +0800",
+        "author": "jskyzero",
+        "message": "📝 短暂完成 游戏行业市场分析"
+      },
+      {
+        "date": "2023-05-05 21:18:36 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 游戏行业市场分析"
+      },
+      {
+        "date": "2023-05-01 16:19:35 +0800",
+        "author": "jskyzero",
+        "message": "📝 update content"
+      },
+      {
+        "date": "2023-04-19 00:17:27 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 游戏行业市场分析"
+      },
+      {
+        "date": "2023-04-01 16:27:31 +0800",
+        "author": "jskyzero",
+        "message": "add game market"
+      }
+    ],
+    "_posts/4.专题报告/2019-10-15-开放世界.md": [
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-06-17 14:48:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update index"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-07-21 19:19:12 +0800",
+        "author": "jskyzero",
+        "message": "🎨  finish index"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2019-10-17 10:46:45 +0800",
+        "author": "jskyzero",
+        "message": "更新封面和描述"
+      },
+      {
+        "date": "2019-10-15 12:01:32 +0800",
+        "author": "jskyzero",
+        "message": "add reports"
+      }
+    ],
+    "_posts/4.专题报告/2019-10-15-横板格斗.md": [
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-06-17 14:48:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update index"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-07-21 19:19:12 +0800",
+        "author": "jskyzero",
+        "message": "🎨  finish index"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2020-12-16 13:07:41 +0800",
+        "author": "jskyzero",
+        "message": "🎨 update article structure"
+      },
+      {
+        "date": "2019-10-17 10:46:45 +0800",
+        "author": "jskyzero",
+        "message": "更新封面和描述"
+      },
+      {
+        "date": "2019-10-15 12:01:32 +0800",
+        "author": "jskyzero",
+        "message": "add reports"
+      }
+    ],
+    "_posts/4.专题报告/2021-09-21-eastward.md": [
+      {
+        "date": "2024-07-19 19:56:14 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2023-02-19 10:42:10 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2022-06-17 14:48:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update index"
+      },
+      {
+        "date": "2021-10-16 22:34:41 +0800",
+        "author": "jskyzero",
+        "message": "🐛 改一些错别字"
+      },
+      {
+        "date": "2021-10-11 18:47:43 +0800",
+        "author": "jskyzero",
+        "message": "😊 改了一些错别字"
+      },
+      {
+        "date": "2021-10-08 09:05:58 +0800",
+        "author": "jskyzero",
+        "message": "update eastward"
+      },
+      {
+        "date": "2021-10-05 23:33:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-10-04 20:04:30 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish 《风来之国》内容设计"
+      },
+      {
+        "date": "2021-10-04 09:55:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 update eastward"
+      },
+      {
+        "date": "2021-09-30 17:59:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 《风来之国》内容设计"
+      },
+      {
+        "date": "2021-09-26 20:21:13 +0800",
+        "author": "jskyzero",
+        "message": "update 游戏内容"
+      },
+      {
+        "date": "2021-09-25 23:17:34 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 游戏玩法"
+      },
+      {
+        "date": "2021-09-25 21:50:38 +0800",
+        "author": "jskyzero",
+        "message": "不知道怎么写了，姑且先提交一下。"
+      },
+      {
+        "date": "2021-09-22 23:29:16 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 游戏简介"
+      },
+      {
+        "date": "2021-09-21 23:22:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish SPECIAL! EXPERIENCE UPGRADE part"
+      },
+      {
+        "date": "2021-09-21 20:56:24 +0800",
+        "author": "jskyzero",
+        "message": "✨ add pro tag"
+      },
+      {
+        "date": "2021-09-21 20:23:52 +0800",
+        "author": "jskyzero",
+        "message": "✨ add 《风来之国》体验蓝图"
+      }
+    ],
+    "_posts/4.专题报告/2021-11-20-mhwi.md": [
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2023-02-19 10:42:10 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2022-10-07 19:19:04 +0800",
+        "author": "jskyzero",
+        "message": "update pro tag"
+      },
+      {
+        "date": "2022-06-17 14:48:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update index"
+      },
+      {
+        "date": "2022-02-11 20:49:18 +0800",
+        "author": "jskyzero",
+        "message": "✨ merge feature"
+      },
+      {
+        "date": "2021-11-20 16:53:33 +0800",
+        "author": "jskyzero",
+        "message": "✨ 🚚 add 《MHWI》内容设计分析"
+      }
+    ],
+    "_posts/4.专题报告/2024-01-26-dota2.md": [
+      {
+        "date": "2024-07-27 03:28:10 +0800",
+        "author": "jskyzero",
+        "message": "📝 fix 措辞"
+      },
+      {
+        "date": "2024-07-27 03:17:42 +0800",
+        "author": "jskyzero",
+        "message": "📝 fix 错别字"
+      },
+      {
+        "date": "2024-07-19 20:06:27 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 提醒"
+      },
+      {
+        "date": "2024-07-19 19:56:14 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2024-07-19 19:56:14 +0800",
+        "author": "jskyzero",
+        "message": "📝 fix 错别字"
+      },
+      {
+        "date": "2024-07-17 00:37:04 +0800",
+        "author": "jskyzero",
+        "message": "📝 update img url"
+      },
+      {
+        "date": "2024-07-16 22:18:58 +0800",
+        "author": "jskyzero",
+        "message": "📝 update toc"
+      },
+      {
+        "date": "2024-07-16 22:17:19 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish dota2"
+      },
+      {
+        "date": "2024-07-16 20:11:03 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 复合状态"
+      },
+      {
+        "date": "2024-07-15 21:12:02 +0800",
+        "author": "jskyzero",
+        "message": "📝 update dota2"
+      },
+      {
+        "date": "2024-07-15 13:03:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 add new img"
+      },
+      {
+        "date": "2024-07-11 21:03:56 +0800",
+        "author": "jskyzero",
+        "message": "📝 almost finish 2"
+      },
+      {
+        "date": "2024-07-10 20:04:32 +0800",
+        "author": "jskyzero",
+        "message": "📝 almost finish"
+      },
+      {
+        "date": "2024-07-09 21:18:57 +0800",
+        "author": "jskyzero",
+        "message": "📝 begin final part"
+      },
+      {
+        "date": "2024-07-09 01:50:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 update dota2"
+      },
+      {
+        "date": "2024-07-08 21:36:53 +0800",
+        "author": "jskyzero",
+        "message": "📝 fix 错别字 & add dota2 美学"
+      },
+      {
+        "date": "2024-07-08 20:45:48 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 眩晕 agagin"
+      },
+      {
+        "date": "2024-07-05 12:57:16 +0800",
+        "author": "jskyzero",
+        "message": "📝 update dota2"
+      },
+      {
+        "date": "2024-07-02 21:27:05 +0800",
+        "author": "jskyzero",
+        "message": "📝 almost finish dota2"
+      },
+      {
+        "date": "2024-07-01 21:41:03 +0800",
+        "author": "jskyzero",
+        "message": "📝 add xmind"
+      },
+      {
+        "date": "2024-06-28 18:38:04 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 机制出发-Dota2"
+      },
+      {
+        "date": "2024-06-27 23:27:42 +0800",
+        "author": "jskyzero",
+        "message": "📝 中途版本提交"
+      },
+      {
+        "date": "2024-06-26 17:08:12 +0800",
+        "author": "jskyzero",
+        "message": "📝 阶段提交"
+      },
+      {
+        "date": "2024-06-25 22:45:23 +0800",
+        "author": "jskyzero",
+        "message": "update 不可不提的驱散"
+      },
+      {
+        "date": "2024-06-25 22:16:42 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 从眩晕开始"
+      },
+      {
+        "date": "2024-06-25 12:44:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish 前言"
+      },
+      {
+        "date": "2024-06-24 01:55:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update dota2"
+      },
+      {
+        "date": "2024-06-19 13:17:39 +0800",
+        "author": "jskyzero",
+        "message": "📝 update dota2"
+      },
+      {
+        "date": "2024-06-18 20:36:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 状态机制"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-02-21 00:11:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 修正一些措辞"
+      },
+      {
+        "date": "2024-02-19 20:46:16 +0800",
+        "author": "jskyzero",
+        "message": "📝 修复错别字"
+      },
+      {
+        "date": "2024-02-18 23:52:34 +0800",
+        "author": "jskyzero",
+        "message": "📝 almost finish 眩晕"
+      },
+      {
+        "date": "2024-02-17 13:13:08 +0800",
+        "author": "jskyzero",
+        "message": "📝 update intro"
+      },
+      {
+        "date": "2024-01-26 16:16:42 +0800",
+        "author": "jskyzero",
+        "message": "📝 fix error"
+      },
+      {
+        "date": "2024-01-26 15:04:08 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 机制出发-DOTA2"
+      }
+    ],
+    "_posts/5.游戏体验/水文/2018-07-19-detroit.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-06-15 11:12:26 +0800",
+        "author": "jskyzero",
+        "message": "📝 少看二次元"
+      },
+      {
+        "date": "2019-12-27 13:02:22 +0800",
+        "author": "jskzyero",
+        "message": "update tags system in gameplay part"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/5.游戏体验/水文/2018-08-11-mhw.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 14:18:40 +0800",
+        "author": "jskyzero",
+        "message": "✨ update tags"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-06-15 11:12:26 +0800",
+        "author": "jskyzero",
+        "message": "📝 少看二次元"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/5.游戏体验/水文/2019-07-28-dragon_raja.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2020-01-10 00:24:53 +0800",
+        "author": "jskyzero",
+        "message": "update toc again"
+      },
+      {
+        "date": "2019-12-27 13:02:22 +0800",
+        "author": "jskzyero",
+        "message": "update tags system in gameplay part"
+      },
+      {
+        "date": "2019-07-30 15:50:24 +0800",
+        "author": "jskyzero",
+        "message": "finish 《龍族幻想》體驗報告"
+      },
+      {
+        "date": "2019-07-29 06:25:03 +0800",
+        "author": "jskyzero",
+        "message": "add 《龍族幻想》體驗報告"
+      }
+    ],
+    "_posts/5.游戏体验/水文/2019-09-09-mhw.ib.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 14:18:40 +0800",
+        "author": "jskyzero",
+        "message": "✨ update tags"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-06-15 11:12:26 +0800",
+        "author": "jskyzero",
+        "message": "📝 少看二次元"
+      },
+      {
+        "date": "2019-10-07 14:52:50 +0800",
+        "author": "jskzyero",
+        "message": "update 怪物獵人世界：冰原"
+      },
+      {
+        "date": "2019-09-28 21:11:00 +0800",
+        "author": "jskzyero",
+        "message": "update 《MHWI》體驗報告"
+      },
+      {
+        "date": "2019-09-17 02:14:31 +0800",
+        "author": "jskyzero",
+        "message": "修改錯別字"
+      },
+      {
+        "date": "2019-09-16 13:35:01 +0800",
+        "author": "jskyzero",
+        "message": "update 《MHWI》體驗報告"
+      },
+      {
+        "date": "2019-09-16 01:10:39 +0800",
+        "author": "jskyzero",
+        "message": "finish 《MHWI》體驗報告"
+      },
+      {
+        "date": "2019-09-09 23:20:40 +0800",
+        "author": "jskyzero",
+        "message": "add 《MHW:IB》體驗報告"
+      }
+    ],
+    "_posts/5.游戏体验/水文/2020-03-04-honkai_punish.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-08-19 14:18:40 +0800",
+        "author": "jskyzero",
+        "message": "✨ update tags"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2020-03-09 01:02:37 +0800",
+        "author": "jskzyero",
+        "message": "update 《崩坏3》體驗報告"
+      },
+      {
+        "date": "2020-03-04 22:18:54 +0800",
+        "author": "jskzyero",
+        "message": "add 《崩坏3》體驗報告"
+      }
+    ],
+    "_posts/5.游戏体验/水文/2020-05-18-13sar.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-08-19 14:18:40 +0800",
+        "author": "jskyzero",
+        "message": "✨ update tags"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2020-05-18 19:43:10 +0800",
+        "author": "jskzyero",
+        "message": "add 《十三機兵防衛圏》體驗報告"
+      }
+    ],
+    "_posts/5.游戏体验/水文/2020-11-25-hyrule_warriors.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 14:18:40 +0800",
+        "author": "jskyzero",
+        "message": "✨ update tags"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2020-12-05 11:08:33 +0800",
+        "author": "jskyzero",
+        "message": "update 《塞尔达无双》體驗報告"
+      },
+      {
+        "date": "2020-12-04 12:27:52 +0800",
+        "author": "jskzyero",
+        "message": "📝 update 《塞尔达无双》體驗報告"
+      },
+      {
+        "date": "2020-12-02 15:05:27 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 塞尔达无双 灾厄启示录"
+      },
+      {
+        "date": "2020-11-25 13:29:45 +0800",
+        "author": "jskzyero",
+        "message": "📝 add 塞尔达无双"
+      }
+    ],
+    "_posts/5.游戏体验/水文/2021-04-12-mhr.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 14:18:40 +0800",
+        "author": "jskyzero",
+        "message": "✨ update tags"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-06-17 15:52:58 +0800",
+        "author": "jskyzero",
+        "message": "📝 update mhr"
+      },
+      {
+        "date": "2021-06-17 14:32:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 update mhr"
+      },
+      {
+        "date": "2021-06-17 13:16:30 +0800",
+        "author": "jskyzero",
+        "message": "📝 update mhr"
+      },
+      {
+        "date": "2021-06-02 22:21:37 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 《怪物猎人：崛起》體驗報告"
+      },
+      {
+        "date": "2021-04-12 13:20:36 +0800",
+        "author": "jskyzero",
+        "message": "✨ add mhr"
+      }
+    ],
+    "_posts/5.游戏体验/水文/2023-11-28-zzz.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-11-29 12:09:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 角色能力"
+      },
+      {
+        "date": "2023-11-28 20:24:29 +0800",
+        "author": "jskyzero",
+        "message": "add 绝区零战斗系统拆解"
+      }
+    ],
+    "_posts/5.游戏体验/长文/2017-10-19-nioh.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2019-12-27 13:02:22 +0800",
+        "author": "jskzyero",
+        "message": "update tags system in gameplay part"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/5.游戏体验/长文/2018-06-25-dnf.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2020-01-10 00:24:53 +0800",
+        "author": "jskyzero",
+        "message": "update toc again"
+      },
+      {
+        "date": "2019-12-27 13:02:22 +0800",
+        "author": "jskzyero",
+        "message": "update tags system in gameplay part"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/5.游戏体验/长文/2018-07-31-mgsv.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2019-12-27 13:02:22 +0800",
+        "author": "jskzyero",
+        "message": "update tags system in gameplay part"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/5.游戏体验/长文/2018-08-30-ori.blind_forest.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2019-12-27 13:02:22 +0800",
+        "author": "jskzyero",
+        "message": "update tags system in gameplay part"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/5.游戏体验/长文/2018-09-09-okami_hd.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-02-17 13:13:08 +0800",
+        "author": "jskyzero",
+        "message": "📝 change title"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2019-12-27 13:02:22 +0800",
+        "author": "jskzyero",
+        "message": "update tags system in gameplay part"
+      },
+      {
+        "date": "2018-12-02 22:23:17 +0800",
+        "author": "jskyzero",
+        "message": "add 《亂七八糟.18.11》體驗報告 and update old article"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/5.游戏体验/非具体游戏/2021-01-28-recently.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-10-18 22:48:39 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 格式"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-09-14 20:40:19 +0800",
+        "author": "jskyzero",
+        "message": "🚚 迁移 阅读记录 & 问答总结"
+      },
+      {
+        "date": "2021-09-09 21:01:35 +0800",
+        "author": "jskyzero",
+        "message": "🎨 add 用于AI的高级随机技术 & update histroy"
+      },
+      {
+        "date": "2021-08-19 14:18:40 +0800",
+        "author": "jskyzero",
+        "message": "✨ update tags"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-07-22 23:57:13 +0800",
+        "author": "jskyzero",
+        "message": "update GameAI"
+      },
+      {
+        "date": "2021-07-22 12:14:43 +0800",
+        "author": "jskyzero",
+        "message": "update AI行为树"
+      },
+      {
+        "date": "2021-07-19 20:26:51 +0800",
+        "author": "jskyzero",
+        "message": "add AI 行为树"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-06-17 13:16:30 +0800",
+        "author": "jskyzero",
+        "message": "📝 update mhr"
+      },
+      {
+        "date": "2021-06-15 11:12:26 +0800",
+        "author": "jskyzero",
+        "message": "📝 少看二次元"
+      },
+      {
+        "date": "2021-03-21 22:38:37 +0800",
+        "author": "jskyzero",
+        "message": "update 零碎汇总 體驗報告"
+      },
+      {
+        "date": "2021-01-28 12:58:28 +0800",
+        "author": "jskyzero",
+        "message": "update recently to one"
+      }
+    ],
+    "_posts/5.游戏体验/非具体游戏/2021-10-28-sekiro.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-02-18 22:33:01 +0800",
+        "author": "jskyzero",
+        "message": "🔥 rm action part"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2023-02-19 10:42:10 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2022-10-07 19:19:04 +0800",
+        "author": "jskyzero",
+        "message": "update pro tag"
+      },
+      {
+        "date": "2022-06-17 14:48:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update index"
+      },
+      {
+        "date": "2021-11-18 23:23:32 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish sekiro"
+      },
+      {
+        "date": "2021-10-29 12:17:44 +0800",
+        "author": "jskyzero",
+        "message": "📝 begin action part"
+      },
+      {
+        "date": "2021-10-29 00:52:44 +0800",
+        "author": "jskyzero",
+        "message": "🎨 change to i.imgur.com"
+      },
+      {
+        "date": "2021-10-29 00:18:24 +0800",
+        "author": "jskyzero",
+        "message": "✨ test i.ibb.co"
+      },
+      {
+        "date": "2021-10-28 22:04:18 +0800",
+        "author": "jskyzero",
+        "message": "✨ add video & roll back"
+      },
+      {
+        "date": "2021-10-28 12:42:14 +0800",
+        "author": "jskyzero",
+        "message": "😁 add some description"
+      },
+      {
+        "date": "2021-10-28 00:32:04 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 《只狼》内容设计分析"
+      }
+    ],
+    "_posts/5.游戏体验/非具体游戏/2023-07-17-2023_half_arpg.md": [
+      {
+        "date": "2024-10-27 22:16:24 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 5.游戏体验"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-10-30 00:01:08 +0800",
+        "author": "jskyzero",
+        "message": "✨ update pro tag"
+      },
+      {
+        "date": "2023-09-25 10:56:24 +0800",
+        "author": "jskyzero",
+        "message": "📝 add more games to 2023"
+      },
+      {
+        "date": "2023-09-02 16:42:35 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 2023年的ARPG们"
+      },
+      {
+        "date": "2023-07-19 14:56:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 聊聊最近玩过的ARPG们"
+      },
+      {
+        "date": "2023-07-19 10:37:37 +0800",
+        "author": "jskyzero",
+        "message": "📝 add index"
+      },
+      {
+        "date": "2023-07-17 13:31:32 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 聊聊最近的ARPG们"
+      }
+    ],
+    "_posts/6.摘录与杂谈/2025-07-05-collect.md": [
+      {
+        "date": "2026-04-30 23:21:41 +0800",
+        "author": "jskyzero",
+        "message": "refactor home config: rename categories to sections, update sidebar and home layouts to use explicit section.posts ordering"
+      },
+      {
+        "date": "2026-04-30 00:10:10 +0800",
+        "author": "jskyzero",
+        "message": "refine theme structure and article sections"
+      },
+      {
+        "date": "2025-07-05 15:52:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 归档文章"
+      }
+    ],
+    "_posts/6.摘录与杂谈/乱七八糟/2021-09-14-other_reading.md": [
+      {
+        "date": "2025-07-05 15:52:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 归档文章"
+      },
+      {
+        "date": "2025-02-26 01:47:26 +0800",
+        "author": "jskyzero",
+        "message": "add ## Part 12"
+      },
+      {
+        "date": "2024-10-27 21:59:58 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 6.摘录与杂谈"
+      },
+      {
+        "date": "2024-07-19 19:56:14 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2024-05-28 19:18:50 +0800",
+        "author": "jskyzero",
+        "message": "📝 add PART 11"
+      },
+      {
+        "date": "2024-05-20 19:49:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 add ## PART 10"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-07-21 14:00:16 +0800",
+        "author": "jskyzero",
+        "message": "🐛 update ​GPK专访全文翻译"
+      },
+      {
+        "date": "2023-07-20 20:07:54 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 文字归档"
+      },
+      {
+        "date": "2023-05-27 14:14:44 +0800",
+        "author": "jskyzero",
+        "message": "🚚 test change file folder"
+      },
+      {
+        "date": "2023-01-25 20:56:40 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 如何面对生活的无意义感"
+      },
+      {
+        "date": "2022-06-17 14:48:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update index"
+      },
+      {
+        "date": "2022-05-26 14:51:43 +0800",
+        "author": "jskyzero",
+        "message": "🚚 rename files"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2022-03-16 11:05:43 +0800",
+        "author": "jskyzero",
+        "message": "✨ add text-indent"
+      },
+      {
+        "date": "2022-03-15 01:11:54 +0800",
+        "author": "jskyzero",
+        "message": "📝 add content"
+      },
+      {
+        "date": "2021-11-14 20:04:09 +0800",
+        "author": "jskyzero",
+        "message": "🎨 mv possessiveness to single page"
+      },
+      {
+        "date": "2021-11-14 16:39:26 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 欲望 to 自制力"
+      },
+      {
+        "date": "2021-11-12 12:41:36 +0800",
+        "author": "jskyzero",
+        "message": "📝 udpate 自制力 in 阅读记录"
+      },
+      {
+        "date": "2021-11-11 13:23:36 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish 注意力 in 自制力"
+      },
+      {
+        "date": "2021-11-09 23:32:03 +0800",
+        "author": "jskyzero",
+        "message": "update 自制力"
+      },
+      {
+        "date": "2021-11-09 22:59:43 +0800",
+        "author": "jskyzero",
+        "message": "🐛 修改标点符号"
+      },
+      {
+        "date": "2021-11-09 13:03:27 +0800",
+        "author": "jskyzero",
+        "message": "update 自制力"
+      },
+      {
+        "date": "2021-11-08 22:13:03 +0800",
+        "author": "jskyzero",
+        "message": "update 自制力"
+      },
+      {
+        "date": "2021-11-07 23:51:48 +0800",
+        "author": "jskyzero",
+        "message": "update 自制力"
+      },
+      {
+        "date": "2021-11-04 00:13:54 +0800",
+        "author": "jskyzero",
+        "message": "📝 修改错别字"
+      },
+      {
+        "date": "2021-11-03 13:13:19 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 即时满足感"
+      },
+      {
+        "date": "2021-11-03 12:51:52 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 自制力"
+      },
+      {
+        "date": "2021-10-30 22:50:35 +0800",
+        "author": "jskyzero",
+        "message": "🎉 finish 非暴力沟通"
+      },
+      {
+        "date": "2021-10-29 22:01:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 技巧"
+      },
+      {
+        "date": "2021-10-29 12:47:57 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 非暴力沟通"
+      },
+      {
+        "date": "2021-10-18 13:23:24 +0800",
+        "author": "jskyzero",
+        "message": "add PART 5"
+      },
+      {
+        "date": "2021-10-03 23:48:15 +0800",
+        "author": "jskyzero",
+        "message": "📝 add PART 4"
+      },
+      {
+        "date": "2021-09-21 20:06:42 +0800",
+        "author": "jskyzero",
+        "message": "🍱 update 杂谈 img"
+      },
+      {
+        "date": "2021-09-14 20:40:19 +0800",
+        "author": "jskyzero",
+        "message": "🚚 迁移 阅读记录 & 问答总结"
+      }
+    ],
+    "_posts/6.摘录与杂谈/乱七八糟/2022-03-16-game_design_content.md": [
+      {
+        "date": "2025-08-05 22:39:26 +0800",
+        "author": "jskyzero",
+        "message": "update UyNad 大师的著作"
+      },
+      {
+        "date": "2025-08-05 22:37:25 +0800",
+        "author": "jskyzero",
+        "message": "add 柴田刚平（《仁王3》制作人）"
+      },
+      {
+        "date": "2025-07-14 12:42:28 +0800",
+        "author": "jskyzero",
+        "message": "add 小岛秀夫"
+      },
+      {
+        "date": "2025-07-05 15:52:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 归档文章"
+      },
+      {
+        "date": "2025-07-03 22:28:34 +0800",
+        "author": "jskyzero",
+        "message": "Update 2022-03-16-game_design_content.md"
+      },
+      {
+        "date": "2024-11-02 12:33:29 +0800",
+        "author": "jskyzero",
+        "message": "📝 update article"
+      },
+      {
+        "date": "2024-10-28 13:12:12 +0800",
+        "author": "jskyzero",
+        "message": "📝 mv 杂谈：游戏领域拾遗"
+      },
+      {
+        "date": "2024-10-27 22:48:01 +0800",
+        "author": "jskyzero",
+        "message": "✨ update structure"
+      },
+      {
+        "date": "2024-08-01 19:15:49 +0800",
+        "author": "jskyzero",
+        "message": "Update 2022-03-16-game_design_content.md"
+      },
+      {
+        "date": "2024-07-31 14:30:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 change structure"
+      },
+      {
+        "date": "2024-07-26 13:29:55 +0800",
+        "author": "jskyzero",
+        "message": "Update 2022-03-16-game_design_content.md"
+      },
+      {
+        "date": "2024-07-25 11:52:34 +0800",
+        "author": "jskyzero",
+        "message": "Update 2022-03-16-game_design_content.md"
+      },
+      {
+        "date": "2024-07-19 19:56:14 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      }
+    ],
+    "_posts/6.摘录与杂谈/乱七八糟/2022-03-16-gunpla.md": [
+      {
+        "date": "2026-09-28 00:48:50 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-08-27 03:49:58 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-08-20 04:34:46 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-07-24 03:40:15 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-06-10 23:14:26 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-06-10 23:11:17 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-06-10 22:39:33 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-06-07 21:22:29 +0800",
+        "author": "jskyzero",
+        "message": "update GUNPLA"
+      },
+      {
+        "date": "2026-06-05 23:52:32 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla & resume"
+      },
+      {
+        "date": "2026-06-04 02:47:44 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-05-04 23:07:56 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-04-13 01:58:40 +0800",
+        "author": "jskyzero",
+        "message": "add gunpla"
+      },
+      {
+        "date": "2026-04-12 02:45:26 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-04-12 02:22:07 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-04-10 01:36:15 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-03-22 22:39:11 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-03-14 19:06:01 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-03-01 01:01:30 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2026-02-19 00:57:59 +0800",
+        "author": "jskyzero",
+        "message": "📝 fix error"
+      },
+      {
+        "date": "2026-02-19 00:25:00 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2026-02-14 10:05:05 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2026-02-01 19:47:56 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2026-02-01 09:11:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2026-01-25 01:38:51 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-01-18 18:15:49 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2026-01-18 17:54:14 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2026-01-17 22:03:38 +0800",
+        "author": "jskyzero",
+        "message": "📝 rm 新安洲原石（NT.Ver）"
+      },
+      {
+        "date": "2026-01-14 09:00:39 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2026-01-14 00:50:44 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 堆积"
+      },
+      {
+        "date": "2026-01-13 17:43:56 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 堆积"
+      },
+      {
+        "date": "2026-01-04 21:31:18 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2026-01-03 13:22:34 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2025-12-30 15:41:26 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2025-12-12 23:50:31 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2025-11-02 01:48:48 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2025-10-18 12:23:35 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2025-09-30 19:11:51 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2025-09-17 12:37:37 +0800",
+        "author": "jskyzero",
+        "message": "Update 2022-03-16-gunpla.md"
+      },
+      {
+        "date": "2025-08-20 22:57:23 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2025-07-18 19:23:40 +0800",
+        "author": "jskyzero",
+        "message": "📝 add gunpla"
+      },
+      {
+        "date": "2025-07-10 00:41:59 +0800",
+        "author": "jskyzero",
+        "message": "📝 update  附录：在下所拥有的模型"
+      },
+      {
+        "date": "2025-07-05 15:52:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 归档文章"
+      },
+      {
+        "date": "2025-06-15 00:45:15 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2025-06-05 00:31:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2025-05-09 12:19:32 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2025-05-09 02:27:40 +0800",
+        "author": "jskyzero",
+        "message": "📝 add new gunpla"
+      },
+      {
+        "date": "2025-05-06 12:08:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 add gunpla"
+      },
+      {
+        "date": "2024-12-30 10:20:36 +0800",
+        "author": "jskyzero",
+        "message": "📝 add rg 神"
+      },
+      {
+        "date": "2024-12-23 13:19:00 +0800",
+        "author": "jskyzero",
+        "message": "add new gunpla & update wushu"
+      },
+      {
+        "date": "2024-11-12 22:28:53 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla & project"
+      },
+      {
+        "date": "2024-11-08 01:01:28 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 无限正义高达二式"
+      },
+      {
+        "date": "2024-11-02 12:35:37 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2024-10-27 21:48:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 add LISTS.HTML & update structure"
+      },
+      {
+        "date": "2024-10-13 21:18:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2024-09-20 02:28:06 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2024-09-14 01:17:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2024-08-31 17:57:34 +0800",
+        "author": "jskyzero",
+        "message": "📝 add gunpla"
+      },
+      {
+        "date": "2024-08-13 12:22:36 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2024-06-29 11:26:38 +0800",
+        "author": "jskyzero",
+        "message": "📝 rm gunpla"
+      },
+      {
+        "date": "2024-06-20 12:31:45 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2024-06-19 11:07:19 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2024-06-17 13:17:56 +0800",
+        "author": "jskyzero",
+        "message": "📝 update my gundam"
+      },
+      {
+        "date": "2024-06-12 12:51:50 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2024-06-11 02:35:16 +0800",
+        "author": "jskyzero",
+        "message": "Update 2022-03-16-gunpla.md"
+      },
+      {
+        "date": "2024-06-11 02:15:49 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2024-06-06 22:46:36 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gu number error"
+      },
+      {
+        "date": "2024-06-06 20:21:06 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2024-06-05 13:39:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 add gu to gunpla"
+      },
+      {
+        "date": "2024-05-13 01:09:36 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla & rm boss"
+      },
+      {
+        "date": "2024-05-10 13:36:14 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2024-05-10 02:06:48 +0800",
+        "author": "jskyzero",
+        "message": "📝 add gunpla"
+      },
+      {
+        "date": "2024-05-09 00:32:30 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2024-05-05 19:37:37 +0800",
+        "author": "jskyzero",
+        "message": "📝 add new gundam"
+      },
+      {
+        "date": "2024-04-20 20:44:16 +0800",
+        "author": "jskyzero",
+        "message": "📝 uddate gunpla"
+      },
+      {
+        "date": "2024-04-20 02:58:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 add ν高达"
+      },
+      {
+        "date": "2024-04-19 10:38:04 +0800",
+        "author": "jskyzero",
+        "message": "✨ add PGU"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-03-21 18:43:31 +0800",
+        "author": "jskyzero",
+        "message": "🔥 rm 空装强袭高达"
+      },
+      {
+        "date": "2024-03-21 01:07:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 钢加农 (新生版)"
+      },
+      {
+        "date": "2024-03-18 10:18:59 +0800",
+        "author": "jskyzero",
+        "message": "📝 re:add h171 空装强袭高达"
+      },
+      {
+        "date": "2024-03-15 14:11:05 +0800",
+        "author": "jskyzero",
+        "message": "🔥 rm 空装强袭高达"
+      },
+      {
+        "date": "2024-03-13 19:22:12 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 空装强袭高达"
+      },
+      {
+        "date": "2024-03-13 19:10:06 +0800",
+        "author": "jskyzero",
+        "message": "📝 add V2 Assault-Buster"
+      },
+      {
+        "date": "2024-03-09 13:34:03 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2024-03-08 00:29:32 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2024-02-21 21:28:16 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 附录：在下所拥有的模型"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-12-28 01:25:13 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2023-11-28 18:54:27 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2023-11-09 12:44:02 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2023-10-15 18:20:04 +0800",
+        "author": "jskyzero",
+        "message": "📝 更新数量"
+      },
+      {
+        "date": "2023-10-04 22:59:46 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 在下所拥有的模型"
+      },
+      {
+        "date": "2023-10-01 19:56:45 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 附录：审美的变化"
+      },
+      {
+        "date": "2023-07-31 23:24:27 +0800",
+        "author": "jskyzero",
+        "message": "✨ add sum 计算中"
+      },
+      {
+        "date": "2023-07-30 18:53:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla"
+      },
+      {
+        "date": "2023-05-27 13:32:49 +0800",
+        "author": "jskyzero",
+        "message": "添加最新购买的高达"
+      },
+      {
+        "date": "2023-05-03 21:47:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 附录：玩具厂商份额 & IP价值"
+      },
+      {
+        "date": "2023-05-01 16:19:35 +0800",
+        "author": "jskyzero",
+        "message": "📝 update content"
+      },
+      {
+        "date": "2023-03-30 13:03:37 +0800",
+        "author": "jskyzero",
+        "message": "📝 update +"
+      },
+      {
+        "date": "2023-03-23 13:30:29 +0800",
+        "author": "jskyzero",
+        "message": "add RG 神高达"
+      },
+      {
+        "date": "2023-03-13 08:23:34 +0800",
+        "author": "jskyzero",
+        "message": "update gundam"
+      },
+      {
+        "date": "2023-02-09 00:22:11 +0800",
+        "author": "jskyzero",
+        "message": "update gunpla"
+      },
+      {
+        "date": "2023-02-05 19:12:13 +0800",
+        "author": "jskyzero",
+        "message": "📝 update gunpla & 空洞骑士"
+      },
+      {
+        "date": "2022-12-22 13:52:04 +0800",
+        "author": "jskyzero",
+        "message": "update 附录"
+      },
+      {
+        "date": "2022-12-21 10:02:32 +0800",
+        "author": "jskyzero",
+        "message": "update 在下所拥有的模型"
+      },
+      {
+        "date": "2022-12-20 12:43:27 +0800",
+        "author": "jskyzero",
+        "message": "update 附录：在下所拥有的模型"
+      },
+      {
+        "date": "2022-12-11 19:01:22 +0800",
+        "author": "jskyzero",
+        "message": "update 高达机型设计赏析"
+      },
+      {
+        "date": "2022-12-07 23:44:19 +0800",
+        "author": "jskyzero",
+        "message": "update 在下所拥有的模型"
+      },
+      {
+        "date": "2022-11-21 21:03:23 +0800",
+        "author": "jskyzero",
+        "message": "📝 add new gunpla"
+      },
+      {
+        "date": "2022-11-07 12:50:04 +0800",
+        "author": "jskyzero",
+        "message": "update 附录：在下所拥有的模型"
+      },
+      {
+        "date": "2022-10-12 20:01:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 改了一下内容格式"
+      },
+      {
+        "date": "2022-09-16 10:12:28 +0800",
+        "author": "jskyzero",
+        "message": "fix error"
+      },
+      {
+        "date": "2022-09-16 10:10:47 +0800",
+        "author": "jskyzero",
+        "message": "update 附录"
+      },
+      {
+        "date": "2022-04-20 18:10:54 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 高达机型设计赏析"
+      },
+      {
+        "date": "2022-04-18 12:56:37 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish 高达机型设计赏析"
+      },
+      {
+        "date": "2022-04-18 11:24:35 +0800",
+        "author": "jskyzero",
+        "message": "📝 update ZGMF-X10A 自由高达"
+      },
+      {
+        "date": "2022-04-18 01:02:03 +0800",
+        "author": "jskyzero",
+        "message": "add 自由高达"
+      },
+      {
+        "date": "2022-04-18 00:24:14 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 高达机型设计赏析"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2022-03-16 15:27:04 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 杂谈"
+      }
+    ],
+    "_posts/6.摘录与杂谈/阅读笔记/2021-11-14-possessiveness.md": [
+      {
+        "date": "2024-10-27 21:59:58 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 6.摘录与杂谈"
+      },
+      {
+        "date": "2024-10-27 21:48:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 add LISTS.HTML & update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-10-07 19:19:04 +0800",
+        "author": "jskyzero",
+        "message": "update pro tag"
+      },
+      {
+        "date": "2022-09-13 10:17:29 +0800",
+        "author": "jskyzero",
+        "message": "add 动作设计参考与赏析·BOSS篇"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-11-18 18:38:48 +0800",
+        "author": "jskyzero",
+        "message": "📝 add comments"
+      },
+      {
+        "date": "2021-11-18 13:37:52 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish the last three"
+      },
+      {
+        "date": "2021-11-18 01:01:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 选择 潜能 意志力"
+      },
+      {
+        "date": "2021-11-16 21:12:46 +0800",
+        "author": "jskyzero",
+        "message": "📝 change title format"
+      },
+      {
+        "date": "2021-11-15 20:44:52 +0800",
+        "author": "jskyzero",
+        "message": "add 批评 欺骗自己 压力"
+      },
+      {
+        "date": "2021-11-15 12:41:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 format style"
+      },
+      {
+        "date": "2021-11-15 12:39:32 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish 掌握时间"
+      },
+      {
+        "date": "2021-11-15 02:02:01 +0800",
+        "author": "jskyzero",
+        "message": "add 掌握时间"
+      },
+      {
+        "date": "2021-11-14 20:04:09 +0800",
+        "author": "jskyzero",
+        "message": "🎨 mv possessiveness to single page"
+      }
+    ],
+    "_posts/6.摘录与杂谈/阅读笔记/2024-11-29-wushu.md": [
+      {
+        "date": "2025-01-02 12:34:53 +0800",
+        "author": "jskyzero",
+        "message": "add 拳种流派"
+      },
+      {
+        "date": "2024-12-23 13:19:00 +0800",
+        "author": "jskyzero",
+        "message": "add new gunpla & update wushu"
+      },
+      {
+        "date": "2024-12-02 21:32:53 +0800",
+        "author": "jskyzero",
+        "message": "📝 finish 概论"
+      },
+      {
+        "date": "2024-11-29 21:29:53 +0800",
+        "author": "jskyzero",
+        "message": "add 摘录：《中国武术实用大全》"
+      }
+    ],
+    "_posts/6.摘录与杂谈/阅读笔记/具体书籍/2018-09-09-peoples.md": [
+      {
+        "date": "2024-10-27 21:59:58 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 6.摘录与杂谈"
+      },
+      {
+        "date": "2024-10-27 21:48:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 add LISTS.HTML & update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-18 23:05:26 +0800",
+        "author": "jskyzero",
+        "message": "update tages"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-01-19 13:21:13 +0800",
+        "author": "jskyzero",
+        "message": "📝 繁体转简体，update One Last Kiss"
+      },
+      {
+        "date": "2020-12-16 13:07:41 +0800",
+        "author": "jskyzero",
+        "message": "🎨 update article structure"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/6.摘录与杂谈/阅读笔记/具体书籍/2018-09-25-introduction_to_game.md": [
+      {
+        "date": "2024-10-27 21:59:58 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 6.摘录与杂谈"
+      },
+      {
+        "date": "2024-10-27 21:48:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 add LISTS.HTML & update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-10-24 10:38:25 +0800",
+        "author": "jskyzero",
+        "message": "fix error"
+      },
+      {
+        "date": "2022-10-24 10:09:53 +0800",
+        "author": "jskyzero",
+        "message": "add 增补"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-18 23:05:26 +0800",
+        "author": "jskyzero",
+        "message": "update tages"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-06-25 17:25:19 +0800",
+        "author": "jskyzero",
+        "message": "📝 update plot"
+      },
+      {
+        "date": "2021-06-25 15:40:03 +0800",
+        "author": "jskyzero",
+        "message": "update  游戏专业概论 & 更新mermaid"
+      },
+      {
+        "date": "2021-01-19 13:21:13 +0800",
+        "author": "jskyzero",
+        "message": "📝 繁体转简体，update One Last Kiss"
+      },
+      {
+        "date": "2020-12-16 13:07:41 +0800",
+        "author": "jskyzero",
+        "message": "🎨 update article structure"
+      },
+      {
+        "date": "2019-08-12 00:47:08 +0800",
+        "author": "jskyzero",
+        "message": ":bug: 修正一些錯誤"
+      },
+      {
+        "date": "2019-01-27 11:07:38 +0800",
+        "author": "jskyzero",
+        "message": "fix error"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/6.摘录与杂谈/阅读笔记/具体书籍/2018-10-08-game_design_vocabulary.md": [
+      {
+        "date": "2024-10-27 21:59:58 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 6.摘录与杂谈"
+      },
+      {
+        "date": "2024-10-27 21:48:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 add LISTS.HTML & update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-18 23:05:26 +0800",
+        "author": "jskyzero",
+        "message": "update tages"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-01-19 13:21:13 +0800",
+        "author": "jskyzero",
+        "message": "📝 繁体转简体，update One Last Kiss"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/6.摘录与杂谈/阅读笔记/具体书籍/2019-08-28-save_cat.md": [
+      {
+        "date": "2024-10-27 21:59:58 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 6.摘录与杂谈"
+      },
+      {
+        "date": "2024-10-27 21:48:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 add LISTS.HTML & update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-18 23:05:26 +0800",
+        "author": "jskyzero",
+        "message": "update tages"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-01-19 13:21:13 +0800",
+        "author": "jskyzero",
+        "message": "📝 繁体转简体，update One Last Kiss"
+      },
+      {
+        "date": "2019-12-27 13:02:22 +0800",
+        "author": "jskzyero",
+        "message": "update tags system in gameplay part"
+      },
+      {
+        "date": "2019-10-10 15:50:02 +0800",
+        "author": "jskyzero",
+        "message": "update 后记——如何分析一部影片"
+      },
+      {
+        "date": "2019-10-10 15:36:39 +0800",
+        "author": "jskyzero",
+        "message": "add 后记——如何分析一部影片"
+      },
+      {
+        "date": "2019-10-10 15:25:19 +0800",
+        "author": "jskyzero",
+        "message": "完成救猫咪w"
+      }
+    ],
+    "_posts/6.摘录与杂谈/阅读笔记/具体书籍/2019-11-22-how_to_write_game_plot.md": [
+      {
+        "date": "2024-10-27 21:59:58 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 6.摘录与杂谈"
+      },
+      {
+        "date": "2024-10-27 21:48:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 add LISTS.HTML & update structure"
+      },
+      {
+        "date": "2024-05-06 01:51:53 +0800",
+        "author": "jskyzero",
+        "message": "📝 update categories"
+      },
+      {
+        "date": "2024-05-06 01:35:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 re:add 叙事：《如何写游戏剧本》"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-29 11:43:24 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-18 23:05:26 +0800",
+        "author": "jskyzero",
+        "message": "update tages"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-01-19 13:21:13 +0800",
+        "author": "jskyzero",
+        "message": "📝 繁体转简体，update One Last Kiss"
+      },
+      {
+        "date": "2020-01-10 00:24:53 +0800",
+        "author": "jskyzero",
+        "message": "update toc again"
+      },
+      {
+        "date": "2020-01-09 23:55:33 +0800",
+        "author": "jskzyero",
+        "message": "begin toc part write"
+      },
+      {
+        "date": "2019-12-26 20:06:25 +0800",
+        "author": "jskyzero",
+        "message": "update 有用的點"
+      },
+      {
+        "date": "2019-12-22 23:12:32 +0800",
+        "author": "jskyzero",
+        "message": "update how_to_write_game_plot"
+      },
+      {
+        "date": "2019-12-22 22:45:30 +0800",
+        "author": "jskyzero",
+        "message": "add how_to_write_game_plot"
+      }
+    ],
+    "_posts/6.摘录与杂谈/阅读笔记/具体书籍/2020-08-31-gamefeeling.md": [
+      {
+        "date": "2024-10-27 21:59:58 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 6.摘录与杂谈"
+      },
+      {
+        "date": "2024-10-27 21:48:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 add LISTS.HTML & update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-06-30 20:45:44 +0800",
+        "author": "jskyzero",
+        "message": "add 有趣但不为人知的游戏机制"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-18 23:05:26 +0800",
+        "author": "jskyzero",
+        "message": "update tages"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-01-19 13:21:13 +0800",
+        "author": "jskyzero",
+        "message": "📝 繁体转简体，update One Last Kiss"
+      },
+      {
+        "date": "2020-09-17 05:17:17 +0800",
+        "author": "jskyzero",
+        "message": "update articles"
+      },
+      {
+        "date": "2020-08-31 13:28:49 +0800",
+        "author": "jskzyero",
+        "message": "update 2 articles"
+      }
+    ],
+    "_posts/6.摘录与杂谈/阅读笔记/具体书籍/2020-08-31-story.md": [
+      {
+        "date": "2024-10-27 21:59:58 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 6.摘录与杂谈"
+      },
+      {
+        "date": "2024-10-27 21:48:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 add LISTS.HTML & update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-24 13:34:01 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-11-15 12:41:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 format style"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-18 23:05:26 +0800",
+        "author": "jskyzero",
+        "message": "update tages"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-01-19 13:21:13 +0800",
+        "author": "jskyzero",
+        "message": "📝 繁体转简体，update One Last Kiss"
+      },
+      {
+        "date": "2020-12-16 13:07:41 +0800",
+        "author": "jskyzero",
+        "message": "🎨 update article structure"
+      },
+      {
+        "date": "2020-09-17 05:17:17 +0800",
+        "author": "jskyzero",
+        "message": "update articles"
+      },
+      {
+        "date": "2020-08-31 13:28:49 +0800",
+        "author": "jskzyero",
+        "message": "update 2 articles"
+      }
+    ],
+    "_posts/6.摘录与杂谈/阅读笔记/非具体书籍/2021-09-09-history-1.md": [
+      {
+        "date": "2024-10-27 21:59:58 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 6.摘录与杂谈"
+      },
+      {
+        "date": "2024-10-27 21:48:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 add LISTS.HTML & update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-05-27 16:29:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:re:change file folder"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2022-03-04 21:30:19 +0800",
+        "author": "jskyzero",
+        "message": "🐛 fix bug"
+      },
+      {
+        "date": "2021-10-18 22:56:23 +0800",
+        "author": "jskyzero",
+        "message": "✨ update 《人类政治文明发展史》总结"
+      },
+      {
+        "date": "2021-10-11 18:34:56 +0800",
+        "author": "jskyzero",
+        "message": "✨ add 0.1.png & data-enlargeable"
+      },
+      {
+        "date": "2021-10-08 17:23:25 +0800",
+        "author": "jskyzero",
+        "message": "🎨 add 历史年表"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-09-09 21:28:28 +0800",
+        "author": "jskyzero",
+        "message": "🐛  change jpg to JPG"
+      },
+      {
+        "date": "2021-09-09 21:01:35 +0800",
+        "author": "jskyzero",
+        "message": "🎨 add 用于AI的高级随机技术 & update histroy"
+      },
+      {
+        "date": "2021-09-09 13:21:28 +0800",
+        "author": "jskyzero",
+        "message": "add 《人类政治文明发展史》总结"
+      }
+    ],
+    "_posts/6.摘录与杂谈/阅读笔记/非具体书籍/2022-04-15-study.md": [
+      {
+        "date": "2024-10-27 21:59:58 +0800",
+        "author": "jskyzero",
+        "message": "🚧 update 6.摘录与杂谈"
+      },
+      {
+        "date": "2024-10-27 21:48:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 add LISTS.HTML & update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-11-10 10:28:06 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 杂谈 part"
+      },
+      {
+        "date": "2023-03-07 20:49:12 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      }
+    ],
+    "_posts/7.一期一会/2017-10-22-MiniGame.md": [
+      {
+        "date": "2026-04-30 23:21:41 +0800",
+        "author": "jskyzero",
+        "message": "refactor home config: rename categories to sections, update sidebar and home layouts to use explicit section.posts ordering"
+      },
+      {
+        "date": "2026-04-30 00:10:10 +0800",
+        "author": "jskyzero",
+        "message": "refine theme structure and article sections"
+      },
+      {
+        "date": "2024-10-27 21:48:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 add LISTS.HTML & update structure"
+      },
+      {
+        "date": "2024-10-26 21:37:23 +0800",
+        "author": "jskyzero",
+        "message": "✨ add category 独立游戏"
+      }
+    ],
+    "_posts/7.一期一会/一期一会/2020-01-05-sakura_nagashi.md": [
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2021-09-26 13:54:06 +0800",
+        "author": "jskyzero",
+        "message": "🐛 改层级结构"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-12 00:09:47 +0800",
+        "author": "jskyzero",
+        "message": "change wrong words again"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-07-23 00:43:44 +0800",
+        "author": "jskyzero",
+        "message": "update mermaid"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-01-25 13:16:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 update article"
+      },
+      {
+        "date": "2021-01-18 12:58:56 +0800",
+        "author": "jskyzero",
+        "message": "📝 繁体转简体"
+      },
+      {
+        "date": "2020-01-10 21:03:24 +0800",
+        "author": "jskzyero",
+        "message": "修改錯誤"
+      },
+      {
+        "date": "2020-01-10 20:56:41 +0800",
+        "author": "jskzyero",
+        "message": "finish 🌸 桜流し / Sakura Nagashi"
+      },
+      {
+        "date": "2020-01-09 23:55:33 +0800",
+        "author": "jskzyero",
+        "message": "begin toc part write"
+      },
+      {
+        "date": "2020-01-09 23:10:32 +0800",
+        "author": "jskzyero",
+        "message": "update gulp"
+      },
+      {
+        "date": "2020-01-09 22:23:58 +0800",
+        "author": "jskzyero",
+        "message": "add mermaid cli"
+      },
+      {
+        "date": "2020-01-09 19:11:55 +0800",
+        "author": "jskzyero",
+        "message": "update plot overflow scroll"
+      },
+      {
+        "date": "2020-01-09 13:40:27 +0800",
+        "author": "jskzyero",
+        "message": "update toc in jekyll"
+      },
+      {
+        "date": "2020-01-08 16:18:55 +0800",
+        "author": "jskzyero",
+        "message": "add mermaid support"
+      },
+      {
+        "date": "2020-01-07 20:05:14 +0800",
+        "author": "jskzyero",
+        "message": "update 🌸 桜流し / Sakura Nagashi"
+      },
+      {
+        "date": "2020-01-05 19:44:48 +0800",
+        "author": "jskzyero",
+        "message": "add 桜流し / Sakura Nagashi"
+      }
+    ],
+    "_posts/7.一期一会/一期一会/2021-01-17-one_last_kiss.md": [
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-02-19 20:46:16 +0800",
+        "author": "jskyzero",
+        "message": "📝 修复错别字"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-02-17 19:35:04 +0800",
+        "author": "jskyzero",
+        "message": "✨ update theme & img"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-07-23 00:43:44 +0800",
+        "author": "jskyzero",
+        "message": "update mermaid"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-01-27 12:55:57 +0800",
+        "author": "jskyzero",
+        "message": "📝 修改错别字"
+      },
+      {
+        "date": "2021-01-25 13:16:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 update article"
+      },
+      {
+        "date": "2021-01-25 01:30:52 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 最後のキス / One Last Kiss"
+      },
+      {
+        "date": "2021-01-24 17:57:55 +0800",
+        "author": "jskyzero",
+        "message": "📝 test update"
+      },
+      {
+        "date": "2021-01-20 23:42:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 修改错别字"
+      },
+      {
+        "date": "2021-01-19 13:21:13 +0800",
+        "author": "jskyzero",
+        "message": "📝 繁体转简体，update One Last Kiss"
+      },
+      {
+        "date": "2021-01-18 18:58:44 +0800",
+        "author": "jskyzero",
+        "message": "update 最後のキス / One Last Kiss"
+      },
+      {
+        "date": "2021-01-18 13:13:27 +0800",
+        "author": "jskyzero",
+        "message": "📝 update One Last Kiss"
+      },
+      {
+        "date": "2021-01-18 12:58:56 +0800",
+        "author": "jskyzero",
+        "message": "📝 繁体转简体"
+      },
+      {
+        "date": "2021-01-17 20:25:06 +0800",
+        "author": "jskyzero",
+        "message": "add 💖 One Last Kiss"
+      }
+    ],
+    "_posts/7.一期一会/游戏设计/2017-10-22-ColorS.md": [
+      {
+        "date": "2024-10-26 21:37:23 +0800",
+        "author": "jskyzero",
+        "message": "✨ add category 独立游戏"
+      },
+      {
+        "date": "2024-07-19 19:56:14 +0800",
+        "author": "jskyzero",
+        "message": "📝 update structure"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2022-10-07 19:19:04 +0800",
+        "author": "jskyzero",
+        "message": "update pro tag"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-06-15 11:12:26 +0800",
+        "author": "jskyzero",
+        "message": "📝 少看二次元"
+      },
+      {
+        "date": "2019-12-27 12:59:43 +0800",
+        "author": "jskzyero",
+        "message": "update tag system"
+      },
+      {
+        "date": "2019-11-26 21:04:00 +0800",
+        "author": "jskyzero",
+        "message": "add 《如何寫游戲劇本》總結"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/7.一期一会/游戏设计/2018-06-22-TheFish.md": [
+      {
+        "date": "2024-10-26 21:37:23 +0800",
+        "author": "jskyzero",
+        "message": "✨ add category 独立游戏"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2019-12-27 12:59:43 +0800",
+        "author": "jskzyero",
+        "message": "update tag system"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/7.一期一会/游戏设计/2019-10-10-Memento.md": [
+      {
+        "date": "2024-10-26 21:37:23 +0800",
+        "author": "jskyzero",
+        "message": "✨ add category 独立游戏"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2020-01-10 00:24:53 +0800",
+        "author": "jskyzero",
+        "message": "update toc again"
+      },
+      {
+        "date": "2019-12-27 12:59:43 +0800",
+        "author": "jskzyero",
+        "message": "update tag system"
+      },
+      {
+        "date": "2019-10-10 16:09:55 +0800",
+        "author": "jskyzero",
+        "message": "add Memento 项目总结"
+      }
+    ],
+    "_posts/7.一期一会/游戏设计/unfinished/2018-04-26-JohnDoeWorld.md": [
+      {
+        "date": "2024-10-26 21:37:23 +0800",
+        "author": "jskyzero",
+        "message": "✨ add category 独立游戏"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-06-15 11:12:26 +0800",
+        "author": "jskyzero",
+        "message": "📝 少看二次元"
+      },
+      {
+        "date": "2019-12-27 12:59:43 +0800",
+        "author": "jskzyero",
+        "message": "update tag system"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/7.一期一会/游戏设计/unfinished/2018-06-04-GermBattle.md": [
+      {
+        "date": "2024-10-26 21:37:23 +0800",
+        "author": "jskyzero",
+        "message": "✨ add category 独立游戏"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2019-12-27 12:59:43 +0800",
+        "author": "jskzyero",
+        "message": "update tag system"
+      }
+    ],
+    "_posts/7.一期一会/游戏设计/unfinished/2018-08-16-Words.md": [
+      {
+        "date": "2024-10-26 21:37:23 +0800",
+        "author": "jskyzero",
+        "message": "✨ add category 独立游戏"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-06-15 11:12:26 +0800",
+        "author": "jskyzero",
+        "message": "📝 少看二次元"
+      },
+      {
+        "date": "2019-12-27 12:59:43 +0800",
+        "author": "jskzyero",
+        "message": "update tag system"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/7.一期一会/游戏设计/unfinished/2019-08-04-Project.DL.md": [
+      {
+        "date": "2024-10-26 21:37:23 +0800",
+        "author": "jskyzero",
+        "message": "✨ add category 独立游戏"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-06-15 11:12:26 +0800",
+        "author": "jskyzero",
+        "message": "📝 少看二次元"
+      },
+      {
+        "date": "2019-12-27 12:59:43 +0800",
+        "author": "jskzyero",
+        "message": "update tag system"
+      },
+      {
+        "date": "2019-08-12 00:47:08 +0800",
+        "author": "jskyzero",
+        "message": ":bug: 修正一些錯誤"
+      },
+      {
+        "date": "2019-08-07 01:03:50 +0800",
+        "author": "jskzyero",
+        "message": "修改錯別字"
+      },
+      {
+        "date": "2019-08-06 17:37:56 +0800",
+        "author": "jskzyero",
+        "message": "update 光與暗 项目总结"
+      },
+      {
+        "date": "2019-08-06 17:24:06 +0800",
+        "author": "jskzyero",
+        "message": "update 光與暗 项目总结"
+      },
+      {
+        "date": "2019-08-05 22:51:29 +0800",
+        "author": "jskyzero",
+        "message": "update 问答总结"
+      },
+      {
+        "date": "2019-08-05 00:51:02 +0800",
+        "author": "jskzyero",
+        "message": "add two new summary article"
+      }
+    ],
+    "_posts/7.一期一会/游戏设计/unfinished/2020-10-08-Prison.md": [
+      {
+        "date": "2024-10-26 21:37:23 +0800",
+        "author": "jskyzero",
+        "message": "✨ add category 独立游戏"
+      },
+      {
+        "date": "2024-04-04 19:04:39 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update structure"
+      }
+    ],
+    "_posts/TODO/2022-04-08-UE5Playground.md": [
+      {
+        "date": "2024-02-22 18:45:52 +0800",
+        "author": "jskyzero",
+        "message": "📝 change title & categories"
+      },
+      {
+        "date": "2024-01-02 19:46:21 +0800",
+        "author": "jskyzero",
+        "message": "📝 test change strcuture"
+      },
+      {
+        "date": "2023-08-11 16:11:16 +0800",
+        "author": "jskyzero",
+        "message": "📝 add part3"
+      },
+      {
+        "date": "2023-08-07 20:35:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 简明虚幻5知识册"
+      },
+      {
+        "date": "2023-05-27 14:50:58 +0800",
+        "author": "jskyzero",
+        "message": "🚚 re:change file folder"
+      },
+      {
+        "date": "2023-01-18 22:17:43 +0800",
+        "author": "jskyzero",
+        "message": "🐛 hide unfinished works"
+      },
+      {
+        "date": "2022-06-17 14:48:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update index"
+      },
+      {
+        "date": "2022-06-07 12:58:35 +0800",
+        "author": "jskyzero",
+        "message": "add some index"
+      },
+      {
+        "date": "2022-04-12 13:36:34 +0800",
+        "author": "jskyzero",
+        "message": "📝 update article"
+      },
+      {
+        "date": "2022-04-11 20:06:05 +0800",
+        "author": "jskyzero",
+        "message": "📝  add AI part"
+      },
+      {
+        "date": "2022-04-08 18:17:22 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 虚幻5游乐场"
+      }
+    ],
+    "_posts/TODO/2023-06-11-GameDesignTheory.md": [
+      {
+        "date": "2025-03-27 19:56:02 +0800",
+        "author": "jskyzero",
+        "message": "📝 add SSS在强调玩法的设计"
+      },
+      {
+        "date": "2024-07-31 14:30:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 change structure"
+      },
+      {
+        "date": "2023-12-31 22:37:18 +0800",
+        "author": "jskyzero",
+        "message": "📝 update todo"
+      },
+      {
+        "date": "2023-07-17 00:35:20 +0800",
+        "author": "jskyzero",
+        "message": "📝 mv todo to todo"
+      },
+      {
+        "date": "2023-06-14 21:01:45 +0800",
+        "author": "jskyzero",
+        "message": "add 理性关卡设计"
+      },
+      {
+        "date": "2023-06-14 20:47:22 +0800",
+        "author": "jskyzero",
+        "message": "add 心理学/社会学理论"
+      },
+      {
+        "date": "2023-06-13 00:13:33 +0800",
+        "author": "jskyzero",
+        "message": "📝 浅修改，后续增补"
+      },
+      {
+        "date": "2023-06-11 22:28:38 +0800",
+        "author": "jskyzero",
+        "message": "add 游戏设计：常见设计方法论"
+      }
+    ],
+    "_posts/TODO/2023-06-17-OpenWorld.md": [
+      {
+        "date": "2023-07-17 00:35:20 +0800",
+        "author": "jskyzero",
+        "message": "📝 mv todo to todo"
+      },
+      {
+        "date": "2023-07-03 12:11:45 +0800",
+        "author": "jskyzero",
+        "message": "📝 update tags"
+      },
+      {
+        "date": "2023-06-17 11:48:03 +0800",
+        "author": "jskyzero",
+        "message": "add 游戏设计：开放世界设计"
+      }
+    ],
+    "_posts/TODO/2023-12-31-Excel.md": [
+      {
+        "date": "2024-01-01 11:22:42 +0800",
+        "author": "jskyzero",
+        "message": "🔥 rm working article"
+      },
+      {
+        "date": "2023-12-31 22:37:18 +0800",
+        "author": "jskyzero",
+        "message": "📝 update todo"
+      }
+    ],
+    "_posts/TODO/GARBAGE/2017-10-15-getting-started.md": [
+      {
+        "date": "2024-07-31 14:30:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 change structure"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/TODO/GARBAGE/2017-10-15-markdown-cheatsheet.md": [
+      {
+        "date": "2024-07-31 14:30:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 change structure"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/TODO/GARBAGE/2021-09-12-before_question.md": [
+      {
+        "date": "2023-12-31 22:37:18 +0800",
+        "author": "jskyzero",
+        "message": "📝 update todo"
+      },
+      {
+        "date": "2023-07-20 20:07:54 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 文字归档"
+      },
+      {
+        "date": "2023-05-27 14:14:44 +0800",
+        "author": "jskyzero",
+        "message": "🚚 test change file folder"
+      },
+      {
+        "date": "2022-10-13 12:07:47 +0800",
+        "author": "jskyzero",
+        "message": "📝 add  一些数值题目 & 提交资产修改"
+      },
+      {
+        "date": "2022-10-11 07:08:10 +0800",
+        "author": "jskyzero",
+        "message": "update “游戏策划”的改错本"
+      },
+      {
+        "date": "2022-06-17 14:48:40 +0800",
+        "author": "jskyzero",
+        "message": "🚚 update index"
+      },
+      {
+        "date": "2022-04-15 13:09:43 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2021-09-21 20:06:42 +0800",
+        "author": "jskyzero",
+        "message": "🍱 update 杂谈 img"
+      },
+      {
+        "date": "2021-09-21 19:05:32 +0800",
+        "author": "jskyzero",
+        "message": "🔥 remove {{site.img_url}}"
+      },
+      {
+        "date": "2021-09-14 20:40:19 +0800",
+        "author": "jskyzero",
+        "message": "🚚 迁移 阅读记录 & 问答总结"
+      },
+      {
+        "date": "2021-09-13 00:15:35 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 问答总结"
+      },
+      {
+        "date": "2021-08-19 14:18:40 +0800",
+        "author": "jskyzero",
+        "message": "✨ update tags"
+      },
+      {
+        "date": "2021-08-19 13:38:00 +0800",
+        "author": "jskyzero",
+        "message": "🔀  change structure"
+      },
+      {
+        "date": "2021-08-12 00:02:02 +0800",
+        "author": "jskyzero",
+        "message": "fix wrong words"
+      },
+      {
+        "date": "2021-06-27 11:29:47 +0800",
+        "author": "jskyzero",
+        "message": "🚧 format markdown code"
+      },
+      {
+        "date": "2021-06-15 11:12:26 +0800",
+        "author": "jskyzero",
+        "message": "📝 少看二次元"
+      },
+      {
+        "date": "2021-04-07 12:16:56 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 关于规划的一些建议"
+      }
+    ],
+    "_posts/TODO/GARBAGE/2022-04-15-reference_in_life.md": [
+      {
+        "date": "2024-07-31 14:30:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 change structure"
+      },
+      {
+        "date": "2023-11-10 10:28:06 +0800",
+        "author": "jskyzero",
+        "message": "📝 update 杂谈 part"
+      },
+      {
+        "date": "2023-05-27 14:14:44 +0800",
+        "author": "jskyzero",
+        "message": "🚚 test change file folder"
+      },
+      {
+        "date": "2023-04-01 11:28:24 +0800",
+        "author": "jskyzero",
+        "message": "📝 update title"
+      },
+      {
+        "date": "2023-03-13 15:09:20 +0800",
+        "author": "jskyzero",
+        "message": "update 一些「生活」中的参考 & NIOH"
+      }
+    ],
+    "_posts/TODO/GARBAGE/2023-11-02-game_story.md": [
+      {
+        "date": "2024-07-31 14:30:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 change structure"
+      },
+      {
+        "date": "2023-11-02 14:58:31 +0800",
+        "author": "jskyzero",
+        "message": "add some new work"
+      }
+    ],
+    "_posts/TODO/GARBAGE/about.md": [
+      {
+        "date": "2024-07-31 14:30:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 change structure"
+      },
+      {
+        "date": "2021-06-15 11:12:26 +0800",
+        "author": "jskyzero",
+        "message": "📝 少看二次元"
+      },
+      {
+        "date": "2020-12-16 13:36:31 +0800",
+        "author": "jskyzero",
+        "message": "✨ add books url"
+      },
+      {
+        "date": "2019-04-12 00:21:16 +0800",
+        "author": "jskzyero",
+        "message": "update navi header"
+      },
+      {
+        "date": "2018-12-03 21:56:55 +0800",
+        "author": "jskyzero",
+        "message": "update 關於過去的標語 in About"
+      },
+      {
+        "date": "2018-11-27 15:38:04 +0800",
+        "author": "jskzyero",
+        "message": "re:initial & delete histories"
+      }
+    ],
+    "_posts/TODO/GARBAGE/心灵诊疗所.md": [
+      {
+        "date": "2024-07-31 14:30:25 +0800",
+        "author": "jskyzero",
+        "message": "📝 change structure"
+      },
+      {
+        "date": "2022-03-08 14:57:50 +0800",
+        "author": "jskyzero",
+        "message": "📝 add a lot reference & delete useless file"
+      },
+      {
+        "date": "2021-12-10 13:10:24 +0800",
+        "author": "jskyzero",
+        "message": "📝 add 心灵诊疗所 to TODO"
+      },
+      {
+        "date": "2021-12-09 12:50:13 +0800",
+        "author": "jskyzero",
+        "message": "update todo.md"
+      }
+    ]
+  }
+}
