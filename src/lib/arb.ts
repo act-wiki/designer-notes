@@ -42,7 +42,7 @@ function escapeHtml(value: string): string {
 }
 
 function newlineToBr(value: string): string {
-  return value.replace(/\r?\n/g, '<br />\n');
+  return value.replace(/\r?\n/g, '<br />');
 }
 
 function isPresent(value: string | undefined): value is string {
@@ -64,30 +64,15 @@ export function renderArbTable(filter: string, sourceDir = process.cwd()): strin
         );
       }
     }
+    const bossHtml = line.boss ? newlineToBr(line.boss) : '';
     const skillsHtml = line.skills ? newlineToBr(line.skills) : '';
-    return `    <tr>
-      <td>${idx + 1}</td>
-      <td>${line.boss ?? ''}</td>
-      <td>
-        ${featureParts.join('\n        ')}
-      </td>
-      <td>
-        ${skillsHtml}
-      </td>
-    </tr>`;
+    return `<tr><td>${idx + 1}</td><td>${bossHtml}</td><td>${featureParts.join(' ')}</td><td>${skillsHtml}</td></tr>`;
   });
 
   return `<table>
-  <thead>
-    <tr>
-      <th></th>
-      <th>BOSS</th>
-      <th>特色</th>
-      <th>招式</th>
-    </tr>
-  </thead>
-  <tbody>
+<thead><tr><th></th><th>BOSS</th><th>特色</th><th>招式</th></tr></thead>
+<tbody>
 ${bodyRows.join('\n')}
-  </tbody>
+</tbody>
 </table>`;
 }

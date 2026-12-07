@@ -19,6 +19,7 @@ import {
   rehypeResponsiveImages,
   resetResponsiveImagesManifestCache,
 } from '../src/lib/responsive-images.ts';
+import { renderMarkdown } from '../src/lib/markdown.ts';
 import { rehypeSectionProcessor } from '../src/lib/section-processor.ts';
 
 function withTempDir(prefix: string, fn: (dir: string) => void): void {
@@ -222,6 +223,34 @@ withTempDir('responsive-plugin-', (dir) => {
   assert.match(html, /<span class="heading-counter">1\.1\.<\/span>/, 'h3 should be numbered 1.1.');
   assert.match(html, /<section class="content-section">/, 'Headings should be wrapped in content-section');
   assert.match(String(file.data.tocHtml), /href="#s1-1"/, 'Sidebar TOC should include nested headings');
+}
+
+// 5. HTML-commented Markdown tables & ARB tables must not produce accidental code blocks
+{
+  const commentedTableMd = [
+    '# Project',
+    '',
+    '<!-- |时间|标签|课题|',
+    '|--|--|--|',
+    '|待定|游戏设计|UNREAL初步| -->',
+    '',
+    '正常正文',
+  ].join('\n');
+
+  const renderedCommented = await renderMarkdown(commentedTableMd, {
+    isPost: false,
+    enableSections: false,
+  });
+  assert.equal(renderedCommented.html.includes('<pre'), false, 'Commented table must not leak </tr> code blocks');
+  assert.equal(renderedCommented.html.includes('<table>'), false, 'Commented table must stay commented out');
+  assert.match(renderedCommented.html, /正常正文/);
+
+  const renderedArb = await renderMarkdown('{% include arb.html filter="AC6" %}', {
+    isPost: false,
+    enableSections: false,
+  });
+  assert.match(renderedArb.html, /<table>[\s\S]*<td>HC Helicopter<\/td>[\s\S]*<\/table>/);
+  assert.equal(renderedArb.html.includes('<pre'), false, 'ARB table with empty cells must not split into code blocks');
 }
 
 console.log('PASS: revision date/config switch, image attributes/entities/baseurl, existing pictures, manifest cache/reset, section processor');

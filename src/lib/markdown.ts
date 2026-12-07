@@ -87,6 +87,25 @@ function isSeparatorRow(line: string): boolean {
   return /^\s*\|?(?:\s*:?-+:?\s*\|)+\s*:?-*:?\s*\|?\s*$/.test(line) && line.includes('-');
 }
 
+function updateHtmlCommentState(line: string, inComment: boolean): boolean {
+  let state = inComment;
+  let pos = 0;
+  while (pos < line.length) {
+    if (!state) {
+      const open = line.indexOf('<!--', pos);
+      if (open === -1) break;
+      state = true;
+      pos = open + 4;
+    } else {
+      const close = line.indexOf('-->', pos);
+      if (close === -1) break;
+      state = false;
+      pos = close + 3;
+    }
+  }
+  return state;
+}
+
 function parseIalClasses(line: string): string[] | null {
   const m = line.trim().match(/^\{:\s*([^}]+)\}$/);
   if (!m) return null;
@@ -157,13 +176,17 @@ function preprocessMarkdown(
   {
     const boldLines = text.split('\n');
     let boldFence = false;
+    let boldHtmlComment = false;
     text = boldLines
       .map((line) => {
-        if (/^\s*```/.test(line)) {
+        if (!boldHtmlComment && /^\s*```/.test(line)) {
           boldFence = !boldFence;
           return line;
         }
-        if (boldFence || !line.includes('**')) return line;
+        if (boldFence) return line;
+        const wasInComment = boldHtmlComment;
+        boldHtmlComment = updateHtmlCommentState(line, boldHtmlComment);
+        if (wasInComment || boldHtmlComment || !line.includes('**')) return line;
         // 按行内反引号拆分，避免改动代码段
         const segments = line.split(/(`[^`]*`)/g);
         return segments
@@ -194,15 +217,26 @@ function preprocessMarkdown(
   const lines = text.split('\n');
   const outLines: string[] = [];
   let inFence = false;
+  let inHtmlComment = false;
   let i = 0;
 
   while (i < lines.length) {
     const line = lines[i];
-    if (/^\s*```/.test(line)) {
+    if (!inHtmlComment && /^\s*```/.test(line)) {
       inFence = !inFence;
       outLines.push(line);
       i += 1;
       continue;
+    }
+
+    if (!inFence) {
+      const wasInComment = inHtmlComment;
+      inHtmlComment = updateHtmlCommentState(line, inHtmlComment);
+      if (wasInComment || inHtmlComment) {
+        outLines.push(line);
+        i += 1;
+        continue;
+      }
     }
 
     if (!inFence && /^\s*\|/.test(line)) {
@@ -228,17 +262,17 @@ function preprocessMarkdown(
       if (isStandardGfm && !ialClasses) {
         outLines.push(...block);
       } else if (isStandardGfm && ialClasses) {
-        // 标准 GFM 表格但带 IAL 类名：直接渲染为 HTML 保留类名
+        // 标准 GFM 表格但带 IAL 类名：直接渲染为 HTML 保留类名（不产生空行与 4 空格缩进）
         const headers = parseTableRow(block[0]);
         const bodyRows = block.slice(2).map(parseTableRow);
         const classAttr = ` class="${escapeHtml(ialClasses.join(' '))}"`;
-        const thead = `  <thead>\n    <tr>\n${headers.map((c) => `      <th>${renderInlineMarkdown(c)}</th>`).join('\n')}\n    </tr>\n  </thead>`;
-        const tbody = `  <tbody>\n${bodyRows
+        const thead = `<thead><tr>${headers.map((c) => `<th>${renderInlineMarkdown(c)}</th>`).join('')}</tr></thead>`;
+        const tbody = `<tbody>\n${bodyRows
           .map(
             (r) =>
-              `    <tr>\n${r.map((c) => `      <td>${renderInlineMarkdown(c)}</td>`).join('\n')}\n    </tr>`
+              `<tr>${r.map((c) => `<td>${renderInlineMarkdown(c)}</td>`).join('')}</tr>`
           )
-          .join('\n')}\n  </tbody>`;
+          .join('\n')}\n</tbody>`;
         outLines.push(`<table${classAttr}>\n${thead}\n${tbody}\n</table>`);
       } else {
         // Kramdown 无表头表格（|--|--| 开头或无分隔行）
@@ -247,10 +281,10 @@ function preprocessMarkdown(
         const tbody = dataLines
           .map((l) => {
             const cells = parseTableRow(l);
-            return `    <tr>\n${cells.map((c) => `      <td>${renderInlineMarkdown(c)}</td>`).join('\n')}\n    </tr>`;
+            return `<tr>${cells.map((c) => `<td>${renderInlineMarkdown(c)}</td>`).join('')}</tr>`;
           })
           .join('\n');
-        outLines.push(`<table${classAttr}>\n  <tbody>\n${tbody}\n  </tbody>\n</table>`);
+        outLines.push(`<table${classAttr}>\n<tbody>\n${tbody}\n</tbody>\n</table>`);
       }
       continue;
     }
