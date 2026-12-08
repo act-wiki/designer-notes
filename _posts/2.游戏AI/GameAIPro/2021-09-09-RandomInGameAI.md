@@ -277,5 +277,5 @@ categories: [游戏AI]
 
 若干参考，如下：
 
-+ [文中模拟试验的源码](https://github.com/jskyzero/GameAI.Random/blob/master/GameAI.Random.ipynb)，[网页版](https://jskyzero.github.io/GameAI.Random/)
++ [文中模拟试验的源码](https://github.com/oYOvOYo/GameAI.Random/blob/master/GameAI.Random.ipynb)，[网页版](https://jskyzero.github.io/GameAI.Random/)
 + [Advanced Randomness Techniques for Game AI: Gaussian Randomness, Filtered Randomness, and Perlin Noise, Steve Rabin, Fernando Silva, Jay Goldblatt](http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter03_Advanced_Randomness_Techniques_for_Game_AI.pdf)

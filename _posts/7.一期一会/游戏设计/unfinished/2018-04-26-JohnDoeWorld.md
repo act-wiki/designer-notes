@@ -6,7 +6,7 @@ mathjax: true
 categories: [独立游戏]
 ---
 
-[JohnDoeWorld](https://github.com/jskyzero/JohnDoeWorld)基本上是我和+C老哥两个人做的游戏，是ID@ X box梦想校园行比赛的参赛作品，仅通过初赛。
+[JohnDoeWorld](https://github.com/Moons-Project/JohnDoeWorld)基本上是我和+C老哥两个人做的游戏，是ID@ X box梦想校园行比赛的参赛作品，仅通过初赛。
 
 <!--more-->
 
