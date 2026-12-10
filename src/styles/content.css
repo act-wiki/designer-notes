@@ -1,0 +1,264 @@
+/*
+ * 文章内容：排版、引用、表格、终端风格 git-log 区块与页脚
+ */
+
+@layer components {
+  p {
+    word-wrap: break-word;
+    word-break: break-word;
+    margin: 8px 0;
+  }
+
+  .site-main p {
+    white-space: pre-wrap;
+  }
+
+  p > a {
+    font-style: italic;
+  }
+
+  strong {
+    text-decoration: underline;
+  }
+
+  footer {
+    color: var(--text-color);
+    border-top: var(--border);
+    margin: 20px auto;
+    padding-top: 10px;
+    text-align: right;
+  }
+
+  header {
+    margin-top: 25px;
+    margin-bottom: 10px;
+
+    p {
+      text-align: left;
+      margin: 0;
+    }
+  }
+
+  /* 图片与 <picture> 响应式图片 */
+  p > img,
+  p > picture > img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+  }
+
+  p > picture {
+    display: block;
+    margin: 0 auto;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  /* 正文列表 */
+  li > p {
+    display: inline;
+  }
+
+  .site-main ul {
+    padding-inline-start: 8px;
+    margin: 8px 0;
+  }
+
+  .site-main li > ul {
+    margin: 0;
+  }
+
+  /* 引用块：左上/右下括号标记 */
+  blockquote {
+    position: relative;
+    margin: 1em 40px;
+    padding: 0 18px;
+    font-style: italic;
+    background: none;
+    text-align: center;
+
+    &::before,
+    &::after {
+      position: absolute;
+      color: var(--text-color);
+      background: transparent;
+      font-style: normal;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    &::before {
+      content: "『";
+      top: 0;
+      left: 0;
+    }
+
+    &::after {
+      content: "』";
+      right: 0;
+      bottom: 0;
+    }
+  }
+
+  /* 表格 */
+  table {
+    margin-bottom: 15px;
+    width: 100%;
+  }
+
+  th {
+    font-weight: bold;
+    text-align: left;
+    border-bottom: var(--border);
+  }
+
+  .nowrap-col-1 td:nth-child(1),
+  .nowrap-col-1 th:nth-child(1) {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .site-main table {
+      display: block;
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
+  /* PRO 区块（文章元数据 badge） */
+  #pro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin-top: 15px;
+
+    img {
+      width: fit-content;
+    }
+  }
+
+  /* git-log 终端风格区块 */
+  .git-log-window {
+    position: relative;
+    margin: 1rem 0;
+    padding: 32px 16px 16px;
+    border: 1px solid rgba(0, 0, 0, 0.82);
+    border-radius: 12px;
+    background: #050505;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+      0 14px 34px rgba(0, 0, 0, 0.16);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 11px;
+      left: 14px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff5f57;
+      box-shadow: 18px 0 0 #ffbd2e, 36px 0 0 #28c840;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='2' viewBox='0 0 1 2'%3E%3Crect x='0' y='0' width='1' height='1' fill='rgba(255,255,255,0.05)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 1px 2px;
+      pointer-events: none;
+    }
+  }
+
+  .git-log {
+    position: relative;
+    z-index: 1;
+    padding: 0;
+    background-color: transparent;
+    border-radius: 0;
+    margin: 0;
+    color: #f1f1f1;
+    font-family: var(--code-font-family);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: pre;
+    text-shadow: 0 0 5px rgba(200, 200, 200, 0.45);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+
+    &::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 5px;
+    }
+
+    a {
+      color: #fff;
+    }
+
+    ::selection {
+      background: #0080ff;
+      text-shadow: none;
+    }
+
+    pre {
+      margin: 0;
+    }
+
+    img {
+      border-width: 0;
+    }
+  }
+
+  .comment-guide.git-log {
+    margin-bottom: 20px;
+    padding: 1rem 1rem 0.9rem;
+    background-color: #050505;
+    border: 1px solid rgba(0, 0, 0, 0.82);
+    border-radius: 1rem;
+    font-family: var(--code-font-family);
+    line-height: 1.45;
+    white-space: normal;
+  }
+
+  .comment-guide__title {
+    margin-bottom: 10px;
+    color: #8fbc8f;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .comment-guide__text {
+    margin-bottom: 10px;
+    color: #f1f1f1;
+    font-size: 1em;
+    line-height: 1.6;
+  }
+
+  .comment-guide__signature {
+    margin-bottom: 0;
+    color: #f1f1f1;
+    font-size: 1em;
+    font-style: italic;
+    line-height: 1.6;
+    text-align: right;
+  }
+}

@@ -1,0 +1,60 @@
+/*
+ * 表单控件与键盘焦点轮廓——继承终端字体与主题变量
+ */
+
+@layer base {
+  input,
+  select,
+  textarea {
+    padding: 0;
+    margin: 0;
+    appearance: none;
+    border-radius: 0;
+    border: none;
+  }
+
+  input[type="text"],
+  select,
+  textarea {
+    width: 100%;
+    resize: none;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    caret-color: var(--text-color);
+    font-size: var(--base-font-size);
+    font-family: var(--base-font-family);
+    line-height: var(--base-line-height);
+  }
+
+  ::placeholder {
+    color: var(--placeholder-color);
+    opacity: 1;
+  }
+
+  input[type="submit"] {
+    font-size: var(--base-font-size);
+    font-family: var(--base-font-family);
+    line-height: var(--base-line-height);
+    cursor: pointer;
+    color: var(--link-color);
+    background-color: var(--background-color);
+
+    &:hover {
+      color: var(--background-color);
+      background-color: var(--base-color);
+    }
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 1px dashed var(--base-color);
+    outline-offset: 2px;
+  }
+
+  textarea {
+    vertical-align: top;
+  }
+}

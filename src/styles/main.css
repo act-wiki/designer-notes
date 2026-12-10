@@ -1,0 +1,21 @@
+/*
+ * 样式入口文件（Tailwind CSS v4 + 模块化纯 CSS）
+ * 仅控制加载顺序，保持极简等宽黑白视觉体系不变。
+ */
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "JetBrains Mono", "Sarasa Mono SC", monospace;
+}
+
+@import "./tokens.css";
+@import "./global.css";
+@import "./layout.css";
+@import "./sidebar.css";
+@import "./toc.css";
+@import "./responsive.css";
+@import "./content.css";
+@import "./navigation.css";
+@import "./forms.css";
+@import "./code.css";
+@import "./lightbox.css";

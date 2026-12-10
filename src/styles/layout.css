@@ -1,0 +1,51 @@
+/*
+ * 三栏布局外壳：左侧导航、中间内容、右侧大纲
+ */
+
+@layer components {
+  .page-wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    margin: 0 auto;
+
+    &.no-sidebar .sidebar,
+    &.no-sidebar .toc-sidebar {
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+
+  /* 宽屏三栏：左右对称轨道保证正文严格视口居中，侧栏各自贴边并限制最大宽度 */
+  @media (min-width: 1320px) {
+    .page-wrapper {
+      grid-template-columns: minmax(0, 1fr) var(--container-max-width) minmax(0, 1fr);
+
+      .sidebar {
+        justify-self: start;
+        width: 100%;
+        max-width: var(--sidebar-width);
+        box-sizing: border-box;
+      }
+
+      .toc-sidebar {
+        justify-self: end;
+        width: 100%;
+        max-width: var(--toc-width);
+        box-sizing: border-box;
+      }
+    }
+  }
+
+  .content-area {
+    min-width: 0;
+  }
+}
+
+/* 置于非分层作用域，防止被 Tailwind v4 内置 .container 工具类覆盖 */
+.site-content > .container {
+  width: min(var(--container-max-width), 90vw);
+  max-width: none;
+  margin-right: auto;
+  margin-left: auto;
+}

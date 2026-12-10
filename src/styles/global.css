@@ -1,0 +1,223 @@
+/*
+ * 全局排版、标题装饰、分节卡片与基础链接样式
+ */
+
+@layer base {
+  body {
+    background-color: var(--background-color);
+    margin: 0 auto;
+    padding: 0;
+    font-family: var(--base-font-family);
+    font-size: var(--base-font-size);
+    color: var(--text-color);
+    text-align: left;
+    line-height: var(--base-line-height) !important;
+  }
+
+  /* 恢复浏览器默认内联图片与有序列表表现（抵消 Tailwind Preflight 重置） */
+  img {
+    display: inline;
+  }
+
+  ol {
+    list-style-type: decimal;
+    padding-inline-start: 40px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 22px 0 4px;
+    font-weight: bold;
+    font-size: 13px;
+    color: var(--text-color);
+    line-height: var(--base-line-height);
+  }
+
+  @media (max-width: 1319px) {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      scroll-margin-top: 64px;
+    }
+  }
+
+  h1::after,
+  h2::after,
+  h3::after,
+  h4::after,
+  h5::after,
+  h6::after {
+    content: none;
+  }
+
+  h2::before,
+  h3::before,
+  h4::before,
+  h5::before {
+    content: none !important;
+  }
+
+  p,
+  ul,
+  ol {
+    margin: 0;
+    color: var(--text-color);
+  }
+
+  a {
+    text-decoration: underline;
+    color: var(--link-color);
+  }
+
+  a:hover {
+    color: var(--background-color);
+    background-color: var(--base-color);
+  }
+
+  @media (max-width: 500px) {
+    body {
+      font-size: var(--mobile-font-size);
+    }
+  }
+}
+
+@layer components {
+  /* 标题右侧斜线装饰（SVG 静态方案，确保 html2canvas 可捕获） */
+  .svg-heading-rule {
+    display: block;
+    flex: 1 1 auto;
+    height: 1em;
+    min-width: 0;
+    background: var(--background-color);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cline x1='0' y1='8' x2='8' y2='0' stroke='rgba(0,0,0,0.16)' stroke-width='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-position: 0 0;
+    transition: opacity 600ms ease;
+  }
+
+  /* 标题计数器与标签背景遮罩 */
+  h1 .heading-counter,
+  h2 .heading-counter,
+  h3 .heading-counter,
+  h4 .heading-counter,
+  h5 .heading-counter,
+  h6 .heading-counter,
+  h1 .heading-label,
+  h2 .heading-label,
+  h3 .heading-label,
+  h4 .heading-label,
+  h5 .heading-label,
+  h6 .heading-label {
+    background: var(--background-color);
+    padding-right: 0;
+  }
+
+  h1 .heading-label,
+  h2 .heading-label,
+  h3 .heading-label,
+  h4 .heading-label,
+  h5 .heading-label,
+  h6 .heading-label {
+    padding-right: 4px;
+  }
+
+  .content-section h1,
+  .content-section h2,
+  .content-section h3,
+  .content-section h4,
+  .content-section h5,
+  .content-section h6 {
+    background: var(--background-color);
+  }
+
+  /* 内容区块（content-section）—— 带边框卡片 */
+  .content-section {
+    position: relative;
+    margin: 0 0 14px;
+    padding: 0 14px 14px;
+  }
+
+  .content-section::before {
+    content: none;
+  }
+
+  .content-section-frame {
+    position: absolute;
+    inset: 0.75em 0 0;
+    border: 1px solid var(--muted-border);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .content-section > :not(.content-section-frame) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 章节分隔线——点阵（SVG 静态方案） */
+  .content-section-separator {
+    height: 1.5em;
+    margin: 0.75em 0;
+    opacity: 0.28;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Ccircle cx='4' cy='4' r='1' fill='black'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 8px 8px;
+    background-position: 0 0;
+  }
+
+  .content-section:hover .svg-heading-rule,
+  h1:hover .svg-heading-rule,
+  h2:hover .svg-heading-rule,
+  h3:hover .svg-heading-rule,
+  h4:hover .svg-heading-rule,
+  h5:hover .svg-heading-rule,
+  h6:hover .svg-heading-rule {
+    background-position: 64px 0;
+    transition: background-position 7s linear, opacity 600ms ease;
+  }
+
+  .content-section-separator:hover {
+    background-position: 64px 0;
+    transition: background-position 12s linear;
+  }
+
+  .content-section > .content-section-frame + *,
+  .content-section > :first-child {
+    margin-top: 0;
+  }
+
+  .content-section > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* 独图段落与独立图片加边框 */
+  .site-main > p:has(> img:only-child),
+  .site-main > p:has(> picture),
+  .site-main > img,
+  .site-main > picture {
+    box-sizing: border-box;
+    margin: 14px 0;
+    padding: 14px;
+    border: 1px solid var(--muted-border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

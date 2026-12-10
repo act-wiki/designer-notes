@@ -1,0 +1,128 @@
+/*
+ * 导航栏：选中高亮、列表标记、顶部菜单、站点徽标与移动端头部
+ */
+
+@layer base {
+  ::selection {
+    background: var(--selection-background);
+    color: var(--selection-text);
+  }
+}
+
+@layer components {
+  :not(.menu) > ul {
+    list-style: none;
+    list-style-type: none;
+    padding-left: 0;
+  }
+
+  :not(.menu) > ul > li::before {
+    content: "-";
+    margin-right: 9px;
+  }
+
+  .menu {
+    border-top: var(--border);
+    border-bottom: var(--border);
+    margin-bottom: 25px;
+  }
+
+  .site-logo {
+    float: left;
+    margin: 8px 0;
+    text-decoration: none;
+
+    img {
+      display: block;
+      height: 24px;
+      width: auto;
+    }
+
+    &:hover {
+      color: inherit;
+      background: transparent;
+    }
+  }
+
+  .sidebar-toggle {
+    display: none;
+    float: left;
+    margin: 6px 8px;
+    border: none;
+    background: var(--background-color);
+    color: var(--text-color);
+    font-family: var(--base-font-family);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--background-color);
+      background-color: var(--base-color);
+    }
+  }
+
+  .menu ul {
+    margin-top: 12px;
+    margin-bottom: 12px;
+    padding-left: 0;
+    list-style-type: none;
+    text-align: right;
+
+    li {
+      display: inline;
+      margin-left: 10px;
+
+      a {
+        text-decoration: none;
+        color: var(--text-color);
+
+        &:hover {
+          text-decoration: none;
+          color: var(--background-color);
+          background-color: var(--base-color);
+        }
+      }
+    }
+  }
+
+  @media (max-width: 1319px) {
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      background: var(--background-color);
+      padding: 8px 10px 3px;
+      transition: transform 240ms ease-out;
+
+      &.header-hidden {
+        transform: translateY(-110%);
+      }
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      margin-bottom: 9px;
+    }
+
+    .site-logo {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      position: static;
+      float: none;
+    }
+
+    .sidebar-toggle {
+      flex: 0 0 auto;
+      display: inline-block;
+      order: -1;
+    }
+
+    .menu ul {
+      flex: 0 0 auto;
+      margin: 0;
+    }
+  }
+}

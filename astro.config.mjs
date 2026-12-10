@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
 import { siteAssets } from './src/integrations/site-assets.ts';
 
 export default defineConfig({
@@ -13,12 +14,6 @@ export default defineConfig({
     siteAssets(),
   ],
   vite: {
-    css: {
-      preprocessorOptions: {
-        scss: {
-          api: 'modern-compiler',
-        },
-      },
-    },
+    plugins: [tailwindcss()],
   },
 });

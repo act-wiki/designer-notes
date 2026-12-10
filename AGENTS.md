@@ -26,7 +26,7 @@ npm run images           # 响应式图片管线（Sharp -> WebP）
 - 独立 Markdown 页面：`src/data/pages/`（`project.md`、`resume.md`）。
 - 站点配置：`src/config.ts`（首页与侧栏文章顺序、导航、字体 CDN、Disqus、统计开关等）。
 - 布局与组件：`src/layouts/`、`src/components/`、`src/pages/`。
-- 样式：`src/styles/`（Sass，入口为 `src/styles/main-light.scss`）。
+- 样式：`src/styles/`（Tailwind CSS v4 + Design Tokens，入口为 `src/styles/main.css`）。
 - 构建管线插件：`src/lib/`
   - `section-processor.ts`：Rehype 标题编号、`<section class="content-section">` 分节、PRO 徽章与内联/侧栏 TOC。
   - `responsive-images.ts`：Rehype 响应式 `<picture>` 注入（读取 `_data/responsive_images.json`）。

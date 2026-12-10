@@ -1,0 +1,32 @@
+/*
+ * 主题与布局 Design Tokens（纯 CSS 自定义属性，替代旧版 Sass 变量）
+ *
+ * Sarasa 处理 CJK 文本；JetBrains Mono 提供轻量级拉丁/ASCII
+ * 及代码字符（ZeoSeven 的 Sarasa 分割 CSS 不含此部分）。
+ */
+
+:root {
+  /* 色彩与边框 */
+  --base-color: #000;
+  --border: dashed 1px rgba(0, 0, 0, 1);
+  --muted-border: rgba(128, 128, 128, 0.45);
+  --selection-background: rgba(0, 0, 0, 0.99);
+  --selection-text: #fff;
+  --background-color: #fff;
+  --text-color: var(--base-color);
+  --placeholder-color: rgba(0, 0, 0, 0.45);
+  --link-color: var(--base-color);
+
+  /* 字体与排版 */
+  --base-font-family: "JetBrains Mono", "Sarasa Mono SC", monospace;
+  --code-font-family: "JetBrains Mono", "Sarasa Mono SC", monospace;
+  --base-font-size: 12.5px;
+  --mobile-font-size: 12px;
+  --base-line-height: 1.5;
+
+  /* 布局尺寸（宽屏三栏断点 = 600 + 280 + 440 = 1320px） */
+  --container-width: 90%;
+  --container-max-width: 600px;
+  --sidebar-width: 280px;
+  --toc-width: 440px;
+}

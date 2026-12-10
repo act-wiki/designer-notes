@@ -1,0 +1,116 @@
+/*
+ * 窄屏响应式：收起侧栏，使用固定移动端导航抽屉
+ */
+
+@layer components {
+  @media (max-width: 1319px) {
+    .page-wrapper {
+      grid-template-columns: 1fr !important;
+    }
+
+    body.sidebar-open {
+      overflow: hidden;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 200;
+      right: auto;
+      width: min(100vw, 340px);
+      height: 100vh;
+      height: 100dvh;
+      padding-top: max(20px, env(safe-area-inset-top));
+      padding-bottom: max(20px, env(safe-area-inset-bottom));
+      padding-right: 16px;
+      border-right: var(--border);
+      box-shadow: 6px 0 24px rgba(0, 0, 0, 0.08);
+      animation: none;
+      visibility: hidden;
+      pointer-events: none;
+      box-sizing: border-box;
+      transform: translateX(-100%);
+      opacity: 0;
+      transition: transform 240ms ease-out, opacity 240ms ease-out, visibility 240ms ease-out;
+
+      &.open {
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      .sidebar-search {
+        margin-top: 22px;
+      }
+
+      .sidebar-close {
+        display: block;
+        position: absolute;
+        top: max(12px, env(safe-area-inset-top));
+        right: 12px;
+        z-index: 1;
+        padding: 0 5px;
+        border: none;
+        background: transparent;
+        color: var(--text-color);
+        cursor: pointer;
+        font-family: var(--base-font-family);
+        font-size: 20px;
+        line-height: 1;
+
+        &:hover {
+          color: var(--background-color);
+          background: var(--base-color);
+        }
+      }
+    }
+
+    .page-wrapper.no-sidebar .sidebar {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @media (max-width: 480px) {
+      .sidebar {
+        width: 100vw;
+        border-right: none;
+        box-shadow: none;
+      }
+    }
+
+    .sidebar-overlay {
+      display: block;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sidebar.open + .sidebar-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    body.sidebar-open .site-header {
+      visibility: hidden;
+    }
+
+    .toc-sidebar {
+      opacity: 0 !important;
+      visibility: hidden;
+      overflow: hidden;
+      transition: none;
+      display: none;
+    }
+  }
+}
+
+@keyframes sidebar-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
