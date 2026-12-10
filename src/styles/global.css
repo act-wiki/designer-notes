@@ -76,12 +76,20 @@
 
   a {
     text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(0, 0, 0, 0.35);
     color: var(--link-color);
+    transition:
+      color 100ms ease,
+      background-color 100ms ease,
+      text-decoration-color 100ms ease;
   }
 
   a:hover {
     color: var(--background-color);
     background-color: var(--base-color);
+    text-decoration-color: transparent;
   }
 
   @media (max-width: 500px) {
@@ -159,6 +167,26 @@
     z-index: 0;
   }
 
+  /* 锚点跳转目标章节边框轻反馈（纯 CSS） */
+  .content-section:has(:target) .content-section-frame {
+    animation: section-target-flash 700ms ease-out;
+  }
+
+  /* 文章页顶部 1.5px 纯黑阅读进度细线 */
+  .reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 300;
+    height: 1.5px;
+    background: var(--base-color);
+    transform-origin: left center;
+    transform: scaleX(0);
+    pointer-events: none;
+    will-change: transform;
+  }
+
   .content-section > :not(.content-section-frame) {
     position: relative;
     z-index: 1;
@@ -209,6 +237,15 @@
     margin: 14px 0;
     padding: 14px;
     border: 1px solid var(--muted-border);
+  }
+}
+
+@keyframes section-target-flash {
+  0% {
+    border-color: var(--base-color);
+  }
+  100% {
+    border-color: var(--muted-border);
   }
 }
 

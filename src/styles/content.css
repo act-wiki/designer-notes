@@ -13,6 +13,12 @@
     white-space: pre-wrap;
   }
 
+  /* 仅正文段落与列表微调行高，保持侧栏与目录紧凑 */
+  .site-main p,
+  .site-main li {
+    line-height: 1.65;
+  }
+
   p > a {
     font-style: italic;
   }
@@ -114,6 +120,24 @@
     font-weight: bold;
     text-align: left;
     border-bottom: var(--border);
+  }
+
+  .site-main th,
+  .site-main td {
+    padding: 4px 6px;
+    vertical-align: top;
+  }
+
+  .site-main td {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .site-main tbody tr {
+    transition: background-color 100ms ease;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.025);
+    }
   }
 
   .nowrap-col-1 td:nth-child(1),

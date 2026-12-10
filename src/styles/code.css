@@ -92,4 +92,31 @@
     background: transparent;
     text-shadow: 0 0 4px rgba(200, 255, 200, 0.18);
   }
+
+  /* 终端风格极简文本复制按钮（与左上角窗口圆点左右呼应） */
+  .code-copy-btn {
+    position: absolute;
+    top: 7px;
+    right: 12px;
+    z-index: 2;
+    padding: 0 3px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.45);
+    font-family: var(--code-font-family);
+    font-size: 11px;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: color 100ms ease, background-color 100ms ease;
+
+    &:hover {
+      color: #050505;
+      background-color: #f1f1f1;
+    }
+
+    &.is-copied {
+      color: #f1f1f1;
+      background-color: transparent;
+    }
+  }
 }

@@ -41,6 +41,7 @@ const showTocSidebar = layoutType === 'post' || layoutType === 'page';
   />
 
   <body data-env={env}>
+    {layoutType !== 'home' && <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>}
     <div class={`site-shell page-wrapper${layoutType === 'home' ? ' no-sidebar' : ''}`}>
       <Sidebar currentUrl={url} />
       <div class="sidebar-overlay" data-sidebar-close></div>
@@ -67,5 +68,6 @@ const showTocSidebar = layoutType === 'post' || layoutType === 'page';
     <script is:inline src="/assets/js/post-format.js" defer></script>
     <script is:inline src="/assets/js/header.js" defer></script>
     <script is:inline src="/assets/js/lightbox.js" defer></script>
+    <script is:inline src="/assets/js/enhance.js" defer></script>
   </body>
 </html>
