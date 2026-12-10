@@ -87,32 +87,71 @@
     }
   }
 
-  // TOC 标题计数器（按嵌套层级编号）：
-  // 根级 h1 不编号；嵌套 h2/h3/h4 编号为 1./1.1./1.1.1.
+  // TOC 标题计数器（按嵌套层级递增，具体前缀/后缀展示位置由各自容器控制）
   > ul > li > ul > li {
     counter-increment: toc2;
     counter-reset: toc3;
-
-    > a:before {
-      content: counter(toc2) ".";
-    }
   }
 
   > ul > li > ul > li > ul > li {
     counter-increment: toc3;
     counter-reset: toc4;
-
-    > a:before {
-      content: counter(toc2) "." counter(toc3) ".";
-    }
   }
 
   > ul > li > ul > li > ul > li > ul > li {
     counter-increment: toc4;
+  }
+}
 
-    > a:before {
-      content: counter(toc2) "." counter(toc3) "." counter(toc4) ".";
-    }
+// 内联思维导图 TOC：保持前缀编号（1. / 1.1. / 1.1.1.）
+.toc-inline .toc-nav {
+  > ul > li > ul > li > a:before {
+    content: counter(toc2) ".";
+  }
+
+  > ul > li > ul > li > ul > li > a:before {
+    content: counter(toc2) "." counter(toc3) ".";
+  }
+
+  > ul > li > ul > li > ul > li > ul > li > a:before {
+    content: counter(toc2) "." counter(toc3) "." counter(toc4) ".";
+  }
+}
+
+// 右侧 TOC 侧栏：右对齐排版下将编号置于标题右侧（1 / 1.1 / 1.1.1），与标题视觉隔离
+.toc-sidebar .toc-nav {
+  > ul > li > ul > li > a:after {
+    content: counter(toc2);
+  }
+
+  > ul > li > ul > li > ul > li > a:after {
+    content: counter(toc2) "." counter(toc3);
+  }
+
+  > ul > li > ul > li > ul > li > ul > li > a:after {
+    content: counter(toc2) "." counter(toc3) "." counter(toc4);
+  }
+
+  > ul > li > ul > li > a:after,
+  > ul > li > ul > li > ul > li > a:after,
+  > ul > li > ul > li > ul > li > ul > li > a:after {
+    display: inline-block;
+    margin-left: 0.55em;
+    font-style: normal;
+    font-size: 0.88em;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.55;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  > ul > li > ul > li > a:hover:after,
+  > ul > li > ul > li > a.active:after,
+  > ul > li > ul > li > ul > li > a:hover:after,
+  > ul > li > ul > li > ul > li > a.active:after,
+  > ul > li > ul > li > ul > li > ul > li > a:hover:after,
+  > ul > li > ul > li > ul > li > ul > li > a.active:after {
+    opacity: 0.85;
   }
 }
 
@@ -428,28 +467,10 @@
 }
 
 .toc-sidebar .toc-nav a.active:before {
-  content: none;
-}
-
-.toc-sidebar .toc-nav a.active:after {
   content: "◀";
   position: absolute;
   left: calc(100% + 5px);
+  bottom: 0;
   font-weight: bold;
   font-style: normal;
-}
-
-.toc-sidebar .toc-nav > ul > li > ul > li > a.active:before {
-  content: counter(toc2) ".";
-  margin-right: 0;
-}
-
-.toc-sidebar .toc-nav > ul > li > ul > li > ul > li > a.active:before {
-  content: counter(toc2) "." counter(toc3) ".";
-  margin-right: 0;
-}
-
-.toc-sidebar .toc-nav > ul > li > ul > li > ul > li > ul > li > a.active:before {
-  content: counter(toc2) "." counter(toc3) "." counter(toc4) ".";
-  margin-right: 0;
 }

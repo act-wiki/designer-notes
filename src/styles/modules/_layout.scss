@@ -19,10 +19,24 @@
   }
 }
 
-// 宽屏三栏：sidebar / content / toc
+// 宽屏三栏：左右对称轨道保证正文严格视口居中，侧栏各自贴边并限制最大宽度
 @media (min-width: $layout-wide-breakpoint) {
   .page-wrapper {
-    grid-template-columns: $sidebar-width 1fr $toc-width;
+    grid-template-columns: minmax(0, 1fr) $container-max-width minmax(0, 1fr);
+
+    .sidebar {
+      justify-self: start;
+      width: 100%;
+      max-width: $sidebar-width;
+      box-sizing: border-box;
+    }
+
+    .toc-sidebar {
+      justify-self: end;
+      width: 100%;
+      max-width: $toc-width;
+      box-sizing: border-box;
+    }
   }
 }
 
