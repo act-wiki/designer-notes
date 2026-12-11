@@ -103,14 +103,14 @@ export const siteConfig: SiteConfig = {
           '_posts/4.专题报告/2024-01-26-dota2.md',
           '_posts/4.专题报告/2021-11-20-mhwi.md',
           '_posts/4.专题报告/2019-10-15-横板格斗.md',
-          '_posts/4.专题报告/2019-10-15-开放世界.md',
+          // '_posts/4.专题报告/2019-10-15-开放世界.md',
           '_posts/4.专题报告/2021-09-21-eastward.md',
         ],
       },
       {
         name: '一期一会',
         posts: [
-          '_posts/7.一期一会/2017-10-22-MiniGame.md',
+          // '_posts/7.一期一会/2017-10-22-MiniGame.md',
           '_posts/7.一期一会/一期一会/2020-01-05-sakura_nagashi.md',
           '_posts/7.一期一会/一期一会/2021-01-17-one_last_kiss.md',
         ],
