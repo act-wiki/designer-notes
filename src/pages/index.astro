@@ -14,22 +14,18 @@ const sections = siteConfig.home.sections
   .filter((section) => section.items.length > 0);
 ---
 <BaseLayout title="/Home" url="/" layoutType="home">
-  <div class="home-intro">
-    <h1>设计者笔记</h1>
-    <p>想做游戏的初衷是『制造欢乐，传播感动』，将相关的记录和文章收录到了这里。</p>
-  </div>
+  <h1>设计者笔记</h1>
+  <p>想做游戏的初衷是『制造欢乐，传播感动』，将相关的记录和文章收录到了这里。</p>
 
-  <div class="home-sections">
-    {sections.map((section) => (
-      <ul class="home-index">
-        <p class="home-index__category">{section.name}</p>
-        {section.items.map((post) => (
-          <li>
-            [{post.date}]&nbsp;<a href={post.url}>{post.title}</a>
-            {post.pro && '⭐️'}
-          </li>
-        ))}
-      </ul>
-    ))}
-  </div>
+  {sections.map((section) => (
+    <ul class="home-index">
+      <p class="home-index__category">{section.name}</p>
+      {section.items.map((post) => (
+        <li>
+          [{post.date}]&nbsp;<a href={post.url}>{post.title}</a>
+          {post.pro && '⭐️'}
+        </li>
+      ))}
+    </ul>
+  ))}
 </BaseLayout>
