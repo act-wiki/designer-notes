@@ -13,10 +13,43 @@
     white-space: pre-wrap;
   }
 
-  /* 仅正文段落与列表微调行高，保持侧栏与目录紧凑 */
-  .site-main p,
-  .site-main li {
+  /* 仅文章/内页正文段落与列表微调行高，保持首页与侧栏、目录紧凑 */
+  .page-wrapper:not(.no-sidebar) .site-main p,
+  .page-wrapper:not(.no-sidebar) .site-main li {
     line-height: 1.65;
+  }
+
+  /* 首页垂直节奏微收，确保完整含页脚一屏内展示无需翻页 */
+  .page-wrapper.no-sidebar {
+    header {
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    .menu {
+      margin-bottom: 14px;
+    }
+
+    .site-main h1 {
+      margin-top: 10px;
+    }
+
+    .site-main ul.home-index {
+      margin: 5px 0;
+    }
+
+    .site-main p.home-index__category {
+      margin: 6px 0 2px;
+    }
+
+    footer {
+      margin: 12px auto;
+      padding-top: 8px;
+
+      p {
+        margin: 4px 0;
+      }
+    }
   }
 
   p > a {
@@ -130,14 +163,6 @@
 
   .site-main td {
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  }
-
-  .site-main tbody tr {
-    transition: background-color 100ms ease;
-
-    &:hover {
-      background-color: rgba(0, 0, 0, 0.025);
-    }
   }
 
   .nowrap-col-1 td:nth-child(1),

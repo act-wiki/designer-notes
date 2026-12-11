@@ -1,4 +1,4 @@
-function initTocSidebar(scheduleOverflow) {
+function initTocSidebar(scheduleAutoFit) {
   const inlineToc = document.getElementById('toc-inline');
   const sidebarToc = document.getElementById('toc-sidebar');
   if (!inlineToc || !sidebarToc) return;
@@ -6,7 +6,7 @@ function initTocSidebar(scheduleOverflow) {
   if (inlineToc.hidden) {
     sidebarToc.classList.add('visible');
     sidebarToc.setAttribute('aria-hidden', 'false');
-    if (scheduleOverflow) scheduleOverflow();
+    if (scheduleAutoFit) scheduleAutoFit();
     return;
   }
 
@@ -16,7 +16,7 @@ function initTocSidebar(scheduleOverflow) {
     const visible = entries[0].isIntersecting;
     sidebarToc.classList.toggle('visible', !visible);
     sidebarToc.setAttribute('aria-hidden', String(visible));
-    if (!visible && scheduleOverflow) scheduleOverflow();
+    if (!visible && scheduleAutoFit) scheduleAutoFit();
   }, { threshold: 0 });
 
   observer.observe(inlineToc);
@@ -49,44 +49,89 @@ function initTocActiveHeading() {
   setActive(headings[0].id);
 }
 
-function initTocOverflow() {
+/**
+ * 单一连续自适应间距逻辑：
+ * 始终保持垂直居中与统一阅读质感，根据目录条目数与视口高度通过二分自动求取
+ * 「一屏内完整展示、无需翻屏」的最大舒适间距；仅极端矮屏兜底允许滚动。
+ */
+function initTocAutoFit() {
   const sidebarToc = document.getElementById('toc-sidebar');
   if (!sidebarToc) return;
 
   var scheduled = false;
 
-  function updateOverflow() {
-    scheduled = false;
-    const wasOverflowing = sidebarToc.classList.contains('toc-sidebar--overflowing');
-
-    sidebarToc.classList.remove('toc-sidebar--overflowing');
-    const shouldOverflow = sidebarToc.scrollHeight > sidebarToc.clientHeight + 1;
-    sidebarToc.classList.toggle('toc-sidebar--overflowing', shouldOverflow);
-
-    if (wasOverflowing !== shouldOverflow) {
-      sidebarToc.scrollTop = Math.min(sidebarToc.scrollTop, sidebarToc.scrollHeight);
-    }
+  function applyDensity(t) {
+    var lerp = function (min, max) {
+      return min + (max - min) * t;
+    };
+    var fontRatio = t >= 0.2 ? 1 : t / 0.2;
+    var fontSize = 11 + (12.5 - 11) * fontRatio;
+    sidebarToc.style.setProperty('--toc-font-size', fontSize.toFixed(2) + 'px');
+    sidebarToc.style.setProperty('--toc-line-height', lerp(1.18, 1.44).toFixed(3));
+    sidebarToc.style.setProperty('--toc-item-top', lerp(1, 7).toFixed(2) + 'px');
+    sidebarToc.style.setProperty('--toc-item-bottom', lerp(0.5, 3).toFixed(2) + 'px');
+    sidebarToc.style.setProperty('--toc-group-gap', lerp(2, 16).toFixed(2) + 'px');
+    sidebarToc.style.setProperty('--toc-root-gap', lerp(6, 26).toFixed(2) + 'px');
+    sidebarToc.style.setProperty('--toc-pad-y', lerp(14, 48).toFixed(1) + 'px');
   }
 
-  function scheduleUpdateOverflow() {
+  function fitsViewport() {
+    return sidebarToc.scrollHeight <= sidebarToc.clientHeight + 1;
+  }
+
+  function updateDensity() {
+    scheduled = false;
+    if (sidebarToc.clientHeight === 0) return;
+
+    const wasOverflowing = sidebarToc.classList.contains('toc-sidebar--overflowing');
+    sidebarToc.classList.remove('toc-sidebar--overflowing');
+
+    applyDensity(1);
+    if (fitsViewport()) {
+      return;
+    }
+
+    applyDensity(0);
+    if (!fitsViewport()) {
+      sidebarToc.classList.add('toc-sidebar--overflowing');
+      if (!wasOverflowing) {
+        sidebarToc.scrollTop = 0;
+      }
+      return;
+    }
+
+    var lo = 0;
+    var hi = 1;
+    for (var i = 0; i < 6; i++) {
+      var mid = (lo + hi) * 0.5;
+      applyDensity(mid);
+      if (fitsViewport()) {
+        lo = mid;
+      } else {
+        hi = mid;
+      }
+    }
+    applyDensity(lo);
+  }
+
+  function scheduleAutoFit() {
     if (scheduled) return;
     scheduled = true;
-    requestAnimationFrame(updateOverflow);
+    requestAnimationFrame(updateDensity);
   }
 
-  scheduleUpdateOverflow();
-  window.addEventListener('resize', scheduleUpdateOverflow);
+  scheduleAutoFit();
+  window.addEventListener('resize', scheduleAutoFit, { passive: true });
 
   if (window.ResizeObserver) {
-    new ResizeObserver(scheduleUpdateOverflow).observe(sidebarToc);
-
-    const nav = sidebarToc.querySelector('.toc-nav');
-    if (nav) {
-      new ResizeObserver(scheduleUpdateOverflow).observe(nav);
-    }
+    new ResizeObserver(scheduleAutoFit).observe(sidebarToc);
   }
 
-  return scheduleUpdateOverflow;
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(scheduleAutoFit);
+  }
+
+  return scheduleAutoFit;
 }
 
 function initTocActiveVisibility() {
@@ -123,8 +168,8 @@ function initTocActiveVisibility() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const scheduleOverflow = initTocOverflow();
-  initTocSidebar(scheduleOverflow);
+  const scheduleAutoFit = initTocAutoFit();
+  initTocSidebar(scheduleAutoFit);
   initTocActiveHeading();
   initTocActiveVisibility();
 });

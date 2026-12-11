@@ -4,8 +4,16 @@
 
 @layer components {
   .toc-sidebar {
-    padding: clamp(28px, 8vh, 72px) 24px clamp(28px, 8vh, 72px) 12px;
-    font-size: var(--base-font-size);
+    --toc-pad-y: clamp(20px, 5vh, 48px);
+    --toc-font-size: var(--base-font-size);
+    --toc-line-height: 1.44;
+    --toc-item-top: 7px;
+    --toc-item-bottom: 3px;
+    --toc-group-gap: 16px;
+    --toc-root-gap: 26px;
+
+    padding: var(--toc-pad-y) 24px var(--toc-pad-y) 12px;
+    font-size: var(--toc-font-size);
     position: sticky;
     top: 0;
     height: 100vh;
@@ -170,7 +178,7 @@
   }
 
   .toc-sidebar .toc-nav > ul > li > a {
-    font-size: 13px;
+    font-size: calc(var(--toc-font-size) + 0.5px);
     font-style: normal;
     font-weight: bold;
   }
@@ -179,37 +187,32 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: clamp(14px, 3vh, 28px);
-    min-height: min(72vh, calc(100vh - 120px));
+    gap: var(--toc-root-gap);
+    min-height: 0;
     margin: 0;
   }
 
-  .toc-sidebar.toc-sidebar--overflowing {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding-top: clamp(18px, 4vh, 36px);
-    padding-bottom: clamp(18px, 4vh, 36px);
-    align-items: flex-start;
-
-    .toc-nav > ul {
-      justify-content: flex-start;
-      gap: clamp(8px, 1.4vh, 16px);
-      min-height: 0;
-    }
-
-    .toc-nav ul {
-      gap: clamp(4px, 0.9vh, 10px);
-
-      li {
-        margin: 4px 0 2px;
-        line-height: 1.25;
-      }
-    }
+  .toc-sidebar .toc-nav ul {
+    gap: var(--toc-group-gap);
+    margin: var(--toc-item-bottom) 0;
   }
 
   .toc-sidebar .toc-nav ul ul {
     padding-left: 0;
     padding-right: 0;
+    margin: 0;
+  }
+
+  .toc-sidebar .toc-nav ul li {
+    margin: var(--toc-item-top) 0 var(--toc-item-bottom);
+    line-height: var(--toc-line-height);
+  }
+
+  /* 仅当极端矮屏下压至最紧凑仍超出视口时启用安全滚动兜底 */
+  .toc-sidebar.toc-sidebar--overflowing {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    align-items: flex-start;
   }
 
   /* 内联 TOC（思维导图风格） */
