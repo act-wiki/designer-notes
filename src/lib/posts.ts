@@ -4,6 +4,7 @@ import matter from 'gray-matter';
 import { siteConfig } from '../config.ts';
 import { getPostRevisions, type PostRevisionData } from './git.ts';
 import { renderMarkdown, stripHtmlToExcerpt, type PostRef } from './markdown.ts';
+import { parsePostListGroups, resolvePostListGroups } from './post-lists.ts';
 
 export interface PostMeta extends PostRef {
   filePath: string;
@@ -80,6 +81,7 @@ function formatDateFromValue(val: unknown, fallbackYmd: string): string {
 
 let cachedPostMetas: PostMeta[] | null = null;
 let cachedPostMap: Map<string, PostMeta> | null = null;
+let cachedHomeSections: Array<{ text: string; items: PostMeta[] }> | null = null;
 const renderedCache = new Map<string, Promise<RenderedPost>>();
 
 export function getAllPostMetas(sourceDir = process.cwd()): PostMeta[] {
@@ -92,9 +94,6 @@ export function getAllPostMetas(sourceDir = process.cwd()): PostMeta[] {
   for (const filePath of files) {
     const basename = path.basename(filePath);
     const match = basename.match(POST_FILENAME_RE);
-    if (!match) continue; // 与 Jekyll 保持一致：仅收录 YYYY-MM-DD-<slug>.md
-
-    const [, year, month, day, slug] = match;
     const relPath = path.relative(sourceDir, filePath).split(path.sep).join('/');
     const rawFile = fs.readFileSync(filePath, 'utf8');
 
@@ -106,7 +105,23 @@ export function getAllPostMetas(sourceDir = process.cwd()): PostMeta[] {
       content = parsed.content;
     }
 
-    const fallbackDate = `${year}-${month}-${day}`;
+    // 跳过 _posts/index.md 等首页入口文档
+    if (data.layout === 'home') continue;
+
+    let fallbackDate = '';
+    let slug = '';
+    if (match) {
+      const [, year, month, day, matchedSlug] = match;
+      fallbackDate = `${year}-${month}-${day}`;
+      slug = matchedSlug;
+    } else {
+      // 允许 _posts/ 顶层无日期前缀文章（如 _posts/collect.md），需在 frontmatter 中显式声明 date
+      const explicitDate = formatDateFromValue(data.date, '');
+      if (!explicitDate) continue;
+      fallbackDate = explicitDate;
+      slug = path.basename(basename, '.md');
+    }
+
     const date = formatDateFromValue(data.date, fallbackDate);
     const [dYear, dMonth, dDay] = date.split('-');
     const url =
@@ -152,6 +167,26 @@ export function getAllPostMetas(sourceDir = process.cwd()): PostMeta[] {
 export function getPostMap(sourceDir = process.cwd()): Map<string, PostMeta> {
   if (!cachedPostMap) getAllPostMetas(sourceDir);
   return cachedPostMap!;
+}
+
+/**
+ * 从 _posts/index.md 的 frontmatter lists 解析首页与侧栏共用的文章分组导航。
+ */
+export function getHomeSections(
+  sourceDir = process.cwd()
+): Array<{ text: string; items: PostMeta[] }> {
+  if (cachedHomeSections) return cachedHomeSections;
+
+  const indexPath = path.join(sourceDir, '_posts', 'index.md');
+  if (!fs.existsSync(indexPath)) {
+    cachedHomeSections = [];
+    return cachedHomeSections;
+  }
+
+  const parsed = matter(fs.readFileSync(indexPath, 'utf8'));
+  const groups = parsePostListGroups(parsed.data?.lists);
+  cachedHomeSections = resolvePostListGroups(groups, getPostMap(sourceDir));
+  return cachedHomeSections;
 }
 
 export async function renderPost(

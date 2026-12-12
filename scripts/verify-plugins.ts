@@ -31,6 +31,15 @@ function withTempDir(prefix: string, fn: (dir: string) => void): void {
   }
 }
 
+async function withTempDirAsync(prefix: string, fn: (dir: string) => Promise<void>): Promise<void> {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  try {
+    await fn(dir);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 // 1. GitHub NWO parsing
 assert.equal(parseGitHubNwo('https://github.com/act-wiki/designer-notes.git'), 'act-wiki/designer-notes');
 assert.equal(parseGitHubNwo('https://github.com/act-wiki/designer-notes'), 'act-wiki/designer-notes');
@@ -251,6 +260,91 @@ withTempDir('responsive-plugin-', (dir) => {
   });
   assert.match(renderedArb.html, /<table>[\s\S]*<td>HC Helicopter<\/td>[\s\S]*<\/table>/);
   assert.equal(renderedArb.html.includes('<pre'), false, 'ARB table with empty cells must not split into code blocks');
+}
+
+// 6. Kramdown image paths with spaces & parentheses + URL-encoded responsive srcset
+await withTempDirAsync('space-image-fixture-', async (dir) => {
+  fs.mkdirSync(path.join(dir, '_data'), { recursive: true });
+  fs.writeFileSync(
+    path.join(dir, '_data', 'responsive_images.json'),
+    JSON.stringify({
+      '/assets/img/skill/RandomInGameAI/1 (9).JPG': {
+        width: 960,
+        height: 540,
+        webp: [{ src: '/assets/generated/img/skill/RandomInGameAI/1 (9).JPG-hash-480.webp', width: 480 }],
+      },
+    })
+  );
+  resetResponsiveImagesManifestCache(dir);
+
+  const md = [
+    '![](/assets/img/skill/RandomInGameAI/1 (9).JPG)',
+    '',
+    '![alt](https://example.com/icon.png "Logo Title")',
+    '',
+    '`![](/assets/img/skill/RandomInGameAI/1 (9).JPG)`',
+  ].join('\n');
+
+  const rendered = await renderMarkdown(md, {
+    isPost: false,
+    enableSections: false,
+    sourceDir: dir,
+  });
+
+  assert.match(
+    rendered.html,
+    /<picture><source type="image\/webp" srcset="\/assets\/generated\/img\/skill\/RandomInGameAI\/1%20\(9\)\.JPG-hash-480\.webp 480w"/,
+    'Responsive srcset must percent-encode spaces and match unencoded manifest keys'
+  );
+  assert.match(
+    rendered.html,
+    /<img src="\/assets\/img\/skill\/RandomInGameAI\/1%20\(9\)\.JPG"/,
+    'Kramdown image with spaces and parentheses must render as <img>'
+  );
+  assert.match(rendered.html, /<img src="https:\/\/example\.com\/icon\.png" alt="alt" title="Logo Title">/);
+  assert.match(rendered.html, /<code>!\[\]\(\/assets\/img\/skill\/RandomInGameAI\/1 \(9\)\.JPG\)<\/code>/);
+});
+
+// 7. Unified post-list rendering with configurable date_format (index.md YYYY-MM-DD vs collect.md YYYY-MM)
+{
+  const postMap = new Map([
+    [
+      '_posts/sample/2024-05-14-demo.md',
+      {
+        relPath: '_posts/sample/2024-05-14-demo.md',
+        title: '动作游戏的本质',
+        url: '/2024/05/14/demo/',
+        date: '2024-05-14',
+        pro: true,
+      },
+    ],
+  ]);
+
+  const frontmatter = {
+    lists: [{ text: '动作游戏设计', posts: ['_posts/sample/2024-05-14-demo.md'] }],
+  };
+
+  const fullDateMd =
+    '{% for list in page.lists %}\n{% include lists.html posts=list.posts text=list.text date_format="YYYY-MM-DD" %}\n{% endfor %}';
+  const renderedFull = await renderMarkdown(fullDateMd, {
+    isPost: false,
+    enableSections: false,
+    frontmatter,
+    postMap,
+  });
+  assert.match(renderedFull.html, /<ul class="post-list">/);
+  assert.match(renderedFull.html, /<p class="post-list__title">动作游戏设计<\/p>/);
+  assert.match(renderedFull.html, /\[2024-05-14\](?:&nbsp;|\u00a0)<a href="\/2024\/05\/14\/demo\/">动作游戏的本质<\/a>⭐️/);
+
+  const ymDateMd =
+    '{% for list in page.lists %}\n{% include lists.html posts=list.posts text=list.text %}\n{% endfor %}';
+  const renderedYm = await renderMarkdown(ymDateMd, {
+    isPost: false,
+    enableSections: false,
+    frontmatter,
+    postMap,
+  });
+  assert.match(renderedYm.html, /\[2024-05\](?:&nbsp;|\u00a0)<a href="\/2024\/05\/14\/demo\/">动作游戏的本质<\/a>⭐️/);
 }
 
 console.log('PASS: revision date/config switch, image attributes/entities/baseurl, existing pictures, manifest cache/reset, section processor');

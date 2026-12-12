@@ -1,6 +1,8 @@
 ---
 layout: post
 title: 归档：零碎文章集合
+date: 2025-07-05
+permalink: /2025/07/05/collect/
 featured-img: ColorS
 mathjax: true
 categories: [摘录与杂谈]
@@ -19,21 +21,21 @@ lists:
       - _posts/6.摘录与杂谈/阅读笔记/具体书籍/2018-09-09-peoples.md
       - _posts/6.摘录与杂谈/阅读笔记/具体书籍/2019-08-28-save_cat.md
       - _posts/6.摘录与杂谈/阅读笔记/具体书籍/2020-08-31-story.md
-      - _posts/6.摘录与杂谈/阅读笔记/2024-11-29-wushu.md
+      - _posts/6.摘录与杂谈/阅读笔记/具体书籍/2024-11-29-wushu.md
   - text: 非具体书籍
     posts:
       - _posts/6.摘录与杂谈/阅读笔记/非具体书籍/2022-04-15-study.md
       - _posts/6.摘录与杂谈/阅读笔记/非具体书籍/2021-09-09-history-1.md
   - text: MiniGame
     posts:
-        - _posts/7.一期一会/游戏设计/2017-10-22-ColorS.md
-        - _posts/7.一期一会/游戏设计/2018-06-22-TheFish.md
-        - _posts/7.一期一会/游戏设计/2019-10-10-Memento.md
-        - _posts/7.一期一会/游戏设计/unfinished/2020-10-08-Prison.md
-        - _posts/7.一期一会/游戏设计/unfinished/2019-08-04-Project.DL.md
-        - _posts/7.一期一会/游戏设计/unfinished/2018-08-16-Words.md
-        - _posts/7.一期一会/游戏设计/unfinished/2018-06-04-GermBattle.md
-        - _posts/7.一期一会/游戏设计/unfinished/2018-04-26-JohnDoeWorld.md
+      - _posts/7.一期一会/游戏设计/2017-10-22-ColorS.md
+      - _posts/7.一期一会/游戏设计/2018-06-22-TheFish.md
+      - _posts/7.一期一会/游戏设计/2019-10-10-Memento.md
+      - _posts/7.一期一会/游戏设计/unfinished/2020-10-08-Prison.md
+      - _posts/7.一期一会/游戏设计/unfinished/2019-08-04-Project.DL.md
+      - _posts/7.一期一会/游戏设计/unfinished/2018-08-16-Words.md
+      - _posts/7.一期一会/游戏设计/unfinished/2018-06-04-GermBattle.md
+      - _posts/7.一期一会/游戏设计/unfinished/2018-04-26-JohnDoeWorld.md
   - text: 游戏开发-水文
     posts:
       - _posts/3.游戏开发/水文/2019-02-18-Excel.md
@@ -65,5 +67,5 @@ lists:
 ---
 
 {% for list in page.lists %}
-  {% include lists.html posts=list.posts text=list.text %}
+  {% include lists.html posts=list.posts text=list.text date_format="YYYY-MM" %}
 {% endfor %}

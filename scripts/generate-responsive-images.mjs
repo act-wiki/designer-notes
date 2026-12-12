@@ -53,9 +53,14 @@ async function collectReferencedImages() {
 
   for (const file of contentFiles) {
     const content = await fs.readFile(file, 'utf8');
-    const matches = content.matchAll(/\/assets\/img\/[^"')]+?\.(?:jpe?g|png)/gi);
+    const matches = content.matchAll(/\/assets\/img\/(?:[^"')>\r\n]|\([^)\r\n]*\))+?\.(?:jpe?g|png)/gi);
     for (const match of matches) {
-      const src = decodeURI(match[0].replace(/[?#].*$/, ''));
+      let src = match[0].replace(/[?#].*$/, '');
+      try {
+        src = decodeURI(src);
+      } catch {
+        // ignore malformed percent sequences
+      }
       const fullPath = path.join(root, src.slice(1));
       if (await pathExists(fullPath) && sourceExtensions.has(path.extname(fullPath).toLowerCase())) {
         imagePaths.add(fullPath);

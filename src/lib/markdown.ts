@@ -9,6 +9,11 @@ import rehypeShiki from '@shikijs/rehype';
 import { visit } from 'unist-util-visit';
 import type { Element, Root } from 'hast';
 import { renderArbTable } from './arb.ts';
+import {
+  parsePostListGroups,
+  renderPostListHtml,
+  type PostListDateFormat,
+} from './post-lists.ts';
 import { rehypeResponsiveImages } from './responsive-images.ts';
 import { rehypeSectionProcessor } from './section-processor.ts';
 import { siteConfig } from '../config.ts';
@@ -58,24 +63,6 @@ function escapeHtml(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
-function renderPostListHtml(
-  postPaths: string[],
-  titleText: string,
-  postMap: Map<string, PostRef>
-): string {
-  const items: string[] = [];
-  for (const relPath of postPaths) {
-    const post = postMap.get(relPath);
-    if (!post) continue;
-    const ym = post.date.slice(0, 7);
-    const star = post.pro ? '⭐️' : '';
-    items.push(
-      `    <li>\n      [${ym}] \n      <a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a>${star}\n    </li>`
-    );
-  }
-  return `<ul class="post-list">\n    <p class="post-list__title">${escapeHtml(titleText)}</p>\n${items.join('\n')}\n</ul>`;
-}
-
 function parseTableRow(line: string): string[] {
   let trimmed = line.trim();
   if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
@@ -117,6 +104,71 @@ function parseIalClasses(line: string): string[] | null {
 }
 
 /**
+ * 兼容 Kramdown 风格含空格/括号的图片路径（例如 ![](/assets/img/skill/RandomInGameAI/1 (9).JPG)）：
+ * CommonMark 要求含空格的目标必须用 <...> 包裹或做 URL 编码，否则 remark-parse 会退化为纯文本。
+ */
+function normalizeImageDestinationsInSegment(segment: string): string {
+  let out = '';
+  let i = 0;
+
+  while (i < segment.length) {
+    const bang = segment.indexOf('![', i);
+    if (bang === -1) {
+      out += segment.slice(i);
+      break;
+    }
+
+    out += segment.slice(i, bang);
+
+    const closeBracket = segment.indexOf(']', bang + 2);
+    if (closeBracket === -1 || segment[closeBracket + 1] !== '(') {
+      out += '![';
+      i = bang + 2;
+      continue;
+    }
+
+    let j = closeBracket + 2;
+    let depth = 1;
+    while (j < segment.length && depth > 0) {
+      const ch = segment[j];
+      if (ch === '\\' && j + 1 < segment.length) {
+        j += 2;
+        continue;
+      }
+      if (ch === '(') depth += 1;
+      else if (ch === ')') depth -= 1;
+      j += 1;
+    }
+
+    if (depth !== 0) {
+      out += '![';
+      i = bang + 2;
+      continue;
+    }
+
+    const alt = segment.slice(bang + 2, closeBracket);
+    const trimmed = segment.slice(closeBracket + 2, j - 1).trim();
+    const hasQuotedTitle = /\s+(?:"[^"]*"|'[^']*')\s*$/.test(trimmed);
+    const alreadyBracketed = trimmed.startsWith('<') && trimmed.endsWith('>');
+
+    if (
+      !alreadyBracketed &&
+      !hasQuotedTitle &&
+      /\s/.test(trimmed) &&
+      /^(?:\/|\.\.?\/|https?:\/\/)/i.test(trimmed)
+    ) {
+      out += `![${alt}](<${trimmed}>)`;
+    } else {
+      out += segment.slice(bang, j);
+    }
+
+    i = j;
+  }
+
+  return out;
+}
+
+/**
  * 兼容历史 Markdown 中的少量 Liquid 标签与 Kramdown 表格语法：
  * - {% mermaid %}...{% endmermaid %}
  * - {% include arb.html filter="..." %}
@@ -152,61 +204,71 @@ function preprocessMarkdown(
 
   // 4. {% for list in page.lists %} ... {% include lists.html ... %} ... {% endfor %}
   text = text.replace(
-    /\{%-?\s*for\s+list\s+in\s+page\.lists\s*-?%\}[\s\S]*?\{%-?\s*endfor\s*-?%\}/g,
-    () => {
-      const lists = Array.isArray(fm.lists)
-        ? (fm.lists as Array<{ text?: string; posts?: string[] }>)
-        : [];
+    /\{%-?\s*for\s+list\s+in\s+page\.lists\s*-?%\}([\s\S]*?)\{%-?\s*endfor\s*-?%\}/g,
+    (_m, loopBody: string) => {
+      const fmtMatch = loopBody.match(/date_format\s*=\s*['"]([^'"]+)['"]/);
+      const dateFormat: PostListDateFormat =
+        fmtMatch?.[1] === 'YYYY-MM-DD' ? 'YYYY-MM-DD' : 'YYYY-MM';
+      const lists = parsePostListGroups(fm.lists);
       return lists
-        .map((item) => renderPostListHtml(item.posts ?? [], item.text ?? '', postMap))
+        .map((item) => renderPostListHtml(item.posts, item.text, postMap, dateFormat))
         .join('\n\n');
     }
   );
 
-  // 5. {% include lists.html posts=page.<field> text="..." %}
+  // 5. {% include lists.html posts=page.<field> text="..." [date_format="..."] %}
   text = text.replace(
-    /\{%-?\s*include\s+lists\.html\s+posts=page\.([A-Za-z0-9_]+)\s+text=['"]([^'"]+)['"]\s*-?%\}/g,
-    (_m, field: string, titleText: string) => {
+    /\{%-?\s*include\s+lists\.html\s+posts=page\.([A-Za-z0-9_]+)\s+text=['"]([^'"]+)['"](?:\s+date_format=['"]([^'"]+)['"])?\s*-?%\}/g,
+    (_m, field: string, titleText: string, rawFormat?: string) => {
       const arr = Array.isArray(fm[field]) ? (fm[field] as string[]) : [];
-      return renderPostListHtml(arr, titleText, postMap);
+      const dateFormat: PostListDateFormat =
+        rawFormat === 'YYYY-MM-DD' ? 'YYYY-MM-DD' : 'YYYY-MM';
+      return renderPostListHtml(arr, titleText, postMap, dateFormat);
     }
   );
 
-  // 5.5 兼容 Kramdown 风格的中文标点相邻 **加粗**（CommonMark 严格左右边界规则会漏匹配）
+  // 5.5 兼容 Kramdown 风格的中文标点相邻 **加粗** 与含空格/括号的图片路径
   {
-    const boldLines = text.split('\n');
-    let boldFence = false;
-    let boldHtmlComment = false;
-    text = boldLines
+    const compatLines = text.split('\n');
+    let compatFence = false;
+    let compatHtmlComment = false;
+    text = compatLines
       .map((line) => {
-        if (!boldHtmlComment && /^\s*```/.test(line)) {
-          boldFence = !boldFence;
+        if (!compatHtmlComment && /^\s*```/.test(line)) {
+          compatFence = !compatFence;
           return line;
         }
-        if (boldFence) return line;
-        const wasInComment = boldHtmlComment;
-        boldHtmlComment = updateHtmlCommentState(line, boldHtmlComment);
-        if (wasInComment || boldHtmlComment || !line.includes('**')) return line;
+        if (compatFence) return line;
+        const wasInComment = compatHtmlComment;
+        compatHtmlComment = updateHtmlCommentState(line, compatHtmlComment);
+        if (wasInComment || compatHtmlComment) return line;
+        const needsBold = line.includes('**');
+        const needsImage = line.includes('![');
+        if (!needsBold && !needsImage) return line;
         // 按行内反引号拆分，避免改动代码段
         const segments = line.split(/(`[^`]*`)/g);
         return segments
           .map((seg, idx) => {
             if (idx % 2 === 1) return seg;
-            return seg.replace(
-              /\*\*([^\s*](?:[^*\n]*?[^\s*])?)\*\*/g,
-              (full, inner: string, offset: number, str: string) => {
-                const before = offset > 0 ? str[offset - 1] : '';
-                const after = offset + full.length < str.length ? str[offset + full.length] : '';
-                const firstInner = inner[0] ?? '';
-                const lastInner = inner[inner.length - 1] ?? '';
-                const isPunc = (ch: string) => /[\p{P}\p{S}]/u.test(ch);
-                const isNonSpaceNonPunc = (ch: string) => Boolean(ch) && !/\s/.test(ch) && !isPunc(ch);
-                const failsOpen = isPunc(firstInner) && isNonSpaceNonPunc(before);
-                const failsClose = isPunc(lastInner) && isNonSpaceNonPunc(after);
-                if (!failsOpen && !failsClose) return full;
-                return `<strong>${renderInlineMarkdown(inner)}</strong>`;
-              }
-            );
+            let next = needsImage ? normalizeImageDestinationsInSegment(seg) : seg;
+            if (needsBold) {
+              next = next.replace(
+                /\*\*([^\s*](?:[^*\n]*?[^\s*])?)\*\*/g,
+                (full, inner: string, offset: number, str: string) => {
+                  const before = offset > 0 ? str[offset - 1] : '';
+                  const after = offset + full.length < str.length ? str[offset + full.length] : '';
+                  const firstInner = inner[0] ?? '';
+                  const lastInner = inner[inner.length - 1] ?? '';
+                  const isPunc = (ch: string) => /[\p{P}\p{S}]/u.test(ch);
+                  const isNonSpaceNonPunc = (ch: string) => Boolean(ch) && !/\s/.test(ch) && !isPunc(ch);
+                  const failsOpen = isPunc(firstInner) && isNonSpaceNonPunc(before);
+                  const failsClose = isPunc(lastInner) && isNonSpaceNonPunc(after);
+                  if (!failsOpen && !failsClose) return full;
+                  return `<strong>${renderInlineMarkdown(inner)}</strong>`;
+                }
+              );
+            }
+            return next;
           })
           .join('');
       })

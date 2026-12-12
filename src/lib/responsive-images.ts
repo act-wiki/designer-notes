@@ -56,6 +56,14 @@ function stripBaseurl(src: string, baseurl: string): string {
   return src.replace(new RegExp(`^${escaped}/`), '/');
 }
 
+function safeDecodeURI(value: string): string {
+  try {
+    return decodeURI(value);
+  } catch {
+    return value;
+  }
+}
+
 export function rehypeResponsiveImages(options: RehypeResponsiveImagesOptions = {}) {
   const sourceDir = options.sourceDir ?? process.cwd();
   const baseurl = options.baseurl ?? '';
@@ -78,13 +86,14 @@ export function rehypeResponsiveImages(options: RehypeResponsiveImagesOptions = 
       if (typeof rawSrc !== 'string' || !rawSrc) return;
 
       const srcPath = stripBaseurl(rawSrc, baseurl);
-      if (EXCLUDED_PATHS.has(srcPath)) return;
+      const decodedSrcPath = safeDecodeURI(srcPath);
+      if (EXCLUDED_PATHS.has(srcPath) || EXCLUDED_PATHS.has(decodedSrcPath)) return;
 
-      const image = manifest[srcPath];
+      const image = manifest[srcPath] ?? manifest[decodedSrcPath];
       if (!image || !Array.isArray(image.webp) || image.webp.length === 0) return;
 
       const srcset = image.webp
-        .map((variant) => `${baseurl}${variant.src} ${variant.width}w`)
+        .map((variant) => `${baseurl}${encodeURI(variant.src)} ${variant.width}w`)
         .join(', ');
       const sizes =
         typeof props.sizes === 'string' && props.sizes
