@@ -5,7 +5,6 @@
 ## 本地环境
 
 - **Node.js 22+**（含 npm）。不再依赖 Ruby、Bundler 或 MSYS2。
-- 访问 npmjs / GitHub 如需代理，可配置 `http://127.0.0.1:7890`。
 
 ## 常用命令（PowerShell / Bash，仓库根目录）
 
@@ -22,12 +21,13 @@ npm run images           # 响应式图片管线（Sharp -> WebP）
 
 ## 目录约定
 
-- 文章：`_posts/<分类>/YYYY-MM-DD-<slug>.md`（保持原目录结构不变，以保留 `git log --follow` 历史），草稿放 `_drafts/`。
+- 文章：`_posts/<分类>/YYYY-MM-DD-<slug>.md`（保持原目录结构不变，以保留 `git log --follow` 历史）；首页与归档目录索引统一放于 `_posts/` 顶层（`_posts/index.md`、`_posts/collect.md`，使用相同的 `lists` frontmatter 格式，且 `_posts/index.md` 同时作为首页与左侧侧栏的唯一配置源）；草稿放 `_drafts/`。
 - 独立 Markdown 页面：`src/data/pages/`（`project.md`、`resume.md`）。
-- 站点配置：`src/config.ts`（首页与侧栏文章顺序、导航、字体 CDN、Disqus、统计开关等）。
+- 站点配置：`src/config.ts`（站点元信息、顶部导航、字体 CDN、Disqus、统计开关等）。
 - 布局与组件：`src/layouts/`、`src/components/`、`src/pages/`。
 - 样式：`src/styles/`（Tailwind CSS v4 + Design Tokens，入口为 `src/styles/main.css`）。
 - 构建管线插件：`src/lib/`
+  - `post-lists.ts`：首页、归档页与侧栏共用的文章分组解析与列表渲染（支持 `YYYY-MM-DD` / `YYYY-MM` 日期格式参数）。
   - `section-processor.ts`：Rehype 标题编号、`<section class="content-section">` 分节、PRO 徽章与内联/侧栏 TOC。
   - `responsive-images.ts`：Rehype 响应式 `<picture>` 注入（读取 `_data/responsive_images.json`）。
   - `git.ts`：GitHub 仓库自动探测与 `git log --follow` 修订历史（自动合并 `_data/legacy_git_log.json` 中的历史记录）。
@@ -39,4 +39,3 @@ npm run images           # 响应式图片管线（Sharp -> WebP）
 ## CI 与部署（GitHub Actions）
 
 - `.github/workflows/deploy.yml`：使用官方 `actions/upload-pages-artifact` + `actions/deploy-pages` 直接部署到 GitHub Pages（不再维护 `gh-pages` 分支；仓库 Settings → Pages → Source 需选择 **GitHub Actions**）。
-- `.github/workflows/sync.yml`：每日同步 Clarity 数据至 Gist（通过仓库变量 `CLARITY_SYNC_ENABLED=true` 开启，并读取 `CLARITY_GIST_ID`）。

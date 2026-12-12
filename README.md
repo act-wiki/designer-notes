@@ -1,57 +1,50 @@
-# Designer-Notes
+# 设计者笔记（Designer Notes）
+
+[![在线阅读](https://img.shields.io/badge/在线阅读-design.jskyzero.com-black)](https://design.jskyzero.com)
 [![Deploy](https://github.com/act-wiki/designer-notes/actions/workflows/deploy.yml/badge.svg)](https://github.com/act-wiki/designer-notes/actions/workflows/deploy.yml)
-![GitHub last commit](https://img.shields.io/github/last-commit/act-wiki/designer-notes)
+![Last Commit](https://img.shields.io/github/last-commit/act-wiki/designer-notes)
 
-<!-- jskyzero's notes about game designer. -->
+> 想做游戏的初衷是『制造欢乐，传播感动』，这里收录了游戏设计、动作游戏分析、游戏 AI 与专题拆解相关笔记。
 
-<img alt="design.jskyzero.com preview (iPad Mini)" src="docs/preview.png" />
+<img alt="设计者笔记预览" src="docs/preview.png" />
 
-## Local Development
+## 技术栈
 
-Powered by [Astro](https://astro.build/) + TypeScript.
+基于 [Astro](https://astro.build/) + TypeScript + [Tailwind CSS v4](https://tailwindcss.com/) 构建，搭配 Shiki 代码高亮与 Sharp 响应式 WebP 图片管线。
 
-Install Node.js dependencies:
+## 本地开发
 
-```bash
-npm ci
-```
-
-Generate responsive WebP images after adding or changing files under `assets/img`:
+需要 **Node.js 22+**（含 npm）：
 
 ```bash
-npm run images
+npm ci              # 安装依赖
+npm run dev         # 本地开发预览（http://localhost:4321）
+npm run images      # 生成/更新响应式 WebP 图片（增删改 assets/img 时执行）
+npm run build       # 生产构建（输出至 dist/，自动排除设计源文件）
+npm run verify      # 运行插件与配置回归检查
 ```
 
-Preview the site locally:
+## 目录结构
 
-```bash
-npm run dev
+```text
+_posts/
+  index.md          # 首页内容与首页/侧栏文章分组配置（唯一真源）
+  collect.md        # 零碎文章归档目录
+  <分类>/           # 正式文章（YYYY-MM-DD-<slug>.md）
+src/
+  config.ts         # 站点元信息、顶部导航、评论与统计开关
+  data/pages/       # 独立页面（project.md、resume.md）
+  lib/              # Markdown 渲染、目录分节、响应式图片、Git 修订历史等管线
+  styles/           # Tailwind CSS v4 与模块化极简主题样式
+assets/             # 静态资源与文章配图（构建时自动排除 .drawio / .pptx / .xmind）
 ```
 
-Daily text/style edits only need `npm run dev`. Run `npm run images` again when new images are added, existing images are replaced, or image references change.
+## 部署
 
-Build for production (outputs to `dist/` and automatically excludes design source files like `assets/draw.io`, `*.pptx`, `*.drawio`, `*.xmind`):
+推送到 `main` 分支后，由 `.github/workflows/deploy.yml` 自动完成图片生成、构建并通过 GitHub Pages 部署上线。
 
-```bash
-npm run build
-```
+## 许可协议
 
-Run plugin and config regression checks:
+本站原创内容采用 [知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 许可。
 
-```bash
-npm run verify
-```
-
-Hits statistics are disabled by default. Set `hits.enabled: true` in `src/config.ts` to enable the badge. Failed or timed-out requests hide it; no cached count or unavailable badge is shown. When disabled, neither the badge nor its script is rendered.
-
-Responsive image filenames include a hash of source bytes and the conversion pipeline (script, locked dependencies, Sharp versions and parameters). Unchanged images are reused regardless of checkout timestamps; obsolete generated WebP files are removed after generating the new manifest.
-
-## Deployment
-
-GitHub Actions (`.github/workflows/deploy.yml`) builds and deploys directly via the official `actions/deploy-pages` workflow (make sure GitHub repository **Settings → Pages → Source** is set to **GitHub Actions**).
-
-## License
-
-<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/80x15.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
-
-The original theme forked from [jekyll-theme-console](https://github.com/b2a3e8/jekyll-theme-console) under [MIT License](https://opensource.org/licenses/MIT).
+视觉设计最初衍生自 [jekyll-theme-console](https://github.com/b2a3e8/jekyll-theme-console)（[MIT License](https://opensource.org/licenses/MIT)）。
