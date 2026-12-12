@@ -60,11 +60,35 @@ async function copyFilteredAssets(srcRoot: string, destRoot: string, relBase = '
 export function siteAssets(): AstroIntegration {
   const rootDir = process.cwd();
   const assetsDir = path.join(rootDir, 'assets');
+  const postsDir = path.join(rootDir, '_posts');
+  const pagesDir = path.join(rootDir, 'src', 'data', 'pages');
 
   return {
     name: 'site-assets',
     hooks: {
       'astro:server:setup': ({ server }) => {
+        // 监听 _posts/ 与 src/data/pages/ 中的 Markdown 变更，保存后自动触发开发预览刷新
+        server.watcher.add([postsDir, pagesDir]);
+        const onContentChange = (changedPath: string) => {
+          if (!changedPath.toLowerCase().endsWith('.md')) return;
+          const resolved = path.resolve(changedPath);
+          const inPosts = resolved.startsWith(postsDir + path.sep);
+          const inPages = resolved.startsWith(pagesDir + path.sep);
+          if (inPosts || inPages) {
+            const slugPagePath = path.join(rootDir, 'src', 'pages', '[...slug].astro');
+            const mods = server.moduleGraph.getModulesByFile(slugPagePath);
+            if (mods) {
+              for (const mod of mods) {
+                server.moduleGraph.invalidateModule(mod);
+              }
+            }
+            server.ws.send({ type: 'full-reload' });
+          }
+        };
+        server.watcher.on('change', onContentChange);
+        server.watcher.on('add', onContentChange);
+        server.watcher.on('unlink', onContentChange);
+
         server.middlewares.use((req, res, next) => {
           const urlPath = (req.url || '').split('?')[0];
           if (!urlPath.startsWith('/assets/')) return next();

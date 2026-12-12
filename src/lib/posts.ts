@@ -84,73 +84,85 @@ let cachedPostMap: Map<string, PostMeta> | null = null;
 let cachedHomeSections: Array<{ text: string; items: PostMeta[] }> | null = null;
 const renderedCache = new Map<string, Promise<RenderedPost>>();
 
+function isDevMode(): boolean {
+  return Boolean((import.meta as ImportMeta & { env?: { DEV?: boolean } }).env?.DEV);
+}
+
+function readPostMetaFromFile(filePath: string, sourceDir: string): PostMeta | null {
+  if (!fs.existsSync(filePath)) return null;
+
+  const basename = path.basename(filePath);
+  const match = basename.match(POST_FILENAME_RE);
+  const relPath = path.relative(sourceDir, filePath).split(path.sep).join('/');
+  const rawFile = fs.readFileSync(filePath, 'utf8');
+
+  let data: Record<string, unknown> = {};
+  let content = rawFile;
+  if (/^---\r?\n/.test(rawFile)) {
+    const parsed = matter(rawFile);
+    data = (parsed.data ?? {}) as Record<string, unknown>;
+    content = parsed.content;
+  }
+
+  // 跳过 _posts/index.md 等首页入口文档
+  if (data.layout === 'home') return null;
+
+  let fallbackDate = '';
+  let slug = '';
+  if (match) {
+    const [, year, month, day, matchedSlug] = match;
+    fallbackDate = `${year}-${month}-${day}`;
+    slug = matchedSlug;
+  } else {
+    // 允许 _posts/ 顶层无日期前缀文章（如 _posts/collect.md），需在 frontmatter 中显式声明 date
+    const explicitDate = formatDateFromValue(data.date, '');
+    if (!explicitDate) return null;
+    fallbackDate = explicitDate;
+    slug = path.basename(basename, '.md');
+  }
+
+  const date = formatDateFromValue(data.date, fallbackDate);
+  const [dYear, dMonth, dDay] = date.split('-');
+  const url =
+    typeof data.permalink === 'string' && data.permalink.trim()
+      ? normalizePermalink(data.permalink)
+      : `/${dYear}/${dMonth}/${dDay}/${slug}/`;
+
+  const title =
+    typeof data.title === 'string' && data.title.trim()
+      ? data.title.trim()
+      : humanizeSlug(slug);
+
+  return {
+    filePath,
+    relPath,
+    title,
+    url,
+    routeSlug: url.replace(/^\/|\/$/g, ''),
+    date,
+    dateSlash: `${dYear}/${dMonth}/${dDay}`,
+    categories: normalizeCategories(data.categories),
+    layout: data.layout === 'page' ? 'page' : 'post',
+    pro: Boolean(data.pro),
+    comments: data.comments !== false,
+    robots: typeof data.robots === 'string' ? data.robots : undefined,
+    summary: typeof data.summary === 'string' ? data.summary : undefined,
+    frontmatter: data,
+    rawContent: content,
+  };
+}
+
 export function getAllPostMetas(sourceDir = process.cwd()): PostMeta[] {
-  if (cachedPostMetas) return cachedPostMetas;
+  const useCache = !isDevMode();
+  if (useCache && cachedPostMetas) return cachedPostMetas;
 
   const postsDir = path.join(sourceDir, '_posts');
   const files = walkMarkdownFiles(postsDir);
   const posts: PostMeta[] = [];
 
   for (const filePath of files) {
-    const basename = path.basename(filePath);
-    const match = basename.match(POST_FILENAME_RE);
-    const relPath = path.relative(sourceDir, filePath).split(path.sep).join('/');
-    const rawFile = fs.readFileSync(filePath, 'utf8');
-
-    let data: Record<string, unknown> = {};
-    let content = rawFile;
-    if (/^---\r?\n/.test(rawFile)) {
-      const parsed = matter(rawFile);
-      data = (parsed.data ?? {}) as Record<string, unknown>;
-      content = parsed.content;
-    }
-
-    // 跳过 _posts/index.md 等首页入口文档
-    if (data.layout === 'home') continue;
-
-    let fallbackDate = '';
-    let slug = '';
-    if (match) {
-      const [, year, month, day, matchedSlug] = match;
-      fallbackDate = `${year}-${month}-${day}`;
-      slug = matchedSlug;
-    } else {
-      // 允许 _posts/ 顶层无日期前缀文章（如 _posts/collect.md），需在 frontmatter 中显式声明 date
-      const explicitDate = formatDateFromValue(data.date, '');
-      if (!explicitDate) continue;
-      fallbackDate = explicitDate;
-      slug = path.basename(basename, '.md');
-    }
-
-    const date = formatDateFromValue(data.date, fallbackDate);
-    const [dYear, dMonth, dDay] = date.split('-');
-    const url =
-      typeof data.permalink === 'string' && data.permalink.trim()
-        ? normalizePermalink(data.permalink)
-        : `/${dYear}/${dMonth}/${dDay}/${slug}/`;
-
-    const title =
-      typeof data.title === 'string' && data.title.trim()
-        ? data.title.trim()
-        : humanizeSlug(slug);
-
-    posts.push({
-      filePath,
-      relPath,
-      title,
-      url,
-      routeSlug: url.replace(/^\/|\/$/g, ''),
-      date,
-      dateSlash: `${dYear}/${dMonth}/${dDay}`,
-      categories: normalizeCategories(data.categories),
-      layout: data.layout === 'page' ? 'page' : 'post',
-      pro: Boolean(data.pro),
-      comments: data.comments !== false,
-      robots: typeof data.robots === 'string' ? data.robots : undefined,
-      summary: typeof data.summary === 'string' ? data.summary : undefined,
-      frontmatter: data,
-      rawContent: content,
-    });
+    const meta = readPostMetaFromFile(filePath, sourceDir);
+    if (meta) posts.push(meta);
   }
 
   // 按日期降序排列（与 Jekyll site.posts 顺序一致）
@@ -159,12 +171,18 @@ export function getAllPostMetas(sourceDir = process.cwd()): PostMeta[] {
     return b.relPath.localeCompare(a.relPath);
   });
 
-  cachedPostMetas = posts;
-  cachedPostMap = new Map(posts.map((p) => [p.relPath, p]));
+  if (useCache) {
+    cachedPostMetas = posts;
+    cachedPostMap = new Map(posts.map((p) => [p.relPath, p]));
+  }
   return posts;
 }
 
 export function getPostMap(sourceDir = process.cwd()): Map<string, PostMeta> {
+  if (isDevMode()) {
+    const posts = getAllPostMetas(sourceDir);
+    return new Map(posts.map((p) => [p.relPath, p]));
+  }
   if (!cachedPostMap) getAllPostMetas(sourceDir);
   return cachedPostMap!;
 }
@@ -175,46 +193,56 @@ export function getPostMap(sourceDir = process.cwd()): Map<string, PostMeta> {
 export function getHomeSections(
   sourceDir = process.cwd()
 ): Array<{ text: string; items: PostMeta[] }> {
-  if (cachedHomeSections) return cachedHomeSections;
+  const useCache = !isDevMode();
+  if (useCache && cachedHomeSections) return cachedHomeSections;
 
   const indexPath = path.join(sourceDir, '_posts', 'index.md');
   if (!fs.existsSync(indexPath)) {
-    cachedHomeSections = [];
-    return cachedHomeSections;
+    const empty: Array<{ text: string; items: PostMeta[] }> = [];
+    if (useCache) cachedHomeSections = empty;
+    return empty;
   }
 
   const parsed = matter(fs.readFileSync(indexPath, 'utf8'));
   const groups = parsePostListGroups(parsed.data?.lists);
-  cachedHomeSections = resolvePostListGroups(groups, getPostMap(sourceDir));
-  return cachedHomeSections;
+  const resolved = resolvePostListGroups(groups, getPostMap(sourceDir));
+  if (useCache) cachedHomeSections = resolved;
+  return resolved;
 }
 
 export async function renderPost(
   meta: PostMeta,
   sourceDir = process.cwd()
 ): Promise<RenderedPost> {
-  const existing = renderedCache.get(meta.relPath);
-  if (existing) return existing;
+  const useCache = !isDevMode();
+  if (useCache) {
+    const existing = renderedCache.get(meta.relPath);
+    if (existing) return existing;
+  }
 
   const promise = (async () => {
+    // 开发模式下从磁盘实时重读，避免 Astro getStaticPaths 缓存旧 frontmatter/正文
+    const freshMeta = isDevMode()
+      ? readPostMetaFromFile(meta.filePath, sourceDir) ?? meta
+      : meta;
     const postMap = getPostMap(sourceDir);
-    const rendered = await renderMarkdown(meta.rawContent, {
-      isPost: meta.layout === 'post',
+    const rendered = await renderMarkdown(freshMeta.rawContent, {
+      isPost: freshMeta.layout === 'post',
       enableSections: true,
-      categories: meta.categories,
-      dateSlash: meta.dateSlash,
-      frontmatter: meta.frontmatter,
+      categories: freshMeta.categories,
+      dateSlash: freshMeta.dateSlash,
+      frontmatter: freshMeta.frontmatter,
       postMap,
       sourceDir,
     });
 
-    const revisionData = getPostRevisions(sourceDir, meta.filePath, {
+    const revisionData = getPostRevisions(sourceDir, freshMeta.filePath, {
       enabled: siteConfig.gitLog,
       maxCount: siteConfig.revision?.maxCount,
     });
 
     return {
-      ...meta,
+      ...freshMeta,
       html: rendered.html,
       tocHtml: rendered.tocHtml,
       excerpt: stripHtmlToExcerpt(rendered.html, 200),
@@ -222,7 +250,9 @@ export async function renderPost(
     };
   })();
 
-  renderedCache.set(meta.relPath, promise);
+  if (useCache) {
+    renderedCache.set(meta.relPath, promise);
+  }
   return promise;
 }
 

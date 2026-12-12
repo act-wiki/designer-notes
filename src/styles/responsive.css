@@ -47,19 +47,21 @@
       }
 
       .sidebar-close {
-        display: block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         position: absolute;
         top: max(12px, env(safe-area-inset-top));
         right: 12px;
         z-index: 1;
-        padding: 0 5px;
+        width: 28px;
+        height: 28px;
+        padding: 0;
         border: none;
         background: transparent;
         color: var(--text-color);
         cursor: pointer;
-        font-family: var(--base-font-family);
-        font-size: 20px;
-        line-height: 1;
+        transition: color 100ms ease, background-color 100ms ease;
 
         &:hover {
           color: var(--background-color);
