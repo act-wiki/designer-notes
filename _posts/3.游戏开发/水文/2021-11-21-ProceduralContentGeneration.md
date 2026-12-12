@@ -1,6 +1,6 @@
 ---
 layout: post
-title: PCG相关讨论
+title: 编辑器：PCG技术讨论
 featured-img: terraria
 mathjax: true
 categories: [游戏开发-水文]
@@ -11,7 +11,7 @@ categories: [游戏开发-水文]
 <!--more-->
 
 
-# PCG相关讨论
+# PCG技术讨论
 
 
 ## 目录

@@ -18,19 +18,13 @@ lists:
   - text: 游戏AI
     posts:
       - _posts/2.游戏AI/2021-07-19-GameAI.md
-      - _posts/2.游戏AI/GameAIPro/2021-09-09-RandomInGameAI.md
       - _posts/2.游戏AI/GameAIPro/2022-05-24-GameAISkill.md
       - _posts/2.游戏AI/GameAIPro/2023-03-27-GameAIProIndex.md
-  - text: 专题报告
+  - text: 专题报告 & 一期一会
     posts:
       - _posts/4.专题报告/2024-01-26-dota2.md
-      - _posts/4.专题报告/2021-11-20-mhwi.md
       - _posts/4.专题报告/2019-10-15-横板格斗.md
-      # - _posts/4.专题报告/2019-10-15-开放世界.md
       - _posts/4.专题报告/2021-09-21-eastward.md
-  - text: 一期一会
-    posts:
-      # - _posts/7.一期一会/2017-10-22-MiniGame.md
       - _posts/7.一期一会/一期一会/2020-01-05-sakura_nagashi.md
       - _posts/7.一期一会/一期一会/2021-01-17-one_last_kiss.md
   - text: 游戏开发

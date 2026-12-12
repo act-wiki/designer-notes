@@ -22,8 +22,6 @@ lists:
       - _posts/6.摘录与杂谈/阅读笔记/具体书籍/2019-08-28-save_cat.md
       - _posts/6.摘录与杂谈/阅读笔记/具体书籍/2020-08-31-story.md
       - _posts/6.摘录与杂谈/阅读笔记/具体书籍/2024-11-29-wushu.md
-  - text: 非具体书籍
-    posts:
       - _posts/6.摘录与杂谈/阅读笔记/非具体书籍/2022-04-15-study.md
       - _posts/6.摘录与杂谈/阅读笔记/非具体书籍/2021-09-09-history-1.md
   - text: MiniGame
@@ -42,13 +40,15 @@ lists:
       - _posts/3.游戏开发/水文/2023-04-01-GameMarket.md
       - _posts/3.游戏开发/水文/2021-08-18-LevelDesignEditor.Min.md
       - _posts/3.游戏开发/水文/2021-11-21-ProceduralContentGeneration.md
-  - text: 非具体游戏
+      - _posts/2.游戏AI/GameAIPro/2021-09-09-RandomInGameAI.md
+  - text: 杂谈-非具体游戏
     posts:
       - _posts/5.游戏体验/非具体游戏/2023-07-17-2023_half_arpg.md
       - _posts/5.游戏体验/非具体游戏/2021-01-28-recently.md
       - _posts/5.游戏体验/非具体游戏/2021-10-28-sekiro.md
-      - '_posts/4.专题报告/2019-10-15-开放世界.md'
-  - text: 一些零碎游戏体验
+      - _posts/4.专题报告/2021-11-20-mhwi.md
+      - _posts/4.专题报告/2019-10-15-开放世界.md
+  - text: 杂谈-具体游戏
     posts:
       - _posts/5.游戏体验/水文/2020-05-18-13sar.md
       - _posts/5.游戏体验/长文/2018-06-25-dnf.md
