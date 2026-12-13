@@ -128,10 +128,6 @@
     vertical-align: top;
   }
 
-  .site-main td {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  }
-
   .nowrap-col-1 td:nth-child(1),
   .nowrap-col-1 th:nth-child(1) {
     white-space: nowrap;
