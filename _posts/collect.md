@@ -47,6 +47,7 @@ lists:
       - _posts/5.游戏体验/非具体游戏/2021-01-28-recently.md
       - _posts/5.游戏体验/非具体游戏/2021-10-28-sekiro.md
       - _posts/4.专题报告/2021-11-20-mhwi.md
+      - _posts/4.专题报告/2021-09-21-eastward.md
       - _posts/4.专题报告/2019-10-15-开放世界.md
   - text: 杂谈-具体游戏
     posts:

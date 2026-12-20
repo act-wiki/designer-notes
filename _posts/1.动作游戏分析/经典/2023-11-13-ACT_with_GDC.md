@@ -4,12 +4,12 @@ background: https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=forma
 class: text-center
 highlighter: shiki
 transition: slide-left
-title: GDC动作游戏分享精选
+title: 动作游戏设计知识库
 layout: post
 categories: [动作游戏设计]
 ---
 
-# GDC动作游戏分享精选
+# 动作游戏设计知识库（GDC动作游戏分享精选）
 
 GDC和其他地方动作游戏的分享
 

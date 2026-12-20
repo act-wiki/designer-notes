@@ -24,7 +24,6 @@ lists:
     posts:
       - _posts/4.专题报告/2024-01-26-dota2.md
       - _posts/4.专题报告/2019-10-15-横板格斗.md
-      - _posts/4.专题报告/2021-09-21-eastward.md
       - _posts/7.一期一会/一期一会/2020-01-05-sakura_nagashi.md
       - _posts/7.一期一会/一期一会/2021-01-17-one_last_kiss.md
   - text: 游戏开发
