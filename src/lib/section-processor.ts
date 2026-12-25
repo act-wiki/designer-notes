@@ -92,12 +92,14 @@ function wrapHeading(node: Element, number: string): void {
   node.children = wrapped;
 }
 
-function slugifyCategory(cat: string): string {
-  const slug = cat
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, '-')
-    .replace(/^-+|-+$/g, '');
-  return slug || encodeURIComponent(cat);
+function buildShieldsBadgeUrl(label: string, message: string, color: string): string {
+  const params = new URLSearchParams({
+    label,
+    message,
+    color,
+    style: 'flat',
+  });
+  return `https://img.shields.io/static/v1?${params.toString()}`;
 }
 
 function buildProElement(categories: string[], dateStr: string): Element {
@@ -105,8 +107,10 @@ function buildProElement(categories: string[], dateStr: string): Element {
     type: 'element',
     tagName: 'img',
     properties: {
-      src: `https://img.shields.io/badge/${slugifyCategory(c)}-blue.svg?style=flat`,
+      src: buildShieldsBadgeUrl('', c, 'blue'),
       alt: c,
+      height: '20',
+      decoding: 'async',
     },
     children: [],
   }));
@@ -115,8 +119,10 @@ function buildProElement(categories: string[], dateStr: string): Element {
     type: 'element',
     tagName: 'img',
     properties: {
-      src: 'https://img.shields.io/badge/作者-jskyzero-brightgreen.svg?style=flat',
+      src: buildShieldsBadgeUrl('作者', 'jskyzero', 'brightgreen'),
       alt: '作者 jskyzero',
+      height: '20',
+      decoding: 'async',
     },
     children: [],
   });
@@ -126,8 +132,10 @@ function buildProElement(categories: string[], dateStr: string): Element {
       type: 'element',
       tagName: 'img',
       properties: {
-        src: `https://img.shields.io/badge/日期-${dateStr}-brightgreen.svg?style=flat`,
+        src: buildShieldsBadgeUrl('日期', dateStr, 'brightgreen'),
         alt: `日期 ${dateStr}`,
+        height: '20',
+        decoding: 'async',
       },
       children: [],
     });

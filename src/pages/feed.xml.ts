@@ -4,7 +4,7 @@ import { siteConfig } from '../config.ts';
 import { getAllRenderedPosts } from '../lib/posts.ts';
 
 export const GET: APIRoute = async (context) => {
-  const posts = await getAllRenderedPosts();
+  const posts = (await getAllRenderedPosts()).filter((post) => !post.redirectTo);
   return rss({
     title: siteConfig.title,
     description: siteConfig.description,

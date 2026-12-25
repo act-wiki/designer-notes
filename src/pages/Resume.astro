@@ -12,6 +12,7 @@ const page = await renderStandaloneMarkdownFile('src/data/pages/resume.md');
   layoutType={page.layout}
   tocHtml={page.tocHtml}
   robots={page.robots}
+  hasComments={page.comments}
 >
   <Fragment set:html={page.html} />
   <GitLog revisionData={page.revisionData} />

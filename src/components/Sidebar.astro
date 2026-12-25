@@ -62,13 +62,16 @@ const sections = getHomeSections();
         <div class="sidebar-group-title">{section.text}</div>
         <ul>
           {section.items.map((post) => {
-            const isCurrent = currentUrl === post.url;
+            const isCurrent = !post.redirectTo && currentUrl === post.url;
+            const href = post.redirectTo || post.url;
             return (
               <li class={isCurrent ? 'current' : undefined}>
                 <a
-                  href={post.url}
+                  href={href}
                   class={isCurrent ? 'current' : undefined}
                   aria-current={isCurrent ? 'page' : undefined}
+                  target={post.redirectTo ? '_blank' : undefined}
+                  rel={post.redirectTo ? 'noopener noreferrer' : undefined}
                 >
                   {post.title}
                 </a>

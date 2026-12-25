@@ -14,6 +14,8 @@ export interface Props {
   tocHtml?: string;
   robots?: string;
   publishedDate?: string;
+  redirectTo?: string;
+  hasComments?: boolean;
 }
 
 const {
@@ -24,6 +26,8 @@ const {
   tocHtml = '',
   robots,
   publishedDate,
+  redirectTo,
+  hasComments = false,
 } = Astro.props;
 
 const env = import.meta.env.PROD ? 'production' : 'development';
@@ -38,13 +42,21 @@ const showTocSidebar = layoutType === 'post' || layoutType === 'page';
     robots={robots}
     type={layoutType === 'post' ? 'article' : 'website'}
     publishedDate={publishedDate}
+    redirectTo={redirectTo}
+    hasComments={hasComments}
   />
 
   <body data-env={env}>
     {layoutType !== 'home' && <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>}
     <div class={`site-shell page-wrapper${layoutType === 'home' ? ' no-sidebar' : ''}`}>
-      <Sidebar currentUrl={url} />
-      <div class="sidebar-overlay" data-sidebar-close></div>
+      {layoutType === 'home' ? (
+        <aside class="nav-sidebar sidebar" aria-hidden="true"></aside>
+      ) : (
+        <>
+          <Sidebar currentUrl={url} />
+          <div class="sidebar-overlay" data-sidebar-close></div>
+        </>
+      )}
       <div class="site-content content-area">
         <div class="container">
           <Header />
@@ -62,12 +74,16 @@ const showTocSidebar = layoutType === 'post' || layoutType === 'page';
         <aside class="outline-sidebar toc-sidebar" aria-hidden="true"></aside>
       )}
     </div>
-    <script is:inline src="/assets/js/search.js" defer></script>
-    <script is:inline src="/assets/js/sidebar.js" defer></script>
-    <script is:inline src="/assets/js/toc-sidebar.js" defer></script>
-    <script is:inline src="/assets/js/post-format.js" defer></script>
     <script is:inline src="/assets/js/header.js" defer></script>
-    <script is:inline src="/assets/js/lightbox.js" defer></script>
-    <script is:inline src="/assets/js/enhance.js" defer></script>
+    {layoutType !== 'home' && (
+      <>
+        <script is:inline src="/assets/js/search.js" defer></script>
+        <script is:inline src="/assets/js/sidebar.js" defer></script>
+        <script is:inline src="/assets/js/toc-sidebar.js" defer></script>
+        <script is:inline src="/assets/js/post-format.js" defer></script>
+        <script is:inline src="/assets/js/lightbox.js" defer></script>
+        <script is:inline src="/assets/js/enhance.js" defer></script>
+      </>
+    )}
   </body>
 </html>

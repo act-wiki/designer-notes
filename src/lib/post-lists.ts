@@ -49,6 +49,21 @@ export function parsePostListGroups(rawLists: unknown): PostListGroup[] {
   return groups;
 }
 
+export function findMissingPostListPaths<T extends PostRef>(
+  groups: PostListGroup[],
+  postMap: Map<string, T>
+): Array<{ group: string; relPath: string }> {
+  const missing: Array<{ group: string; relPath: string }> = [];
+  for (const group of groups) {
+    for (const relPath of group.posts) {
+      if (!postMap.has(relPath)) {
+        missing.push({ group: group.text, relPath });
+      }
+    }
+  }
+  return missing;
+}
+
 export function resolvePostListGroups<T extends PostRef>(
   groups: PostListGroup[],
   postMap: Map<string, T>
@@ -75,8 +90,10 @@ export function renderPostListHtml(
     if (!post) continue;
     const dateLabel = formatPostListDate(post.date, dateFormat);
     const star = post.pro ? '⭐️' : '';
+    const href = post.redirectTo || post.url;
+    const externalAttrs = post.redirectTo ? ' target="_blank" rel="noopener noreferrer"' : '';
     items.push(
-      `    <li>\n      [${escapeHtml(dateLabel)}]&nbsp;<a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a>${star}\n    </li>`
+      `    <li>\n      [${escapeHtml(dateLabel)}]&nbsp;<a href="${escapeHtml(href)}"${externalAttrs}>${escapeHtml(post.title)}</a>${star}\n    </li>`
     );
   }
   return `<ul class="post-list">\n    <p class="post-list__title">${escapeHtml(titleText)}</p>\n${items.join('\n')}\n</ul>`;

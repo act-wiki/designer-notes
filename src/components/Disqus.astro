@@ -27,13 +27,34 @@ const shortname = siteConfig.disqus.shortname;
         this.page.identifier = absoluteUrl;
       };
 
-      window.addEventListener('load', function () {
-        var d = document, s = d.createElement('script');
-        s.src = 'https://' + shortname + '.disqus.com/embed.js';
-        s.async = true;
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-      });
+      (function () {
+        var loaded = false;
+        function loadDisqus() {
+          if (loaded) return;
+          loaded = true;
+          var d = document, s = d.createElement('script');
+          s.src = 'https://' + shortname + '.disqus.com/embed.js';
+          s.async = true;
+          s.setAttribute('data-timestamp', String(+new Date()));
+          (d.head || d.body).appendChild(s);
+        }
+
+        var thread = document.getElementById('disqus_thread');
+        if ('IntersectionObserver' in window && thread) {
+          var observer = new IntersectionObserver(
+            function (entries) {
+              if (entries.some(function (entry) { return entry.isIntersecting; })) {
+                observer.disconnect();
+                loadDisqus();
+              }
+            },
+            { rootMargin: '360px 0px' }
+          );
+          observer.observe(thread);
+        } else {
+          window.addEventListener('load', loadDisqus, { once: true });
+        }
+      })();
     </script>
     <noscript>Please enable JavaScript to view the comments.</noscript>
   </>

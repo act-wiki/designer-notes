@@ -14,10 +14,22 @@ const currentYear = new Date().getFullYear();
   <p class="site-footer__message">{siteConfig.footer}</p>
   <div class="site-footer__badges">
     {githubRepo && (
-      <img src={`https://img.shields.io/github/last-commit/${githubRepo}`} alt="Last commit" />
+      <img
+        src={`https://img.shields.io/github/last-commit/${githubRepo}`}
+        alt="Last commit"
+        height="20"
+        loading="lazy"
+        decoding="async"
+      />
     )}
-    {hitsEnabled && <img id="hits-badge" alt="hits" style="display:none" />}
-    <img src="https://img.shields.io/badge/made with-♥-red" alt="Made with heart" />
+    {hitsEnabled && <img id="hits-badge" alt="hits" height="20" style="display:none" />}
+    <img
+      src="https://img.shields.io/static/v1?label=made%20with&message=%E2%99%A5&color=red&style=flat"
+      alt="Made with heart"
+      height="20"
+      loading="lazy"
+      decoding="async"
+    />
   </div>
   <p class="site-footer__copyright">&copy; 2017-{currentYear} {siteConfig.title}. All rights reserved.</p>
 </footer>

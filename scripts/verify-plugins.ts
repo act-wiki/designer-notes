@@ -19,7 +19,9 @@ import {
   rehypeResponsiveImages,
   resetResponsiveImagesManifestCache,
 } from '../src/lib/responsive-images.ts';
-import { renderMarkdown } from '../src/lib/markdown.ts';
+import { renderMarkdown, type PostRef } from '../src/lib/markdown.ts';
+import { findMissingPostListPaths } from '../src/lib/post-lists.ts';
+import { getAllPostMetas, validateAllPostLists } from '../src/lib/posts.ts';
 import { rehypeSectionProcessor } from '../src/lib/section-processor.ts';
 
 function withTempDir(prefix: string, fn: (dir: string) => void): void {
@@ -221,12 +223,24 @@ withTempDir('responsive-plugin-', (dir) => {
     .use(remarkParse)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
-    .use(rehypeSectionProcessor, { isPost: true, categories: ['动作游戏设计'], date: '2026/05/01' })
+    .use(rehypeSectionProcessor, { isPost: true, categories: ['游戏开发-水文'], date: '2026/05/01' })
     .use(rehypeStringify, { allowDangerousHtml: true })
     .processSync(input);
 
   const html = String(file);
   assert.match(html, /id="pro"/, 'Post should render PRO metadata badges');
+  assert.equal(html.includes('img.shields.io/badge/'), false, 'PRO badges must avoid /badge/ slash-404 URLs');
+  assert.match(
+    html,
+    /https:\/\/img\.shields\.io\/static\/v1\?label=%E6%97%A5%E6%9C%9F(?:&#x26;|&amp;|&)message=2026%2F05%2F01(?:&#x26;|&amp;|&)color=brightgreen(?:&#x26;|&amp;|&)style=flat/,
+    'Date badge should encode YYYY/MM/DD safely via static/v1 query parameters'
+  );
+  assert.match(
+    html,
+    /message=%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91-%E6%B0%B4%E6%96%87/,
+    'Hyphenated category names must remain intact in message parameter'
+  );
+  assert.match(html, /height="20"/, 'PRO badges must declare intrinsic height to avoid CLS');
   assert.match(html, /id="toc-inline"/, 'Document with h1 should render inline TOC');
   assert.match(html, /<span class="heading-counter">1\.<\/span>/, 'h2 should be numbered 1.');
   assert.match(html, /<span class="heading-counter">1\.1\.<\/span>/, 'h3 should be numbered 1.1.');
@@ -307,7 +321,7 @@ await withTempDirAsync('space-image-fixture-', async (dir) => {
 
 // 7. Unified post-list rendering with configurable date_format (index.md YYYY-MM-DD vs collect.md YYYY-MM)
 {
-  const postMap = new Map([
+  const postMap = new Map<string, PostRef>([
     [
       '_posts/sample/2024-05-14-demo.md',
       {
@@ -345,6 +359,62 @@ await withTempDirAsync('space-image-fixture-', async (dir) => {
     postMap,
   });
   assert.match(renderedYm.html, /\[2024-05\](?:&nbsp;|\u00a0)<a href="\/2024\/05\/14\/demo\/">动作游戏的本质<\/a>⭐️/);
+
+  // Redirect post in list renders direct external link with target="_blank"
+  postMap.set('_posts/sample/2024-04-04-ext.md', {
+    relPath: '_posts/sample/2024-04-04-ext.md',
+    title: '外部文档',
+    url: '/2024/04/04/ext/',
+    date: '2024-04-04',
+    pro: false,
+    redirectTo: 'https://docs.qq.com/slide/demo',
+  });
+  const extRendered = await renderMarkdown(fullDateMd, {
+    isPost: false,
+    enableSections: false,
+    frontmatter: {
+      lists: [{ text: '外链', posts: ['_posts/sample/2024-04-04-ext.md'] }],
+    },
+    postMap,
+  });
+  assert.match(
+    extRendered.html,
+    /<a href="https:\/\/docs\.qq\.com\/slide\/demo" target="_blank" rel="noopener noreferrer">外部文档<\/a>/
+  );
+
+  // Dead path detection
+  const missing = findMissingPostListPaths(
+    [{ text: '分组', posts: ['_posts/sample/2024-05-14-demo.md', '_posts/missing.md'] }],
+    postMap
+  );
+  assert.deepEqual(missing, [{ group: '分组', relPath: '_posts/missing.md' }]);
+}
+
+// 8. Real repository post-list integrity, TODO/draft exclusion & redirect_to metadata
+{
+  assert.deepEqual(
+    validateAllPostLists(),
+    [],
+    '_posts/index.md and _posts/collect.md must not contain dead or draft post paths'
+  );
+
+  const allPosts = getAllPostMetas();
+  assert.equal(
+    allPosts.some((p) => p.relPath.startsWith('_posts/TODO/')),
+    false,
+    '_posts/TODO/ files must be excluded from build'
+  );
+  assert.equal(
+    allPosts.some((p) => p.relPath.endsWith('2025-03-16-ActionGameDesign2.md')),
+    false,
+    'Draft posts (draft: true) must be excluded from build'
+  );
+
+  const redirectPost = allPosts.find((p) => p.relPath.endsWith('2024-04-04-12_action_design_type.md'));
+  assert.ok(redirectPost, 'External redirect post meta should still exist for route compatibility');
+  assert.equal(redirectPost.redirectTo, 'https://docs.qq.com/slide/DUmNkc2dhcVRXdWZa');
+  assert.equal(redirectPost.robots, 'noindex, nofollow');
+  assert.equal(redirectPost.comments, false);
 }
 
 console.log('PASS: revision date/config switch, image attributes/entities/baseurl, existing pictures, manifest cache/reset, section processor');

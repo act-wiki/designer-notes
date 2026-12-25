@@ -3,6 +3,7 @@ layout: post
 title: 12种动作机制与160+案例
 categories: [动作游戏设计]
 pro: true
+redirect_to: https://docs.qq.com/slide/DUmNkc2dhcVRXdWZa
 ---
 
 重定向中……

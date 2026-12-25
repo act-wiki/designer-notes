@@ -1,7 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="/Github" url="/github/" layoutType="page">
+<BaseLayout
+  title="/Github"
+  url="/github/"
+  layoutType="page"
+  robots="noindex, nofollow"
+  redirectTo="https://github.com/jskyzero"
+>
   <p>重定向中……</p>
   <script is:inline src="/assets/js/github.js"></script>
 </BaseLayout>

@@ -60,7 +60,7 @@ export const siteConfig: SiteConfig = {
   },
   fonts: {
     cjkCss: 'https://fontsapi.zeoseven.com/159/main/result.css',
-    monoCss: 'https://fonts.bunny.net/css?family=jetbrains-mono:400&display=swap',
+    monoCss: 'https://fonts.bunny.net/css?family=jetbrains-mono:400,400i,700,700i&display=swap',
   },
   disqus: {
     shortname: 'designer-notes',

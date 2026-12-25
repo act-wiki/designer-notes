@@ -24,6 +24,7 @@ export interface PostRef {
   url: string;
   date: string; // YYYY-MM-DD
   pro?: boolean;
+  redirectTo?: string;
 }
 
 export interface RenderMarkdownOptions {

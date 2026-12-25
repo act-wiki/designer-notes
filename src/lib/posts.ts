@@ -4,7 +4,11 @@ import matter from 'gray-matter';
 import { siteConfig } from '../config.ts';
 import { getPostRevisions, type PostRevisionData } from './git.ts';
 import { renderMarkdown, stripHtmlToExcerpt, type PostRef } from './markdown.ts';
-import { parsePostListGroups, resolvePostListGroups } from './post-lists.ts';
+import {
+  findMissingPostListPaths,
+  parsePostListGroups,
+  resolvePostListGroups,
+} from './post-lists.ts';
 
 export interface PostMeta extends PostRef {
   filePath: string;
@@ -94,6 +98,10 @@ function readPostMetaFromFile(filePath: string, sourceDir: string): PostMeta | n
   const basename = path.basename(filePath);
   const match = basename.match(POST_FILENAME_RE);
   const relPath = path.relative(sourceDir, filePath).split(path.sep).join('/');
+
+  // 跳过 _posts/TODO/ 目录下的历史草稿与主题示例文件
+  if (relPath.startsWith('_posts/TODO/')) return null;
+
   const rawFile = fs.readFileSync(filePath, 'utf8');
 
   let data: Record<string, unknown> = {};
@@ -104,8 +112,9 @@ function readPostMetaFromFile(filePath: string, sourceDir: string): PostMeta | n
     content = parsed.content;
   }
 
-  // 跳过 _posts/index.md 等首页入口文档
+  // 跳过 _posts/index.md 等首页入口文档以及显式标记为草稿/未发布的文章
   if (data.layout === 'home') return null;
+  if (data.draft === true || data.published === false) return null;
 
   let fallbackDate = '';
   let slug = '';
@@ -133,6 +142,12 @@ function readPostMetaFromFile(filePath: string, sourceDir: string): PostMeta | n
       ? data.title.trim()
       : humanizeSlug(slug);
 
+  const rawRedirect =
+    typeof data.redirect_to === 'string' && data.redirect_to.trim()
+      ? data.redirect_to.trim()
+      : content.match(/window\.location\.replace\(\s*['"]([^'"]+)['"]\s*\)/)?.[1]?.trim();
+  const redirectTo = rawRedirect || undefined;
+
   return {
     filePath,
     relPath,
@@ -144,9 +159,15 @@ function readPostMetaFromFile(filePath: string, sourceDir: string): PostMeta | n
     categories: normalizeCategories(data.categories),
     layout: data.layout === 'page' ? 'page' : 'post',
     pro: Boolean(data.pro),
-    comments: data.comments !== false,
-    robots: typeof data.robots === 'string' ? data.robots : undefined,
+    comments: redirectTo ? false : data.comments !== false,
+    robots:
+      typeof data.robots === 'string'
+        ? data.robots
+        : redirectTo
+          ? 'noindex, nofollow'
+          : undefined,
     summary: typeof data.summary === 'string' ? data.summary : undefined,
+    redirectTo,
     frontmatter: data,
     rawContent: content,
   };
@@ -208,6 +229,27 @@ export function getHomeSections(
   const resolved = resolvePostListGroups(groups, getPostMap(sourceDir));
   if (useCache) cachedHomeSections = resolved;
   return resolved;
+}
+
+/**
+ * 校验 _posts/index.md 与 _posts/collect.md 中的文章路径是否全部存在且未被过滤。
+ */
+export function validateAllPostLists(
+  sourceDir = process.cwd(),
+  listFiles = ['_posts/index.md', '_posts/collect.md']
+): Array<{ file: string; group: string; relPath: string }> {
+  const postMap = getPostMap(sourceDir);
+  const missing: Array<{ file: string; group: string; relPath: string }> = [];
+  for (const relFile of listFiles) {
+    const fullPath = path.join(sourceDir, relFile);
+    if (!fs.existsSync(fullPath)) continue;
+    const parsed = matter(fs.readFileSync(fullPath, 'utf8'));
+    const groups = parsePostListGroups(parsed.data?.lists);
+    for (const item of findMissingPostListPaths(groups, postMap)) {
+      missing.push({ file: relFile, ...item });
+    }
+  }
+  return missing;
 }
 
 export async function renderPost(

@@ -18,6 +18,9 @@ interface Props {
 
 const { post } = Astro.props;
 const rendered = await renderPost(post);
+const isRedirect = Boolean(rendered.redirectTo);
+const hasInlineRedirectScript = /window\.location\.(?:replace|assign|href)/.test(rendered.rawContent);
+const hasComments = rendered.layout === 'post' && rendered.comments && !isRedirect;
 ---
 <BaseLayout
   title={rendered.title}
@@ -27,9 +30,21 @@ const rendered = await renderPost(post);
   tocHtml={rendered.tocHtml}
   robots={rendered.robots}
   publishedDate={rendered.date}
+  redirectTo={rendered.redirectTo}
+  hasComments={hasComments}
 >
+  {isRedirect && !rendered.rawContent.trim() && (
+    <p>
+      重定向中…… <a href={rendered.redirectTo}>{rendered.redirectTo}</a>
+    </p>
+  )}
   <Fragment set:html={rendered.html} />
-  {rendered.layout === 'post' && (
+  {isRedirect && !hasInlineRedirectScript && (
+    <script is:inline define:vars={{ targetUrl: rendered.redirectTo }}>
+      window.location.replace(targetUrl);
+    </script>
+  )}
+  {rendered.layout === 'post' && !isRedirect && (
     <>
       <GitLog revisionData={rendered.revisionData} />
       <Disqus url={rendered.url} enabled={rendered.comments} />

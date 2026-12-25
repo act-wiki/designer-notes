@@ -5,10 +5,10 @@ export const GET: APIRoute = async () => {
   const posts = await getAllRenderedPosts();
   const payload = posts.map((post) => ({
     title: post.title,
-    url: post.url,
+    url: post.redirectTo || post.url,
     date: post.date,
     categories: post.categories,
-    excerpt: post.excerpt,
+    excerpt: post.redirectTo ? `外部链接 → ${post.redirectTo}` : post.excerpt,
   }));
 
   return new Response(JSON.stringify(payload), {

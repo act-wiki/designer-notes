@@ -49,6 +49,22 @@ function isPresent(value: string | undefined): value is string {
   return value !== undefined && value !== '' && value !== ' ';
 }
 
+function buildArbBadgeUrl(tag: string): string {
+  const trimmed = tag.trim();
+  const firstDash = trimmed.indexOf('-');
+  const lastDash = trimmed.lastIndexOf('-');
+  if (firstDash > 0 && lastDash > firstDash && lastDash < trimmed.length - 1) {
+    const params = new URLSearchParams({
+      label: trimmed.slice(0, firstDash),
+      message: trimmed.slice(firstDash + 1, lastDash),
+      color: trimmed.slice(lastDash + 1),
+      style: 'flat',
+    });
+    return `https://img.shields.io/static/v1?${params.toString()}`;
+  }
+  return `https://img.shields.io/badge/${encodeURIComponent(trimmed)}.svg?style=flat`;
+}
+
 export function renderArbTable(filter: string, sourceDir = process.cwd()): string {
   const rows = loadArbRows(sourceDir).filter((row) => row.game === filter);
   const bodyRows = rows.map((line, idx) => {
@@ -60,7 +76,7 @@ export function renderArbTable(filter: string, sourceDir = process.cwd()): strin
     for (const tag of tags) {
       if (isPresent(tag)) {
         featureParts.push(
-          `<img src="https://img.shields.io/badge/${tag}.svg?style=flat" alt="${escapeHtml(tag)}">`
+          `<img src="${escapeHtml(buildArbBadgeUrl(tag))}" alt="${escapeHtml(tag)}" height="20" loading="lazy" decoding="async">`
         );
       }
     }
