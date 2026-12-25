@@ -231,7 +231,7 @@
     border: 1px solid var(--muted-border);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     z-index: 100;
-    animation: search-dropdown-in 140ms ease-out;
+    animation: search-dropdown-in 140ms ease-out forwards;
     scrollbar-width: thin;
     scrollbar-color: rgba(128, 128, 128, 0.35) transparent;
 
