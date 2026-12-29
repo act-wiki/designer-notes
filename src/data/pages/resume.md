@@ -4,6 +4,7 @@ title: /Resume
 mathjax: true
 permalink: /Resume/
 date: 2026-03-24
+robots: noindex, nofollow
 ---
 
 
