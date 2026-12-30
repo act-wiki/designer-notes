@@ -33,13 +33,14 @@
       box-sizing: border-box;
       transform: translateX(-100%);
       opacity: 0;
-      transition: transform 240ms ease-out, opacity 240ms ease-out, visibility 240ms ease-out;
+      transition: transform 240ms ease-out, opacity 240ms ease-out, visibility 0s linear 240ms;
 
       &.open {
         visibility: visible;
         pointer-events: auto;
         transform: translateX(0);
         opacity: 1;
+        transition: transform 240ms ease-out, opacity 240ms ease-out, visibility 0s linear 0s;
       }
 
       .sidebar-search {
@@ -51,11 +52,11 @@
         align-items: center;
         justify-content: center;
         position: absolute;
-        top: max(12px, env(safe-area-inset-top));
-        right: 12px;
+        top: max(10px, env(safe-area-inset-top));
+        right: 10px;
         z-index: 1;
-        width: 28px;
-        height: 28px;
+        width: 34px;
+        height: 34px;
         padding: 0;
         border: none;
         background: transparent;
@@ -114,5 +115,59 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+/* 打印 / 存 PDF 样式（尤其优化 /Resume/ 与长文离线阅读） */
+@media print {
+  .skip-link,
+  .reading-progress,
+  .sidebar,
+  .sidebar-overlay,
+  .sidebar-toggle,
+  .toc-sidebar,
+  .code-copy-btn,
+  .comment-guide,
+  #disqus_thread,
+  .img-lightbox {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .page-wrapper {
+    display: block !important;
+  }
+
+  .site-content > .container {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  header {
+    position: static !important;
+    transform: none !important;
+    padding: 0 !important;
+  }
+
+  .table-scroll {
+    overflow: visible !important;
+  }
+
+  .code-window,
+  .git-log-window,
+  blockquote,
+  img,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .code-window,
+  .git-log-window {
+    box-shadow: none !important;
   }
 }

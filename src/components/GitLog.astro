@@ -27,10 +27,14 @@ const summaryText = summary
   : '';
 ---
 {siteConfig.gitLog && (
-  <div class="git-log-window"><pre class="post-log post-content controls__inner git-log"><output>{`~: git log${logLines ? `\n${logLines}\n` : '\n'}`}{summaryText && <em>{summaryText}</em>}
-
-<img alt="Creative Commons License" src="/assets/img/CC.png" />
-
-This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 License</a>.
-</output></pre></div>
+  <div class="git-log-window">
+    <pre class="post-log post-content controls__inner git-log"><output>{`~: git log${logLines ? `\n${logLines}` : ''}`}</output></pre>
+    <div class="git-log__footer">
+      {summaryText && <p class="git-log__summary"><em>{summaryText}</em></p>}
+      <p class="git-log__license">
+        <img alt="Creative Commons License" src="/assets/img/CC.png" width="88" height="31" loading="lazy" decoding="async" />
+        <span>This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 License</a>.</span>
+      </p>
+    </div>
+  </div>
 )}

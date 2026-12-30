@@ -9,6 +9,7 @@
   'use strict';
 
   var posts = [];
+  var indexLoaded = false;
   var searchIndexPromise = null;
   var activeIndex = -1;
   var searchInput = document.getElementById('search-input');
@@ -22,10 +23,18 @@
     searchClear.hidden = searchInput.value.length === 0;
   }
 
+  function syncExpanded(open) {
+    searchInput.setAttribute('aria-expanded', String(Boolean(open)));
+    if (!open) {
+      searchInput.removeAttribute('aria-activedescendant');
+    }
+  }
+
   function hideResults() {
     searchResults.style.display = 'none';
     searchResults.innerHTML = '';
     activeIndex = -1;
+    syncExpanded(false);
   }
 
   function getResultItems() {
@@ -36,6 +45,7 @@
     var items = getResultItems();
     if (items.length === 0) {
       activeIndex = -1;
+      searchInput.removeAttribute('aria-activedescendant');
       return;
     }
     if (nextIndex < 0) nextIndex = items.length - 1;
@@ -46,8 +56,9 @@
       var isActive = idx === activeIndex;
       item.classList.toggle('is-active', isActive);
       item.setAttribute('aria-selected', String(isActive));
-      if (isActive && item.scrollIntoView) {
-        item.scrollIntoView({ block: 'nearest' });
+      if (isActive) {
+        if (item.id) searchInput.setAttribute('aria-activedescendant', item.id);
+        if (item.scrollIntoView) item.scrollIntoView({ block: 'nearest' });
       }
     });
   }
@@ -82,6 +93,7 @@
           throw new Error('搜索索引格式无效');
         }
         posts = data;
+        indexLoaded = true;
       })
       .catch(function (err) {
         console.error('搜索索引加载失败:', err);
@@ -99,6 +111,42 @@
     return div.innerHTML.replace(/"/g, '&quot;');
   }
 
+  function highlightMatch(text, query) {
+    var lower = text.toLowerCase();
+    var idx = lower.indexOf(query);
+    if (idx === -1) return escapeHtml(text);
+    return (
+      escapeHtml(text.slice(0, idx)) +
+      '<mark class="search-mark">' +
+      escapeHtml(text.slice(idx, idx + query.length)) +
+      '</mark>' +
+      escapeHtml(text.slice(idx + query.length))
+    );
+  }
+
+  function buildExcerptSnippet(post, query) {
+    if (post.excerpt) {
+      var lowerExcerpt = post.excerpt.toLowerCase();
+      var pos = lowerExcerpt.indexOf(query);
+      if (pos !== -1) {
+        var start = Math.max(0, pos - 14);
+        var end = Math.min(post.excerpt.length, pos + query.length + 28);
+        var prefix = start > 0 ? '…' : '';
+        var suffix = end < post.excerpt.length ? '…' : '';
+        return prefix + highlightMatch(post.excerpt.slice(start, end), query) + suffix;
+      }
+    }
+    if (post.categories && post.categories.length) {
+      var matchedCat = post.categories.find(function (cat) {
+        return cat.toLowerCase().indexOf(query) !== -1;
+      });
+      if (matchedCat) {
+        return '#' + highlightMatch(matchedCat, query);
+      }
+    }
+    return '';
+  }
+
   // 含中文/非 ASCII 字符时允许单字检索（如“狼”“龙”“魂”），纯 ASCII 维持至少 2 个字符
   function isQueryTooShort(query) {
     if (!query) return true;
@@ -111,7 +159,7 @@
     searchResults.innerHTML = '';
 
     if (isQueryTooShort(query)) {
-      searchResults.style.display = 'none';
+      hideResults();
       return;
     }
 
@@ -128,11 +176,13 @@
     });
 
     searchResults.style.display = 'block';
+    syncExpanded(true);
 
     if (matches.length === 0) {
       searchResults.innerHTML =
         '<div class="search-results__meta">grep: 0 matches</div>' +
         '<div class="search-no-result">无匹配结果</div>';
+      searchInput.removeAttribute('aria-activedescendant');
       return;
     }
 
@@ -146,18 +196,26 @@
     shown.forEach(function (post, idx) {
       var isExternal = /^https?:\/\//i.test(post.url);
       var externalAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+      var titleMatched = post.title.toLowerCase().indexOf(q) !== -1;
+      var snippet = titleMatched ? '' : buildExcerptSnippet(post, q);
+
       html +=
-        '<li role="option" aria-selected="false" data-search-item="' +
+        '<li id="search-option-' +
+        idx +
+        '" role="option" aria-selected="false" data-search-item="' +
         idx +
         '"><a href="' +
         escapeHtml(post.url) +
         '"' +
         externalAttrs +
         '><span class="search-result__title">' +
-        escapeHtml(post.title) +
+        highlightMatch(post.title, q) +
         '</span>';
       if (post.date) {
         html += ' <span class="search-date">[' + escapeHtml(post.date) + ']</span>';
+      }
+      if (snippet) {
+        html += '<span class="search-snippet">' + snippet + '</span>';
       }
       html += '</a></li>';
     });
@@ -166,14 +224,20 @@
     setActiveIndex(0);
   }
 
-  // 防抖输入搜索
+  // 防抖输入搜索（索引已加载时直接同步过滤，避免重复闪烁 loading 提示）
   function runSearch() {
     syncClearButton();
-    if (isQueryTooShort(searchInput.value.trim())) {
-      doSearch('');
+    var query = searchInput.value.trim();
+    if (isQueryTooShort(query)) {
+      hideResults();
+      return;
+    }
+    if (indexLoaded) {
+      doSearch(query);
       return;
     }
     searchResults.style.display = 'block';
+    syncExpanded(true);
     searchResults.innerHTML =
       '<div class="search-results__meta">~: loading index...</div>' +
       '<div class="search-no-result" role="status">正在加载…</div>';
@@ -182,8 +246,9 @@
         doSearch(searchInput.value.trim());
       })
       .catch(function () {
-        if (isQueryTooShort(searchInput.value.trim())) return doSearch('');
+        if (isQueryTooShort(searchInput.value.trim())) return hideResults();
         searchResults.style.display = 'block';
+        syncExpanded(true);
         searchResults.innerHTML =
           '<div class="search-results__meta">grep: error</div>' +
           '<div class="search-no-result" role="status">搜索加载失败，请重试。 <button type="button" data-search-retry>重试</button></div>';
@@ -241,6 +306,10 @@
         e.preventDefault();
         if (link.target === '_blank') {
           window.open(link.href, '_blank', 'noopener,noreferrer');
+          hideResults();
+          if (typeof window.setSidebarOpen === 'function') {
+            window.setSidebarOpen(false, { skipFocus: true });
+          }
         } else {
           window.location.href = link.href;
         }
@@ -276,6 +345,7 @@
       (!searchClear || !searchClear.contains(e.target))
     ) {
       searchResults.style.display = 'none';
+      syncExpanded(false);
     }
   });
 
@@ -285,20 +355,26 @@
     var isSlash = e.key === '/' && !isInputFocused();
     if (!isCmdK && !isSlash) return;
     if (document.querySelector('.page-wrapper.no-sidebar')) return;
+    if (document.body.classList.contains('lightbox-open')) return;
 
     e.preventDefault();
     var sidebar = document.getElementById('sidebar');
     var isNarrow = window.matchMedia && window.matchMedia('(max-width: 1319px)').matches;
     if (isNarrow && sidebar && !sidebar.classList.contains('open')) {
       if (typeof window.setSidebarOpen === 'function') {
-        window.setSidebarOpen(true);
+        window.setSidebarOpen(true, { skipFocus: true });
       } else {
         var toggle = document.querySelector('.sidebar-toggle');
         if (toggle) toggle.click();
       }
+      requestAnimationFrame(function () {
+        searchInput.focus();
+        searchInput.select();
+      });
+    } else {
+      searchInput.focus();
+      searchInput.select();
     }
-    searchInput.focus();
-    searchInput.select();
   });
 
   function isInputFocused() {

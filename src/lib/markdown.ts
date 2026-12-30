@@ -383,6 +383,56 @@ function rehypeNormalizeCodeLangs() {
   };
 }
 
+/**
+ * 将表格与代码块外包一层非滚动壳容器：
+ * - .table-scroll：保证移动端宽表横向滚动时不破坏 <table> 语义与窄表 100% 宽度；
+ * - .code-window：保证窗口圆点与右上角 [copy] 按钮固定在视窗角落，不随长代码行滚出视野。
+ */
+function rehypeWrapScrollContainers() {
+  return (tree: Root) => {
+    visit(tree, 'element', (node: Element, index, parent) => {
+      if (index === undefined || !parent || !('children' in parent)) return;
+
+      if (node.tagName === 'table') {
+        const parentClasses =
+          parent.type === 'element' && Array.isArray(parent.properties?.className)
+            ? parent.properties.className
+            : [];
+        if (parentClasses.includes('table-scroll')) return;
+
+        const wrapper: Element = {
+          type: 'element',
+          tagName: 'div',
+          properties: { className: ['table-scroll'] },
+          children: [node],
+        };
+        parent.children[index] = wrapper;
+        return;
+      }
+
+      if (node.tagName === 'pre') {
+        const classes = Array.isArray(node.properties?.className)
+          ? node.properties.className.map(String)
+          : [];
+        if (classes.includes('git-log')) return;
+        const parentClasses =
+          parent.type === 'element' && Array.isArray(parent.properties?.className)
+            ? parent.properties.className
+            : [];
+        if (parentClasses.includes('code-window') || parentClasses.includes('git-log-window')) return;
+
+        const wrapper: Element = {
+          type: 'element',
+          tagName: 'div',
+          properties: { className: ['code-window'] },
+          children: [node],
+        };
+        parent.children[index] = wrapper;
+      }
+    });
+  };
+}
+
 export async function renderMarkdown(
   raw: string,
   options: RenderMarkdownOptions
@@ -402,6 +452,7 @@ export async function renderMarkdown(
       fallbackLanguage: 'text',
       defaultLanguage: 'text',
     })
+    .use(rehypeWrapScrollContainers)
     .use(rehypeResponsiveImages, {
       sourceDir: options.sourceDir ?? process.cwd(),
       baseurl: siteConfig.baseurl,

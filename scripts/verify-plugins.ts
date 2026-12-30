@@ -272,8 +272,14 @@ withTempDir('responsive-plugin-', (dir) => {
     isPost: false,
     enableSections: false,
   });
-  assert.match(renderedArb.html, /<table>[\s\S]*<td>HC Helicopter<\/td>[\s\S]*<\/table>/);
+  assert.match(renderedArb.html, /<div class="table-scroll"><table>[\s\S]*<td>HC Helicopter<\/td>[\s\S]*<\/table><\/div>/);
   assert.equal(renderedArb.html.includes('<pre'), false, 'ARB table with empty cells must not split into code blocks');
+
+  const renderedCode = await renderMarkdown('```ts\nconst x = 1;\n```', {
+    isPost: false,
+    enableSections: false,
+  });
+  assert.match(renderedCode.html, /<div class="code-window"><pre[\s\S]*<\/pre><\/div>/, 'Code blocks must be wrapped in .code-window');
 }
 
 // 6. Kramdown image paths with spaces & parentheses + URL-encoded responsive srcset
@@ -346,8 +352,8 @@ await withTempDirAsync('space-image-fixture-', async (dir) => {
     frontmatter,
     postMap,
   });
-  assert.match(renderedFull.html, /<ul class="post-list">/);
-  assert.match(renderedFull.html, /<p class="post-list__title">动作游戏设计<\/p>/);
+  assert.match(renderedFull.html, /<div class="post-list-group">/);
+  assert.match(renderedFull.html, /<p class="post-list__title">动作游戏设计<\/p>\s*<ul class="post-list">/);
   assert.match(renderedFull.html, /\[2024-05-14\](?:&nbsp;|\u00a0)<a href="\/2024\/05\/14\/demo\/">动作游戏的本质<\/a>⭐️/);
 
   const ymDateMd =

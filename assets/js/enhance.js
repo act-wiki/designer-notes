@@ -55,7 +55,10 @@
   function initCodeCopyButtons() {
     var blocks = document.querySelectorAll('.site-main pre:not(.git-log)');
     blocks.forEach(function (pre) {
-      if (pre.querySelector('.code-copy-btn')) return;
+      var host = pre.parentElement && pre.parentElement.classList.contains('code-window')
+        ? pre.parentElement
+        : pre;
+      if (host.querySelector('.code-copy-btn')) return;
       var codeEl = pre.querySelector('code');
       if (!codeEl) return;
 
@@ -87,7 +90,7 @@
           });
       });
 
-      pre.appendChild(btn);
+      host.appendChild(btn);
     });
   }
 

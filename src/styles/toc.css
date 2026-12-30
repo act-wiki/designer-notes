@@ -22,12 +22,13 @@
     background: var(--background-color);
     font-style: italic;
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     text-align: right;
-    transition: opacity 260ms ease-out;
+    transition: opacity 260ms ease-out, visibility 0s linear 260ms;
     scrollbar-width: thin;
     scrollbar-color: rgba(128, 128, 128, 0.28) transparent;
 
@@ -46,7 +47,9 @@
 
     &.visible {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
+      transition: opacity 260ms ease-out, visibility 0s linear 0s;
     }
   }
 
@@ -245,6 +248,21 @@
 
     &:hover {
       animation-play-state: running;
+    }
+
+    &.is-scrollable-right:not(.is-scrollable-left) {
+      mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+    }
+
+    &.is-scrollable-left:not(.is-scrollable-right) {
+      mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent 100%);
+      -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent 100%);
+    }
+
+    &.is-scrollable-left.is-scrollable-right {
+      mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 28px), transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 28px), transparent 100%);
     }
 
     .toc-nav {
@@ -470,6 +488,8 @@
   /* TOC 滚动高亮 */
   .toc-nav a.active {
     position: relative;
+    padding: 1px 4px;
+    margin-right: -4px;
     font-weight: bold;
     color: var(--text-color);
     background-color: rgba(128, 128, 128, 0.18);
@@ -479,7 +499,8 @@
     content: "◀";
     position: absolute;
     left: calc(100% + 5px);
-    bottom: 0;
+    top: 50%;
+    transform: translateY(-50%);
     font-weight: bold;
     font-style: normal;
     animation: toc-caret-in 160ms ease-out forwards;
@@ -489,10 +510,10 @@
 @keyframes toc-caret-in {
   from {
     opacity: 0;
-    transform: translateX(4px);
+    transform: translate(4px, -50%);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translate(0, -50%);
   }
 }

@@ -10,6 +10,11 @@
     &:hover {
       opacity: 0.92;
     }
+
+    &:focus-visible {
+      outline: 1px dashed var(--base-color);
+      outline-offset: 3px;
+    }
   }
 
   body.lightbox-open {
@@ -27,12 +32,13 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 200ms ease-out, visibility 200ms ease-out;
+    transition: opacity 200ms ease-out, visibility 0s linear 200ms;
 
     &.is-open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
+      transition: opacity 200ms ease-out, visibility 0s linear 0s;
     }
   }
 
@@ -132,7 +138,11 @@
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
     cursor: zoom-in;
     transform: scale(0.97);
-    transition: transform 200ms ease-out;
+    transition: transform 200ms ease-out, opacity 150ms ease;
+
+    &.is-loading {
+      opacity: 0.35;
+    }
   }
 
   .img-lightbox.is-open .img-lightbox__img {
@@ -158,6 +168,10 @@
   @media (max-width: 640px) {
     .img-lightbox__bar {
       padding: 8px 12px;
+    }
+
+    .img-lightbox__btn {
+      padding: 4px 10px;
     }
 
     .img-lightbox__stage {

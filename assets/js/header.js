@@ -2,24 +2,42 @@ document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('header');
   if (!header) return;
 
-  // 与 _settings.scss 的 $layout-wide-breakpoint - 1px（1319px）保持一致
+  // 与 tokens/responsive 的宽屏三栏断点 - 1px（1319px）保持一致
   const media = window.matchMedia('(max-width: 1319px)');
-  let lastScrollY = window.scrollY;
+  const THRESHOLD = 6;
+  let lastScrollY = Math.max(0, window.scrollY);
+  let ticking = false;
 
   function update() {
+    ticking = false;
+    const currentScrollY = Math.max(0, window.scrollY);
+
     if (!media.matches || document.body.classList.contains('sidebar-open')) {
       header.classList.remove('header-hidden');
-      lastScrollY = window.scrollY;
+      lastScrollY = currentScrollY;
       return;
     }
 
-    const currentScrollY = window.scrollY;
-    const scrollingDown = currentScrollY > lastScrollY;
-    header.classList.toggle('header-hidden', scrollingDown && currentScrollY > header.offsetHeight);
+    if (currentScrollY <= header.offsetHeight) {
+      header.classList.remove('header-hidden');
+      lastScrollY = currentScrollY;
+      return;
+    }
+
+    const delta = currentScrollY - lastScrollY;
+    if (Math.abs(delta) < THRESHOLD) return;
+
+    header.classList.toggle('header-hidden', delta > 0);
     lastScrollY = currentScrollY;
   }
 
-  window.addEventListener('scroll', update, { passive: true });
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
   media.addEventListener('change', update);
   update();
 });

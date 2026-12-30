@@ -83,7 +83,7 @@ jsky，动作游戏战斗策划（怪物方向），98年出生，目前7年工�
 |其他|碧蓝幻想Relink、最初狂战士卡赞|🏆全成就|
 |国产|**黑神话悟空**、无限机兵、明末渊虚之羽、**影之刃零**|🏆全成就|
 
-|<img src="https://card.exophase.com/2/0/70821.png?1605682929">|<img src="/assets/img/others/resume/games.PNG"  style="max-height:142px;">|
+|<img src="https://card.exophase.com/2/0/70821.png?1605682929" alt="Exophase 游戏成就卡片">|<img src="/assets/img/others/resume/games.PNG" alt="已体验动作游戏墙" style="max-height:142px;">|
 {: .resume-images-table}
 
 <style>

@@ -31,7 +31,8 @@ const {
 } = Astro.props;
 
 const env = import.meta.env.PROD ? 'production' : 'development';
-const showTocSidebar = layoutType === 'post' || layoutType === 'page';
+const hasSidebar = layoutType !== 'home';
+const showTocSidebar = (layoutType === 'post' || layoutType === 'page') && Boolean(tocHtml.trim());
 ---
 <!DOCTYPE html>
 <html lang={siteConfig.lang}>
@@ -47,9 +48,10 @@ const showTocSidebar = layoutType === 'post' || layoutType === 'page';
   />
 
   <body data-env={env}>
-    {layoutType !== 'home' && <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>}
-    <div class={`site-shell page-wrapper${layoutType === 'home' ? ' no-sidebar' : ''}`}>
-      {layoutType === 'home' ? (
+    <a class="skip-link" href="#main-content">跳至正文</a>
+    {hasSidebar && <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>}
+    <div class={`site-shell page-wrapper${!hasSidebar ? ' no-sidebar' : ''}`}>
+      {!hasSidebar ? (
         <aside class="nav-sidebar sidebar" aria-hidden="true"></aside>
       ) : (
         <>
@@ -59,15 +61,15 @@ const showTocSidebar = layoutType === 'post' || layoutType === 'page';
       )}
       <div class="site-content content-area">
         <div class="container">
-          <Header />
-          <main class="site-main">
+          <Header currentUrl={url} showSidebar={hasSidebar} />
+          <main class="site-main" id="main-content" tabindex="-1">
             <slot />
           </main>
           <Footer />
         </div>
       </div>
       {showTocSidebar ? (
-        <aside class="outline-sidebar toc-sidebar" id="toc-sidebar" aria-hidden="true">
+        <aside class="outline-sidebar toc-sidebar" id="toc-sidebar" aria-hidden="true" inert>
           <nav class="toc-nav" aria-label="本文目录" set:html={tocHtml} />
         </aside>
       ) : (
@@ -75,7 +77,7 @@ const showTocSidebar = layoutType === 'post' || layoutType === 'page';
       )}
     </div>
     <script is:inline src="/assets/js/header.js" defer></script>
-    {layoutType !== 'home' && (
+    {hasSidebar && (
       <>
         <script is:inline src="/assets/js/search.js" defer></script>
         <script is:inline src="/assets/js/sidebar.js" defer></script>

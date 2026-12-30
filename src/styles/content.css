@@ -78,6 +78,19 @@
     margin: 0;
   }
 
+  /* 首页与归档文章分组列表（语义化容器，保持原紧凑间距） */
+  .post-list-group {
+    margin: 8px 0;
+  }
+
+  .post-list-group > .post-list__title {
+    margin: 0 0 8px;
+  }
+
+  .post-list-group > .post-list {
+    margin: 0;
+  }
+
   /* 引用块：左上/右下括号标记 */
   blockquote {
     position: relative;
@@ -110,10 +123,43 @@
     }
   }
 
+  @media (max-width: 640px) {
+    blockquote {
+      margin: 1em 8px;
+      padding: 0 16px;
+    }
+  }
+
   /* 表格 */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 15px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(128, 128, 128, 0.35) transparent;
+
+    &::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(128, 128, 128, 0.35);
+      border-radius: 4px;
+    }
+  }
+
   table {
     margin-bottom: 15px;
     width: 100%;
+  }
+
+  .table-scroll > table {
+    margin-bottom: 0;
   }
 
   th {
@@ -131,15 +177,6 @@
   .nowrap-col-1 td:nth-child(1),
   .nowrap-col-1 th:nth-child(1) {
     white-space: nowrap;
-  }
-
-  @media (max-width: 640px) {
-    .site-main table {
-      display: block;
-      overflow-x: auto;
-      max-width: 100%;
-      -webkit-overflow-scrolling: touch;
-    }
   }
 
   /* PRO 区块（文章元数据 badge） */
@@ -241,15 +278,70 @@
     }
   }
 
+  .git-log__footer {
+    position: relative;
+    z-index: 1;
+    margin-top: 8px;
+    color: #f1f1f1;
+    font-family: var(--code-font-family);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    white-space: normal;
+    text-shadow: 0 0 5px rgba(200, 200, 200, 0.45);
+
+    a {
+      color: #fff;
+      text-decoration-color: rgba(255, 255, 255, 0.55);
+
+      &:hover {
+        color: #050505;
+        background-color: #f1f1f1;
+      }
+
+      &:focus-visible {
+        outline: 1px dashed #f1f1f1;
+      }
+    }
+
+    ::selection {
+      background: #0080ff;
+      text-shadow: none;
+    }
+  }
+
+  .git-log__summary {
+    margin: 0 0 12px;
+    color: #f1f1f1;
+    line-height: 1.5;
+  }
+
+  .git-log__license {
+    margin: 0;
+    color: #f1f1f1;
+    line-height: 1.5;
+
+    img {
+      display: block;
+      margin: 0 0 10px;
+      border-width: 0;
+      width: auto;
+      height: auto;
+    }
+  }
+
   .comment-guide.git-log {
     margin-bottom: 20px;
     padding: 1rem 1rem 0.9rem;
     background-color: #050505;
     border: 1px solid rgba(0, 0, 0, 0.82);
-    border-radius: 1rem;
+    border-radius: 12px;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+      0 14px 34px rgba(0, 0, 0, 0.16);
     font-family: var(--code-font-family);
     line-height: 1.45;
     white-space: normal;
+    overflow-x: visible;
   }
 
   .comment-guide__title {

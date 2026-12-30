@@ -1,9 +1,24 @@
 ---
 import { siteConfig } from '../config.ts';
+
+export interface Props {
+  currentUrl?: string;
+  showSidebar?: boolean;
+}
+
+const { currentUrl = '', showSidebar = true } = Astro.props;
+
+function normalizePath(p: string): string {
+  const cleaned = p.trim().toLowerCase();
+  if (!cleaned || cleaned === '/') return '/';
+  return cleaned.endsWith('/') ? cleaned : `${cleaned}/`;
+}
+
+const normalizedCurrent = normalizePath(currentUrl);
 ---
 <header class="site-header">
   <div class="site-menu menu">
-    <a class="site-logo" href="/">
+    <a class="site-logo" href="/" aria-label={`${siteConfig.title} 首页`}>
       <img
         src="/assets/img/logo.2.png"
         alt={siteConfig.title}
@@ -13,35 +28,48 @@ import { siteConfig } from '../config.ts';
         decoding="async"
       />
     </a>
-    <button
-      class="sidebar-toggle"
-      type="button"
-      aria-controls="sidebar"
-      aria-expanded="false"
-      aria-label="打开文章目录"
-    >
-      <svg
-        class="sidebar-toggle__icon"
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.25"
-        stroke-linecap="square"
-        aria-hidden="true"
+    {showSidebar && (
+      <button
+        class="sidebar-toggle"
+        type="button"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        aria-label="打开文章目录"
       >
-        <line x1="2" y1="4" x2="14" y2="4" />
-        <line x1="2" y1="8" x2="14" y2="8" />
-        <line x1="2" y1="12" x2="14" y2="12" />
-      </svg>
-    </button>
-    <ul class="site-menu__items">
-      {siteConfig.nav.headerPages.map((item) => (
-        <li class="site-menu__item">
-          <a href={item.url}>{item.title}</a>
-        </li>
-      ))}
-    </ul>
+        <svg
+          class="sidebar-toggle__icon"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.25"
+          stroke-linecap="square"
+          aria-hidden="true"
+        >
+          <line x1="2" y1="4" x2="14" y2="4" />
+          <line x1="2" y1="8" x2="14" y2="8" />
+          <line x1="2" y1="12" x2="14" y2="12" />
+        </svg>
+      </button>
+    )}
+    <nav aria-label="主导航">
+      <ul class="site-menu__items">
+        {siteConfig.nav.headerPages.map((item) => {
+          const isCurrent = normalizedCurrent === normalizePath(item.url);
+          return (
+            <li class="site-menu__item">
+              <a
+                href={item.url}
+                class={isCurrent ? 'is-current' : undefined}
+                aria-current={isCurrent ? 'page' : undefined}
+              >
+                {item.title}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   </div>
 </header>

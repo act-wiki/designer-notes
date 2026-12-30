@@ -96,5 +96,5 @@ export function renderPostListHtml(
       `    <li>\n      [${escapeHtml(dateLabel)}]&nbsp;<a href="${escapeHtml(href)}"${externalAttrs}>${escapeHtml(post.title)}</a>${star}\n    </li>`
     );
   }
-  return `<ul class="post-list">\n    <p class="post-list__title">${escapeHtml(titleText)}</p>\n${items.join('\n')}\n</ul>`;
+  return `<div class="post-list-group">\n  <p class="post-list__title">${escapeHtml(titleText)}</p>\n  <ul class="post-list">\n${items.join('\n')}\n  </ul>\n</div>`;
 }

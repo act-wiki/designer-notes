@@ -62,6 +62,7 @@
       ul {
         list-style: none;
         padding-left: 16px;
+        padding-right: 22px;
         margin: 4px 0;
 
         li {
@@ -72,6 +73,8 @@
             position: relative;
             display: inline-flex;
             align-items: center;
+            padding: 1px 4px;
+            margin-left: -4px;
             font-weight: bold;
             background-color: rgba(128, 128, 128, 0.18);
 
@@ -198,6 +201,12 @@
     display: none;
   }
 
+  @media (pointer: coarse) {
+    .sidebar-search__kbd {
+      display: none;
+    }
+  }
+
   .sidebar-search__clear {
     flex: 0 0 auto;
     padding: 0 4px;
@@ -302,6 +311,25 @@
     .search-date {
       font-size: 10px;
       opacity: 0.65;
+    }
+
+    .search-mark {
+      background: transparent;
+      color: inherit;
+      font-weight: bold;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .search-snippet {
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      line-height: 1.35;
+      opacity: 0.62;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .search-no-result {

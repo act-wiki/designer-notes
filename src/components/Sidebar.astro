@@ -38,7 +38,11 @@ const sections = getHomeSections();
       <input
         type="text"
         id="search-input"
+        role="combobox"
         aria-label="搜索文章"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="search-results"
         autocomplete="off"
         spellcheck="false"
         placeholder="grep..."
