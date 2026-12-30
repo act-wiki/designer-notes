@@ -478,10 +478,21 @@
     .toc-nav a:hover {
       color: var(--text-color);
       background: var(--background-color);
+      text-decoration: none;
     }
 
-    .toc-nav a:hover {
-      text-decoration: underline;
+    @media (hover: hover) {
+      .toc-nav a:hover {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      /* 竖排根标题（writing-mode: vertical-rl）禁止画下划线，避免多列竖排时竖线穿过相邻列字符 */
+      .toc-nav > ul > li > a:hover {
+        text-decoration: none;
+        background: #ebebeb;
+        box-shadow: 0 0 0 2px #ebebeb;
+      }
     }
   }
 
