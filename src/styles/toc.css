@@ -12,12 +12,13 @@
     --toc-group-gap: 16px;
     --toc-root-gap: 26px;
 
-    padding: var(--toc-pad-y) 24px var(--toc-pad-y) 12px;
+    padding: var(--toc-pad-y) 28px var(--toc-pad-y) 12px;
     font-size: var(--toc-font-size);
     position: sticky;
     top: 0;
     height: 100vh;
     box-sizing: border-box;
+    overflow-x: hidden;
     overflow-y: hidden;
     background: var(--background-color);
     font-style: italic;
@@ -209,6 +210,12 @@
   .toc-sidebar .toc-nav ul li {
     margin: var(--toc-item-top) 0 var(--toc-item-bottom);
     line-height: var(--toc-line-height);
+  }
+
+  .toc-sidebar .toc-nav ul li a {
+    position: relative;
+    padding: 1px 4px;
+    margin: 0 -4px;
   }
 
   /* 仅当极端矮屏下压至最紧凑仍超出视口时启用安全滚动兜底 */
@@ -499,7 +506,7 @@
   .toc-nav a.active {
     position: relative;
     padding: 1px 4px;
-    margin-right: -4px;
+    margin: 0 -4px;
     font-weight: bold;
     color: var(--text-color);
     background-color: rgba(128, 128, 128, 0.18);

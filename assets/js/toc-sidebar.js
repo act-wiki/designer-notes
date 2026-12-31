@@ -178,6 +178,9 @@ function initTocAutoFit() {
   if (!sidebarToc) return;
 
   var scheduled = false;
+  var forceNext = true;
+  var lastWidth = 0;
+  var lastHeight = 0;
 
   function applyDensity(t) {
     var lerp = function (min, max) {
@@ -200,7 +203,19 @@ function initTocAutoFit() {
 
   function updateDensity() {
     scheduled = false;
-    if (sidebarToc.clientHeight === 0) return;
+    var width = sidebarToc.offsetWidth;
+    var height = sidebarToc.offsetHeight;
+    if (width === 0 || height === 0) {
+      lastWidth = 0;
+      lastHeight = 0;
+      return;
+    }
+    if (!forceNext && width === lastWidth && height === lastHeight) {
+      return;
+    }
+    forceNext = false;
+    lastWidth = width;
+    lastHeight = height;
 
     const wasOverflowing = sidebarToc.classList.contains('toc-sidebar--overflowing');
     sidebarToc.classList.remove('toc-sidebar--overflowing');
@@ -233,21 +248,33 @@ function initTocAutoFit() {
     applyDensity(lo);
   }
 
-  function scheduleAutoFit() {
+  function scheduleAutoFit(force) {
+    if (force === true) forceNext = true;
     if (scheduled) return;
     scheduled = true;
     requestAnimationFrame(updateDensity);
   }
 
-  scheduleAutoFit();
-  window.addEventListener('resize', scheduleAutoFit, { passive: true });
+  scheduleAutoFit(true);
+  window.addEventListener('resize', function () {
+    scheduleAutoFit(false);
+  }, { passive: true });
 
   if (window.ResizeObserver) {
-    new ResizeObserver(scheduleAutoFit).observe(sidebarToc);
+    var resizeObserver = new ResizeObserver(function () {
+      scheduleAutoFit(false);
+    });
+    try {
+      resizeObserver.observe(sidebarToc, { box: 'border-box' });
+    } catch (_) {
+      resizeObserver.observe(sidebarToc);
+    }
   }
 
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(scheduleAutoFit);
+    document.fonts.ready.then(function () {
+      scheduleAutoFit(true);
+    });
   }
 
   return scheduleAutoFit;
