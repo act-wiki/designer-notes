@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 338" width="780" height="338">
+  <defs>
+    <style>
+      .f { font-family: 'JetBrains Mono', 'Sarasa Mono SC', 'Microsoft YaHei', monospace, sans-serif; }
+      .t { font-size: 16px; font-weight: 700; fill: #111111; }
+      .h { font-size: 13px; font-weight: 700; fill: #111111; }
+      .b { font-size: 11.6px; fill: #222222; }
+      .m { font-size: 11px; fill: #555555; }
+      .er { font-size: 11.8px; font-weight: 700; fill: #991b1b; }
+      .eb { font-size: 11.5px; font-weight: 700; fill: #1e40af; }
+      .eg { font-size: 11.8px; font-weight: 700; fill: #166534; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c" />
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#166534" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="780" height="338" fill="#ffffff" />
+
+  <text x="24" y="34" class="f t">陆之女王的地空闭环：招牌「发怒二连空翻」怎么拼出来</text>
+  <text x="24" y="54" class="f m">不是锁死的一套两连击，而是跨两轮抽签、靠80%高落地概率自然衔接出来的</text>
+  <line x1="24" y1="66" x2="756" y2="66" stroke="#111111" stroke-width="1" stroke-dasharray="5 3" />
+
+  <!-- 左框：地面作战 -->
+  <rect x="24" y="106" width="194" height="156" rx="5" fill="#fffbeb" stroke="#111111" stroke-width="1.4" />
+  <text x="121" y="136" class="f h" text-anchor="middle">地面作战</text>
+  <line x1="44" y1="148" x2="198" y2="148" stroke="#fde68a" stroke-width="1" />
+  <text x="121" y="174" class="f b" text-anchor="middle">雌火龙的主战场</text>
+  <text x="121" y="198" class="f m" text-anchor="middle">起飞入口只有两条：</text>
+  <text x="121" y="218" class="f m" text-anchor="middle">· 常态低权重常规起飞</text>
+  <text x="121" y="236" class="f er" text-anchor="middle">· 发怒专属「起飞空翻」</text>
+
+  <!-- 右框：空中悬停 -->
+  <rect x="562" y="106" width="194" height="156" rx="5" fill="#eff6ff" stroke="#111111" stroke-width="1.4" />
+  <text x="659" y="136" class="f h" text-anchor="middle">空中悬停</text>
+  <line x1="582" y1="148" x2="736" y2="148" stroke="#bfdbfe" stroke-width="1" />
+  <text x="659" y="174" class="f b" text-anchor="middle">绝对不赖在天上！</text>
+  <text x="659" y="198" class="f m" text-anchor="middle">发怒且距你12米内时：</text>
+  <text x="659" y="218" class="f er" text-anchor="middle">80% 空翻砸回地面</text>
+  <text x="659" y="236" class="f eb" text-anchor="middle">20% 短后撤滑翔变招</text>
+
+  <!-- 上路径1：常规起飞（细蓝线） -->
+  <path d="M 218 126 C 320 96, 460 96, 558 126" fill="none" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ab)" />
+  <text x="390" y="96" class="f eb" text-anchor="middle">平时仅5%–15%：常规起飞</text>
+
+  <!-- 上路径2：第1拍 发怒起飞空翻（粗红线） -->
+  <path d="M 218 164 L 558 164" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#ar)" />
+  <text x="390" y="154" class="f er" text-anchor="middle">第1拍（发怒）：起飞毒尾空翻 → 悬停半空</text>
+
+  <!-- 下路径1：第2拍 80%空翻落地（粗红线） -->
+  <path d="M 562 212 L 222 212" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#ar)" />
+  <text x="390" y="202" class="f er" text-anchor="middle">第2拍（80%）：60%直接空翻 + 20%绕侧空翻 → 落地</text>
+
+  <!-- 下路径2：疲劳100%强制着陆（粗绿线） -->
+  <path d="M 562 250 C 460 278, 320 278, 222 250" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#ag)" />
+  <text x="390" y="286" class="f eg" text-anchor="middle">一旦进入疲劳：5个距离圈全部 100% 立刻降落</text>
+
+  <!-- 底部总结 -->
+  <rect x="24" y="294" width="732" height="32" rx="4" fill="#fafafa" stroke="#111111" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="390" y="314" class="f b" text-anchor="middle">结果：既让老猎人能放心等二连后的着陆破绽，又留出20%滑翔变招防止纯闭眼背板。</text>
+</svg>

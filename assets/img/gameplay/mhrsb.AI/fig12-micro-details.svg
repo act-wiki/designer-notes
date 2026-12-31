@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 310" width="780" height="310">
+  <defs>
+    <style>
+      .f { font-family: 'JetBrains Mono', 'Sarasa Mono SC', 'Microsoft YaHei', monospace, sans-serif; }
+      .t { font-size: 16px; font-weight: 700; fill: #111111; }
+      .h { font-size: 13px; font-weight: 700; fill: #111111; }
+      .b { font-size: 11.6px; fill: #222222; }
+      .m { font-size: 11px; fill: #555555; }
+      .hb { font-size: 12.6px; font-weight: 700; fill: #1e40af; }
+      .hr { font-size: 12.6px; font-weight: 700; fill: #991b1b; }
+      .hg { font-size: 12.6px; font-weight: 700; fill: #166534; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="780" height="310" fill="#ffffff" />
+
+  <text x="24" y="34" class="f t">让雌火龙像「活物」的三个微观反馈细节</text>
+  <text x="24" y="54" class="f m">真正拉开动作游戏BOSS手感的，往往不是宏大架构，而是这些不起眼的小判断</text>
+  <line x1="24" y1="66" x2="756" y2="66" stroke="#111111" stroke-width="1" stroke-dasharray="5 3" />
+
+  <!-- 卡1：方位镜像 -->
+  <rect x="24" y="88" width="232" height="196" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" />
+  <rect x="24" y="88" width="232" height="34" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1" />
+  <text x="140" y="110" class="f hb" text-anchor="middle">① 你在哪边就往哪边甩</text>
+  <text x="40" y="148" class="f b">· 高频二连甩尾（被调用112次）</text>
+  <text x="40" y="170" class="f b">  起手先看你在左边还是右边，</text>
+  <text x="40" y="190" class="f b">  顺手朝你的方向连甩两圈。</text>
+  <line x1="40" y1="208" x2="240" y2="208" stroke="#bfdbfe" stroke-width="1" />
+  <text x="40" y="232" class="f m">· 偏角超90°先转身再喷火</text>
+  <text x="40" y="252" class="f m">· 空中喷火更苛刻：超45°就转</text>
+  <text x="40" y="272" class="f m">· 贴脸喷三向火球临时改近身咬</text>
+
+  <!-- 卡2：命中确认 -->
+  <rect x="274" y="88" width="232" height="196" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2" />
+  <rect x="274" y="88" width="232" height="34" rx="3" fill="#fecaca" stroke="#b91c1c" stroke-width="1" />
+  <text x="390" y="110" class="f hr" text-anchor="middle">② 撞飞了才乘胜追击</text>
+  <text x="290" y="148" class="f b">· 曙光新招「后跳螺旋突进」</text>
+  <text x="290" y="170" class="f b">  发怒冲完的瞬间立刻检查：</text>
+  <text x="290" y="190" class="f hr">  你到底有没有被撞飞？</text>
+  <line x1="290" y1="208" x2="490" y2="208" stroke="#fecaca" stroke-width="1" />
+  <text x="290" y="232" class="f b">· 撞中受击：100%空中绕侧追击</text>
+  <text x="290" y="252" class="f b">  再劈一记斜向毒尾空翻！</text>
+  <text x="290" y="272" class="f m">· 没撞中：退回70:30随机收尾</text>
+
+  <!-- 卡3：断尾反馈与语音 -->
+  <rect x="524" y="88" width="232" height="196" rx="4" fill="#f0fdf4" stroke="#166534" stroke-width="1.2" />
+  <rect x="524" y="88" width="232" height="34" rx="3" fill="#dcfce7" stroke="#166534" stroke-width="1" />
+  <text x="640" y="110" class="f hg" text-anchor="middle">③ 64处断尾与同伴喊话</text>
+  <text x="540" y="148" class="f b">· 全图共埋下64处「断尾检查」</text>
+  <text x="540" y="170" class="f b">  覆盖所有地面/空中毒尾空翻，</text>
+  <text x="540" y="190" class="f b">  断尾后立刻切到断尾版动作。</text>
+  <line x1="540" y1="208" x2="740" y2="208" stroke="#bbf7d0" stroke-width="1" />
+  <text x="540" y="232" class="f m">· 普通与金火龙空翻起手前，</text>
+  <text x="540" y="252" class="f m">  会触发猎人语音大喊「小心！」</text>
+  <text x="540" y="272" class="f m">· 霸主个体则刻意跳过这段喊话</text>
+</svg>

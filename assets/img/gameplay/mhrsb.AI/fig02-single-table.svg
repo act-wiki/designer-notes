@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 280" width="780" height="280">
+  <defs>
+    <style>
+      .f { font-family: 'JetBrains Mono', 'Sarasa Mono SC', 'Microsoft YaHei', monospace, sans-serif; }
+      .t { font-size: 16px; font-weight: 700; fill: #111111; }
+      .h { font-size: 13px; font-weight: 700; fill: #111111; }
+      .b { font-size: 11.8px; fill: #222222; }
+      .m { font-size: 11.2px; fill: #555555; }
+      .eb { font-size: 11.5px; font-weight: 700; fill: #1d4ed8; }
+      .eg { font-size: 11.5px; font-weight: 700; fill: #166534; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#111111" />
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#166534" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="780" height="280" fill="#ffffff" />
+
+  <text x="24" y="34" class="f t">单张状态表长什么样（以「单发火球」为例）</text>
+  <text x="24" y="54" class="f m">没有复杂公式，每个方框只做一件事，然后从上到下按顺序检查该往哪走</text>
+  <line x1="24" y1="66" x2="756" y2="66" stroke="#111111" stroke-width="1" stroke-dasharray="5 3" />
+
+  <!-- 1. 入口 -->
+  <rect x="24" y="138" width="96" height="58" rx="4" fill="#f8fafc" stroke="#111111" stroke-width="1.3" />
+  <text x="72" y="163" class="f h" text-anchor="middle">进入火球表</text>
+  <text x="72" y="182" class="f m" text-anchor="middle">起点</text>
+  <line x1="120" y1="167" x2="146" y2="167" stroke="#111111" stroke-width="1.4" marker-end="url(#a)" />
+
+  <!-- 2. 判断方位 (148..264) -->
+  <rect x="148" y="134" width="116" height="66" rx="4" fill="#fffbeb" stroke="#111111" stroke-width="1.3" />
+  <text x="206" y="162" class="f h" text-anchor="middle">看猎人方位</text>
+  <text x="206" y="182" class="f m" text-anchor="middle">在正前方90°内？</text>
+
+  <!-- 上方绕行：先转身 (310..454, center=382) -->
+  <path d="M 206 134 L 206 104 L 306 104" fill="none" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#ab)" />
+  <text x="214" y="96" class="f eb">偏离超90°</text>
+  <rect x="310" y="80" width="144" height="48" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" />
+  <text x="382" y="102" class="f h" text-anchor="middle">先转身对准猎人</text>
+  <text x="382" y="119" class="f m" text-anchor="middle">调用「战斗转身」子表</text>
+  <path d="M 382 128 L 382 138" fill="none" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#ab)" />
+
+  <!-- 下方直行：已在正前方 (gap 264..322 = 58px) -->
+  <line x1="264" y1="167" x2="318" y2="167" stroke="#111111" stroke-width="1.4" marker-end="url(#a)" />
+  <text x="293" y="187" class="f m" text-anchor="middle">在90°内</text>
+
+  <!-- 3. 锁定防打断 (322..442, center=382) -->
+  <rect x="322" y="142" width="120" height="50" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2" />
+  <text x="382" y="164" class="f h" text-anchor="middle">锁定动作</text>
+  <text x="382" y="181" class="f m" text-anchor="middle">防小动作打断</text>
+  <line x1="442" y1="167" x2="466" y2="167" stroke="#111111" stroke-width="1.4" marker-end="url(#a)" />
+
+  <!-- 4. 起手并吐火 -->
+  <rect x="470" y="136" width="144" height="62" rx="4" fill="#fffbeb" stroke="#111111" stroke-width="1.3" />
+  <text x="542" y="161" class="f h" text-anchor="middle">蓄力起手 → 喷火</text>
+  <text x="542" y="181" class="f m" text-anchor="middle">播完起手接吐出火球</text>
+  <line x1="614" y1="167" x2="642" y2="167" stroke="#166534" stroke-width="1.4" marker-end="url(#ag)" />
+
+  <!-- 5. 结束本表 -->
+  <rect x="646" y="138" width="110" height="58" rx="4" fill="#f0fdf4" stroke="#166534" stroke-width="1.3" />
+  <text x="701" y="163" class="f eg" text-anchor="middle">解除锁定</text>
+  <text x="701" y="182" class="f m" text-anchor="middle">结束并返回上层</text>
+
+  <!-- 底部说明 -->
+  <rect x="24" y="218" width="732" height="44" rx="4" fill="#fafafa" stroke="#111111" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="40" y="245" class="f b">设计师视角：把「转身」抽成可复用的独立小表，火球表里只留一句引用，改起来不牵一发而动全身。</text>
+</svg>

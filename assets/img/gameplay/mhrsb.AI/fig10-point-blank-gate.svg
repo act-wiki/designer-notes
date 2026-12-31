@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 296" width="780" height="296">
+  <defs>
+    <style>
+      .f { font-family: 'JetBrains Mono', 'Sarasa Mono SC', 'Microsoft YaHei', monospace, sans-serif; }
+      .t { font-size: 16px; font-weight: 700; fill: #111111; }
+      .h { font-size: 12.8px; font-weight: 700; fill: #111111; }
+      .b { font-size: 11.4px; fill: #222222; }
+      .m { font-size: 11px; fill: #555555; }
+      .wr { font-size: 11.5px; font-weight: 700; fill: #991b1b; }
+      .wg { font-size: 11.5px; font-weight: 700; fill: #166534; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="780" height="296" fill="#ffffff" />
+
+  <text x="24" y="34" class="f t">单招里的「贴脸弃招安检线」：为什么贴身不怕零帧龙车</text>
+  <text x="24" y="54" class="f m">就算上层抽签抽中了冲刺招式，动手前还会量一遍距离，太近直接取消重抽</text>
+  <line x1="24" y1="66" x2="756" y2="66" stroke="#111111" stroke-width="1" stroke-dasharray="5 3" />
+
+  <!-- 标尺坐标：0m=160, 2m=256, 3m=304, 7m=496, 8.5m=568, 12m=736 (1m = 48px) -->
+  <text x="160" y="92" class="f m" text-anchor="middle">0米(脚底)</text>
+  <text x="256" y="92" class="f m" text-anchor="middle">2米</text>
+  <text x="304" y="92" class="f m" text-anchor="middle">3米</text>
+  <text x="496" y="92" class="f m" text-anchor="middle">7米</text>
+  <text x="568" y="92" class="f m" text-anchor="middle">8.5米</text>
+  <text x="720" y="92" class="f m" text-anchor="middle">12米+</text>
+
+  <!-- 竖直辅助线 -->
+  <line x1="160" y1="98" x2="160" y2="236" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
+  <line x1="256" y1="98" x2="256" y2="236" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
+  <line x1="304" y1="98" x2="304" y2="236" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
+  <line x1="496" y1="98" x2="496" y2="236" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
+  <line x1="568" y1="98" x2="568" y2="236" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
+
+  <!-- 第1行：普通龙车 -->
+  <text x="24" y="131" class="f h">普通龙车</text>
+  <rect x="160" y="110" width="96" height="32" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2" />
+  <text x="208" y="130" class="f wr" text-anchor="middle">✕ 太近放弃</text>
+  <rect x="256" y="110" width="480" height="32" rx="3" fill="#dcfce7" stroke="#166534" stroke-width="1.2" />
+  <text x="496" y="130" class="f wg" text-anchor="middle">✓ 2米外才允许发车</text>
+
+  <!-- 第2行：中距突进咬 -->
+  <text x="24" y="177" class="f h">中距突进咬</text>
+  <rect x="160" y="156" width="336" height="32" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2" />
+  <text x="328" y="176" class="f wr" text-anchor="middle">✕ 7米内太近，直接放弃重抽</text>
+  <rect x="496" y="156" width="240" height="32" rx="3" fill="#dcfce7" stroke="#166534" stroke-width="1.2" />
+  <text x="616" y="176" class="f wg" text-anchor="middle">✓ 7米外才允许突进</text>
+
+  <!-- 第3行：近身微调咬 -->
+  <text x="24" y="223" class="f h">近身微调咬</text>
+  <rect x="160" y="202" width="144" height="32" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2" />
+  <text x="232" y="222" class="f wr" text-anchor="middle">✕ 钻脚底放弃</text>
+  <rect x="304" y="202" width="264" height="32" rx="3" fill="#dcfce7" stroke="#166534" stroke-width="1.2" />
+  <text x="436" y="222" class="f wg" text-anchor="middle">✓ 黄金咬击带（3–8.5米）</text>
+  <rect x="568" y="202" width="168" height="32" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2" />
+  <text x="652" y="222" class="f wr" text-anchor="middle">✕ 太远咬不到放弃</text>
+
+  <!-- 底部彩蛋说明 -->
+  <rect x="24" y="248" width="732" height="34" rx="4" fill="#fffbeb" stroke="#92400e" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="390" y="269" class="f b" text-anchor="middle">彩蛋对比：中了闪光弹后的「盲咬」特意去掉了这道距离安检，所以她才会傻乎乎对着空气乱咬。</text>
+</svg>
