@@ -10,8 +10,10 @@
     "preview": "astro preview",
     "astro": "astro",
     "images": "node scripts/generate-responsive-images.mjs",
+    "typecheck": "tsc --noEmit",
     "verify:plugins": "tsx scripts/verify-plugins.ts",
     "verify:hits": "tsx scripts/verify-hits-toggle.ts",
+    "verify:dist": "tsx scripts/verify-dist.ts",
     "verify": "npm run verify:plugins && npm run verify:hits"
   },
   "dependencies": {
@@ -32,11 +34,9 @@
     "unist-util-visit": "^5.0.0"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.5",
     "@types/hast": "^3.0.4",
     "@types/node": "^22.0.0",
     "sharp": "^0.35.4",
-    "tailwindcss": "^4.3.5",
     "tsx": "^4.19.0",
     "typescript": "^5.8.0"
   }

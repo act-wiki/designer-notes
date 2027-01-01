@@ -1,6 +1,7 @@
 ---
 layout: post
 title: 怪物设计：BOSS索引
+robots: noindex, nofollow
 # categories: [动作游戏分析]
 ---
 
@@ -27,7 +28,7 @@ title: 怪物设计：BOSS索引
 
 ### Final Fantasy XVI
 
-![](/assets/draw.io/output/ff16.jpg)
+![](/assets/img/act/ff16.jpg)
 
 + [【最终幻想16】各BOSS战（无剧情）](https://www.bilibili.com/video/BV18z4y1i7PS/)
 

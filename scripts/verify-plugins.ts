@@ -9,6 +9,7 @@ import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import rehypeRaw from 'rehype-raw';
 import rehypeStringify from 'rehype-stringify';
+import { renderArbTable, resetArbCache } from '../src/lib/arb.ts';
 import {
   clearGitCaches,
   getPostRevisions,
@@ -20,8 +21,16 @@ import {
   resetResponsiveImagesManifestCache,
 } from '../src/lib/responsive-images.ts';
 import { renderMarkdown, type PostRef } from '../src/lib/markdown.ts';
+import {
+  collectExcludedSitemapPaths,
+  readPostMetaFromFile,
+} from '../src/lib/post-meta.ts';
 import { findMissingPostListPaths } from '../src/lib/post-lists.ts';
-import { getAllPostMetas, validateAllPostLists } from '../src/lib/posts.ts';
+import {
+  clearPostsCaches,
+  getAllPostMetas,
+  validateAllPostLists,
+} from '../src/lib/posts.ts';
 import { rehypeSectionProcessor } from '../src/lib/section-processor.ts';
 
 function withTempDir(prefix: string, fn: (dir: string) => void): void {
@@ -216,7 +225,7 @@ withTempDir('responsive-plugin-', (dir) => {
   assert.equal(Object.keys(loadResponsiveImagesManifest(dir)).length, 0, 'Reset must reload manifest');
 });
 
-// 4. Section processor fixture
+// 4. Section processor fixture (normal H1 + no-H1 fallbacks + zero-heading post)
 {
   const input = '<h1 id="title">Title</h1><p>Intro</p><h2 id="s1">Sec 1</h2><p>Body 1</p><h3 id="s1-1">Sub 1</h3><p>Sub body</p>';
   const file = unified()
@@ -246,9 +255,71 @@ withTempDir('responsive-plugin-', (dir) => {
   assert.match(html, /<span class="heading-counter">1\.1\.<\/span>/, 'h3 should be numbered 1.1.');
   assert.match(html, /<section class="content-section">/, 'Headings should be wrapped in content-section');
   assert.match(String(file.data.tocHtml), /href="#s1-1"/, 'Sidebar TOC should include nested headings');
+  assert.deepEqual(file.data.headings, ['Sec 1', 'Sub 1'], 'Searchable headings should collect h2-h4');
+
+  // No-H1 with title: synthesize <h1> after <!--more--> and nest h2 under it
+  const noH1WithTitle = '<p>Lead intro</p><!--more--><h2 id="a">Part A</h2><p>Body</p>';
+  const noH1File = unified()
+    .use(remarkParse)
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(rehypeRaw)
+    .use(rehypeSectionProcessor, { isPost: true, title: '合成标题', categories: ['测试'], date: '2026/06/01' })
+    .use(rehypeStringify, { allowDangerousHtml: true })
+    .processSync(noH1WithTitle);
+  const noH1Html = String(noH1File);
+  assert.match(noH1Html, /<p>Lead intro<\/p><!--more--><h1 id="合成标题">/, 'Synthetic H1 should sit right after <!--more-->');
+  assert.match(noH1Html, /id="pro"/, 'No-H1 post with title must render #pro badges');
+  assert.equal(noH1Html.includes('id="toc-inline" hidden'), false, 'Inline TOC must be visible');
+  assert.match(String(noH1File.data.tocHtml), /^<ul><li><a href="#合成标题">合成标题<\/a><ul><li><a href="#a">Part A<\/a><\/li><\/ul><\/li><\/ul>$/);
+
+  // No-H1 without title: still emit #pro and visible #toc-inline before first section
+  const noH1NoTitle = '<p>Intro</p><h2 id="b">Part B</h2><p>Body</p>';
+  const noH1NoTitleFile = unified()
+    .use(remarkParse)
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(rehypeRaw)
+    .use(rehypeSectionProcessor, { isPost: true, categories: ['测试'], date: '2026/06/01' })
+    .use(rehypeStringify, { allowDangerousHtml: true })
+    .processSync(noH1NoTitle);
+  const noH1NoTitleHtml = String(noH1NoTitleFile);
+  assert.match(noH1NoTitleHtml, /id="pro"/, 'No-H1 post without title must still render #pro badges');
+  assert.match(noH1NoTitleHtml, /<div class="inline-outline toc-inline" id="toc-inline">/, 'Inline TOC must be visible without hidden attr');
+  assert.ok(noH1NoTitleHtml.indexOf('id="toc-inline"') < noH1NoTitleHtml.indexOf('<section class="content-section">'));
+
+  // Zero-heading post with title: emit synthetic <h1> + #pro, no TOC
+  const zeroHeadingFile = unified()
+    .use(remarkParse)
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(rehypeRaw)
+    .use(rehypeSectionProcessor, { isPost: true, title: '总集篇', categories: ['游戏AI'], date: '2026/06/01' })
+    .use(rehypeStringify, { allowDangerousHtml: true })
+    .processSync('<p>Gallery</p>');
+  const zeroHeadingHtml = String(zeroHeadingFile);
+  assert.match(zeroHeadingHtml, /<h1 id="总集篇">/, 'Zero-heading post should synthesize <h1>');
+  assert.match(zeroHeadingHtml, /id="pro"/, 'Zero-heading post should render #pro');
+  assert.equal(zeroHeadingHtml.includes('id="toc-inline"'), false, 'Zero-heading post must not render empty TOC');
+  assert.equal(zeroHeadingFile.data.tocHtml, '');
+
+  // Leading h2 before h1 (like save_cat.md): single #pro, single #toc-inline, h2 after h1 nested under h1
+  const h2BeforeH1 = '<h2 id="pre">前言</h2><p>Intro</p><h1 id="main">主标题</h1><h2 id="sub">导论</h2><p>Body</p>';
+  const h2BeforeH1File = unified()
+    .use(remarkParse)
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(rehypeRaw)
+    .use(rehypeSectionProcessor, { isPost: true, title: 'Fallback', categories: ['阅读笔记'], date: '2026/06/01' })
+    .use(rehypeStringify, { allowDangerousHtml: true })
+    .processSync(h2BeforeH1);
+  const h2BeforeH1Html = String(h2BeforeH1File);
+  assert.equal((h2BeforeH1Html.match(/id="pro"/g) ?? []).length, 1, 'Leading h2 before h1 must emit only one #pro');
+  assert.equal((h2BeforeH1Html.match(/id="toc-inline"/g) ?? []).length, 1, 'Leading h2 before h1 must emit only one #toc-inline');
+  assert.equal(
+    String(h2BeforeH1File.data.tocHtml),
+    '<ul><li><a href="#pre">前言</a></li><li><a href="#main">主标题</a><ul><li><a href="#sub">导论</a></li></ul></li></ul>',
+    'H2 following H1 must nest inside H1 ul even when an earlier H2 preceded H1'
+  );
 }
 
-// 5. HTML-commented Markdown tables & ARB tables must not produce accidental code blocks
+// 5. HTML-commented Markdown tables, ARB escaping, lowercase lang normalization, escaped pipes & IAL alignment
 {
   const commentedTableMd = [
     '# Project',
@@ -275,11 +346,44 @@ withTempDir('responsive-plugin-', (dir) => {
   assert.match(renderedArb.html, /<div class="table-scroll"><table>[\s\S]*<td>HC Helicopter<\/td>[\s\S]*<\/table><\/div>/);
   assert.equal(renderedArb.html.includes('<pre'), false, 'ARB table with empty cells must not split into code blocks');
 
-  const renderedCode = await renderMarkdown('```ts\nconst x = 1;\n```', {
+  // ARB HTML escaping
+  withTempDir('arb-escape-', (dir) => {
+    fs.mkdirSync(path.join(dir, '_data'), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, '_data', 'ARB.csv'),
+      'game,boss,feature,skills\nTEST,"Boss <1>","A & B","X > Y"\n'
+    );
+    resetArbCache(dir);
+    const tableHtml = renderArbTable('TEST', dir);
+    assert.match(tableHtml, /<td>Boss &lt;1&gt;<\/td>/);
+    assert.match(tableHtml, /<td>A &amp; B<\/td>/);
+    assert.match(tableHtml, /<td>X &gt; Y<\/td>/);
+  });
+
+  // Lowercase Bash fence + Shiki
+  const renderedCode = await renderMarkdown('```Bash\necho "hi"\n```', {
     isPost: false,
     enableSections: false,
   });
-  assert.match(renderedCode.html, /<div class="code-window"><pre[\s\S]*<\/pre><\/div>/, 'Code blocks must be wrapped in .code-window');
+  assert.match(renderedCode.html, /<div class="code-window"><pre[\s\S]*class="shiki monokai"[\s\S]*<\/pre><\/div>/);
+  assert.match(renderedCode.html, /style="color:#/, 'Uppercase Bash fence should be normalized and highlighted by Shiki');
+
+  // Table escaped pipes & inline code pipes + GFM+IAL alignment
+  const pipeTableMd = [
+    '|列1|列2|列3|',
+    '|:---|:---:|---:|',
+    '|a\\|b|`c|d`|e|',
+    '{: .nowrap-col-1}',
+  ].join('\n');
+  const renderedPipe = await renderMarkdown(pipeTableMd, {
+    isPost: false,
+    enableSections: false,
+  });
+  assert.match(renderedPipe.html, /<table class="nowrap-col-1">/);
+  assert.match(renderedPipe.html, /<th style="text-align:center">列2<\/th>/);
+  assert.match(renderedPipe.html, /<td style="text-align:right">e<\/td>/);
+  assert.match(renderedPipe.html, /<td style="text-align:left">a\|b<\/td>/);
+  assert.match(renderedPipe.html, /<code>c\|d<\/code>/);
 }
 
 // 6. Kramdown image paths with spaces & parentheses + URL-encoded responsive srcset
@@ -366,7 +470,6 @@ await withTempDirAsync('space-image-fixture-', async (dir) => {
   });
   assert.match(renderedYm.html, /\[2024-05\](?:&nbsp;|\u00a0)<a href="\/2024\/05\/14\/demo\/">动作游戏的本质<\/a>⭐️/);
 
-  // Redirect post in list renders direct external link with target="_blank"
   postMap.set('_posts/sample/2024-04-04-ext.md', {
     relPath: '_posts/sample/2024-04-04-ext.md',
     title: '外部文档',
@@ -388,7 +491,6 @@ await withTempDirAsync('space-image-fixture-', async (dir) => {
     /<a href="https:\/\/docs\.qq\.com\/slide\/demo" target="_blank" rel="noopener noreferrer">外部文档<\/a>/
   );
 
-  // Dead path detection
   const missing = findMissingPostListPaths(
     [{ text: '分组', posts: ['_posts/sample/2024-05-14-demo.md', '_posts/missing.md'] }],
     postMap
@@ -396,7 +498,31 @@ await withTempDirAsync('space-image-fixture-', async (dir) => {
   assert.deepEqual(missing, [{ group: '分组', relPath: '_posts/missing.md' }]);
 }
 
-// 8. Real repository post-list integrity, TODO/draft exclusion & redirect_to metadata
+// 8. post-meta: Chinese slug noindex sitemap exclusion, no false redirect from code block, cache isolation
+withTempDir('post-meta-fixture-', (dir) => {
+  const postsDir = path.join(dir, '_posts');
+  fs.mkdirSync(postsDir, { recursive: true });
+  const zhNoindex = path.join(postsDir, '2026-01-01-中文草稿.md');
+  fs.writeFileSync(zhNoindex, '---\ntitle: 中文\nrobots: noindex, nofollow\n---\n内容\n');
+  const codePost = path.join(postsDir, '2026-01-02-js-demo.md');
+  fs.writeFileSync(
+    codePost,
+    '---\ntitle: JS示例\n---\n```js\nwindow.location.replace("https://example.com");\n```\n'
+  );
+
+  const codeMeta = readPostMetaFromFile(codePost, dir);
+  assert.ok(codeMeta);
+  assert.equal(codeMeta.redirectTo, undefined, 'Code block discussion of window.location.replace must not trigger redirect');
+
+  const excluded = collectExcludedSitemapPaths(dir);
+  assert.equal(excluded.has('/2026/01/01/中文草稿'), true, 'Chinese noindex slug must be in excluded sitemap paths');
+  assert.equal(excluded.has('/2026/01/02/js-demo'), false);
+
+  clearPostsCaches(dir);
+  assert.equal(getAllPostMetas(dir).length, 2, 'Fixture dir cache must be isolated from repo posts');
+});
+
+// 9. Real repository post-list integrity, TODO/draft exclusion & redirect_to metadata
 {
   assert.deepEqual(
     validateAllPostLists(),
@@ -423,4 +549,4 @@ await withTempDirAsync('space-image-fixture-', async (dir) => {
   assert.equal(redirectPost.comments, false);
 }
 
-console.log('PASS: revision date/config switch, image attributes/entities/baseurl, existing pictures, manifest cache/reset, section processor');
+console.log('PASS: all plugin, markdown, section fallback, ARB escaping, post-meta, and cache isolation checks');

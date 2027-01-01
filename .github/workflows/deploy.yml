@@ -38,9 +38,9 @@ jobs:
           path: |
             assets/generated/img
             _data/responsive_images.json
-          key: responsive-images-v3-${{ runner.os }}-${{ hashFiles('scripts/generate-responsive-images.mjs', 'package.json', 'package-lock.json') }}-${{ hashFiles('assets/img/**/*') }}
+          key: responsive-images-v4-${{ runner.os }}-${{ hashFiles('scripts/generate-responsive-images.mjs', 'package.json', 'package-lock.json') }}-${{ hashFiles('assets/img/**/*') }}
           restore-keys: |
-            responsive-images-v3-${{ runner.os }}-${{ hashFiles('scripts/generate-responsive-images.mjs', 'package.json', 'package-lock.json') }}-
+            responsive-images-v4-${{ runner.os }}-${{ hashFiles('scripts/generate-responsive-images.mjs', 'package.json', 'package-lock.json') }}-
 
       - name: 安装依赖
         run: npm ci
@@ -48,11 +48,17 @@ jobs:
       - name: 生成响应式图片
         run: npm run images
 
+      - name: 运行 TypeScript 类型检查
+        run: npm run typecheck
+
       - name: 运行插件与配置回归校验
         run: npm run verify
 
       - name: 构建 Astro 站点
         run: npm run build
+
+      - name: 校验构建产物完整性
+        run: npm run verify:hits && npm run verify:dist
 
       - name: 上传 Pages 构建产物
         if: github.event_name != 'pull_request'

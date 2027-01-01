@@ -87,7 +87,7 @@ permalink: /project/
 |--|--|--|
 |🚩已经完成|不务正业|[阅读《自制力》](https://design.jskyzero.com/2021/11/14/possessiveness/)|
 |🚩已经完成|游戏设计|[设计分析工具梳理：系统流转图](https://design.jskyzero.com/recently/#%E6%A0%BC%E5%BC%8F)|
-|🚩已经完成|不务正业|[混吃等死之目标设定](https://design.jskyzero.com/2021/08/26/self/#%E5%AD%A4%E8%BA%AB%E4%B8%80%E4%BA%BA%E2%80%94%E2%80%94%E5%85%B6%E5%8D%81%E5%85%AD)|
+|🚩已经完成|不务正业|混吃等死之目标设定|
 |🚩已经完成|不务正业|[阅读《非暴力沟通》](https://design.jskyzero.com/2021/09/14/other_reading/#%E9%9D%9E%E6%9A%B4%E5%8A%9B%E6%B2%9F%E9%80%9A)|
 |🚩已经完成|不务正业|[阅读《高中历史-必修一》，制作历史年表](https://design.jskyzero.com/2021/09/09/history-1/)|
 |🚩已经完成|游戏设计|[游戏体验、设计分析《风来之国》](https://design.jskyzero.com/2021/09/21/eastward/)|

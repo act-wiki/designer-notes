@@ -1,17 +1,16 @@
 /*
- * 代码高亮：暗色终端风格代码块（Shiki Monokai）
+ * 代码高亮与共用暗色终端窗口外壳（Shiki Monokai / git-log）
  */
 
 @layer components {
-  .code-window {
+  .code-window,
+  .git-log-window,
+  pre:not(.git-log) {
     position: relative;
-    margin: 18px 0 24px;
     padding: 32px 16px 16px;
+    border: 1px solid rgba(0, 0, 0, 0.82);
     border-radius: 12px;
     background: #050505;
-    color: #f1f1f1;
-    overflow: hidden;
-    border: 1px solid rgba(0, 0, 0, 0.82);
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.08) inset,
       0 14px 34px rgba(0, 0, 0, 0.16);
@@ -37,6 +36,12 @@
       background-size: 1px 2px;
       pointer-events: none;
     }
+  }
+
+  .code-window {
+    margin: 18px 0 24px;
+    color: #f1f1f1;
+    overflow: hidden;
 
     > pre:not(.git-log) {
       margin: 0;
@@ -54,18 +59,10 @@
   }
 
   pre:not(.git-log) {
-    position: relative;
     margin: 18px 0 24px;
-    padding: 32px 16px 16px;
-    border-radius: 12px;
-    background: #050505;
     color: #f1f1f1;
     overflow-x: auto;
     overflow-y: hidden;
-    border: 1px solid rgba(0, 0, 0, 0.82);
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.08) inset,
-      0 14px 34px rgba(0, 0, 0, 0.16);
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 
@@ -80,28 +77,6 @@
     &::-webkit-scrollbar-thumb {
       background: rgba(255, 255, 255, 0.18);
       border-radius: 5px;
-    }
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: 11px;
-      left: 14px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #ff5f57;
-      box-shadow: 18px 0 0 #ffbd2e, 36px 0 0 #28c840;
-    }
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='2' viewBox='0 0 1 2'%3E%3Crect x='0' y='0' width='1' height='1' fill='rgba(255,255,255,0.05)'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      background-size: 1px 2px;
-      pointer-events: none;
     }
   }
 

@@ -1,5 +1,5 @@
-document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('#toc-inline .toc-nav > ul > li > a').forEach((link) => {
+export function initPostFormat(): void {
+  document.querySelectorAll<HTMLAnchorElement>('#toc-inline .toc-nav > ul > li > a').forEach((link) => {
     const text = link.textContent;
     if (!text || !text.includes('/')) return;
 
@@ -17,26 +17,24 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!inlineToc || inlineToc.hidden) return;
 
   let rafId = 0;
-  function updateScrollHints() {
+  const updateScrollHints = () => {
     rafId = 0;
     const maxScroll = inlineToc.scrollWidth - inlineToc.clientWidth;
     const hasOverflow = maxScroll > 4;
     inlineToc.classList.toggle('is-scrollable-left', hasOverflow && inlineToc.scrollLeft > 4);
     inlineToc.classList.toggle('is-scrollable-right', hasOverflow && inlineToc.scrollLeft < maxScroll - 4);
-  }
+  };
 
-  function scheduleUpdate() {
+  const scheduleUpdate = () => {
     if (rafId) return;
     rafId = requestAnimationFrame(updateScrollHints);
-  }
+  };
 
   inlineToc.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate, { passive: true });
   if (window.ResizeObserver) {
     new ResizeObserver(scheduleUpdate).observe(inlineToc);
   }
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(scheduleUpdate);
-  }
+  document.fonts?.ready.then(scheduleUpdate);
   scheduleUpdate();
-});
+}

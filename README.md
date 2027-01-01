@@ -10,7 +10,7 @@
 
 ## 技术栈
 
-基于 [Astro](https://astro.build/) + TypeScript + [Tailwind CSS v4](https://tailwindcss.com/) 构建，搭配 Shiki 代码高亮与 Sharp 响应式 WebP 图片管线。
+基于 [Astro](https://astro.build/) + TypeScript + 模块化纯 CSS 构建，搭配 Shiki 代码高亮（按需加载）与 Sharp 响应式 WebP 图片管线。
 
 ## 本地开发
 
@@ -21,7 +21,9 @@ npm ci              # 安装依赖
 npm run dev         # 本地开发预览（http://localhost:4321）
 npm run images      # 生成/更新响应式 WebP 图片（增删改 assets/img 时执行）
 npm run build       # 生产构建（输出至 dist/，自动排除设计源文件）
+npm run typecheck   # 运行 TypeScript 类型检查
 npm run verify      # 运行插件与配置回归检查
+npm run verify:dist # 校验构建产物完整性（需先执行 npm run build）
 ```
 
 ## 目录结构
@@ -35,8 +37,9 @@ src/
   config.ts         # 站点元信息、顶部导航、评论与统计开关
   data/pages/       # 独立页面（project.md、resume.md）
   lib/              # Markdown 渲染、目录分节、响应式图片、Git 修订历史等管线
-  styles/           # Tailwind CSS v4 与模块化极简主题样式
-assets/             # 静态资源与文章配图（构建时自动排除 .drawio / .pptx / .xmind）
+  scripts/          # 客户端交互脚本（由 Vite 统一打包）
+  styles/           # 模块化极简主题纯 CSS 与轻量 reset
+assets/             # 静态资源与文章配图（构建时仅拷贝实际引用资源）
 ```
 
 ## 部署

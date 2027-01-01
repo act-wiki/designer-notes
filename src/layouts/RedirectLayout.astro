@@ -1,0 +1,50 @@
+---
+import { siteConfig } from '../config.ts';
+
+export interface Props {
+  title: string;
+  url: string;
+  targetUrl: string;
+}
+
+const { title, url, targetUrl } = Astro.props;
+const canonicalUrl = new URL(url, siteConfig.url).toString();
+---
+<!DOCTYPE html>
+<html lang={siteConfig.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} | {siteConfig.title}</title>
+    <link rel="canonical" href={canonicalUrl} />
+    <meta http-equiv="refresh" content={`0; url=${targetUrl}`} />
+    <style is:inline>
+      body.redirect-page {
+        margin: 2rem auto;
+        padding: 0 1rem;
+        max-width: 600px;
+        font-family: "JetBrains Mono", "Sarasa Mono SC", monospace;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #000;
+        background: #fff;
+      }
+      body.redirect-page a {
+        color: #000;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body class="redirect-page">
+    <main>
+      <p>
+        重定向中…… <a href={targetUrl} rel="noopener noreferrer">{targetUrl}</a>
+      </p>
+    </main>
+    <script is:inline define:vars={{ targetUrl }}>
+      window.location.replace(targetUrl);
+    </script>
+  </body>
+</html>

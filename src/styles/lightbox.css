@@ -156,6 +156,11 @@
       cursor: grab;
     }
 
+    &.is-dragging .img-lightbox__stage {
+      cursor: grabbing;
+      user-select: none;
+    }
+
     .img-lightbox__img {
       display: inline-block;
       max-width: none;

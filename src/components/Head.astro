@@ -8,7 +8,8 @@ export interface Props {
   robots?: string;
   type?: 'website' | 'article';
   publishedDate?: string;
-  redirectTo?: string;
+  modifiedDate?: string;
+  image?: string;
   hasComments?: boolean;
 }
 
@@ -19,13 +20,15 @@ const {
   robots,
   type = 'website',
   publishedDate,
-  redirectTo,
+  modifiedDate,
+  image,
   hasComments = false,
 } = Astro.props;
 
 const isProd = import.meta.env.PROD;
 
 const canonicalUrl = new URL(url, siteConfig.url).toString();
+const ogImageUrl = new URL(image || '/assets/img/logo.2.png', siteConfig.url).toString();
 const jsonLd =
   type === 'article'
     ? {
@@ -34,7 +37,13 @@ const jsonLd =
         headline: title,
         description,
         url: canonicalUrl,
+        image: ogImageUrl,
+        author: {
+          '@type': 'Person',
+          name: siteConfig.githubUsername,
+        },
         ...(publishedDate ? { datePublished: publishedDate } : {}),
+        ...(modifiedDate ? { dateModified: modifiedDate } : {}),
         mainEntityOfPage: {
           '@type': 'WebPage',
           '@id': canonicalUrl,
@@ -48,15 +57,14 @@ const jsonLd =
         description,
         url: canonicalUrl,
       };
+const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 ---
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta http-equiv="Referrer-Policy" content="no-referrer, strict-origin-when-cross-origin" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title} | {siteConfig.title}</title>
   <link rel="icon" type="image/png" href="/assets/img/logo.2.png" />
-  <link rel="preload" as="image" href="/assets/img/logo.2.png" fetchpriority="high" />
 
   <!-- 资源预连接 -->
   <link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin />
@@ -83,13 +91,14 @@ const jsonLd =
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:site_name" content={siteConfig.title} />
   <meta property="og:type" content={type} />
+  <meta property="og:image" content={ogImageUrl} />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content={title} />
+  <meta name="twitter:image" content={ogImageUrl} />
   <link rel="alternate" type="application/rss+xml" title={siteConfig.title} href="/feed.xml" />
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" set:html={jsonLdString} />
 
   {robots && <meta name="robots" content={robots} />}
-  {redirectTo && <meta http-equiv="refresh" content={`0; url=${redirectTo}`} />}
 
   {isProd && (
     <>

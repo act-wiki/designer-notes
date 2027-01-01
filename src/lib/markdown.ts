@@ -5,7 +5,7 @@ import remarkRehype from 'remark-rehype';
 import rehypeRaw from 'rehype-raw';
 import rehypeSlug from 'rehype-slug';
 import rehypeStringify from 'rehype-stringify';
-import rehypeShiki from '@shikijs/rehype';
+import rehypeShiki, { type RehypeShikiOptions } from '@shikijs/rehype';
 import { visit } from 'unist-util-visit';
 import type { Element, Root } from 'hast';
 import { renderArbTable } from './arb.ts';
@@ -30,6 +30,7 @@ export interface PostRef {
 export interface RenderMarkdownOptions {
   isPost: boolean;
   enableSections?: boolean;
+  title?: string;
   categories?: string[];
   dateSlash?: string; // YYYY/MM/DD
   frontmatter?: Record<string, unknown>;
@@ -40,8 +41,28 @@ export interface RenderMarkdownOptions {
 export interface RenderedMarkdown {
   html: string;
   tocHtml: string;
+  headings: string[];
   hasMermaid: boolean;
 }
+
+const SHIKI_LANGS: NonNullable<RehypeShikiOptions['langs']> = [
+  'lua',
+  'csharp',
+  'bash',
+  'javascript',
+  'typescript',
+  'cpp',
+  'c',
+  'python',
+  'json',
+  'yaml',
+  'html',
+  'css',
+  'markdown',
+  'sql',
+  'xml',
+  'diff',
+];
 
 const inlineProcessor = unified()
   .use(remarkParse)
@@ -64,11 +85,51 @@ function escapeHtml(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
+/**
+ * 解析表格行单元格，跳过反引号行内代码片段，且正确处理 \| 转义竖线。
+ */
 function parseTableRow(line: string): string[] {
   let trimmed = line.trim();
   if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
-  if (trimmed.endsWith('|')) trimmed = trimmed.slice(0, -1);
-  return trimmed.split('|').map((c) => c.trim());
+  if (trimmed.endsWith('|') && !trimmed.endsWith('\\|')) trimmed = trimmed.slice(0, -1);
+
+  const cells: string[] = [];
+  let current = '';
+  let inBacktick = false;
+
+  for (let i = 0; i < trimmed.length; i++) {
+    const ch = trimmed[i];
+    if (ch === '\\' && i + 1 < trimmed.length && trimmed[i + 1] === '|' && !inBacktick) {
+      current += '|';
+      i += 1;
+      continue;
+    }
+    if (ch === '`') {
+      inBacktick = !inBacktick;
+      current += ch;
+      continue;
+    }
+    if (ch === '|' && !inBacktick) {
+      cells.push(current.trim());
+      current = '';
+      continue;
+    }
+    current += ch;
+  }
+  cells.push(current.trim());
+  return cells;
+}
+
+function parseTableAlignments(separatorLine: string): Array<'left' | 'center' | 'right' | null> {
+  return parseTableRow(separatorLine).map((cell) => {
+    const trimmed = cell.trim();
+    const left = trimmed.startsWith(':');
+    const right = trimmed.endsWith(':');
+    if (left && right) return 'center';
+    if (right) return 'right';
+    if (left) return 'left';
+    return null;
+  });
 }
 
 function isSeparatorRow(line: string): boolean {
@@ -102,6 +163,10 @@ function parseIalClasses(line: string): string[] | null {
     if (token.startsWith('.')) classes.push(token.slice(1));
   }
   return classes.length > 0 ? classes : null;
+}
+
+function hasCodeBlockCandidate(markdown: string): boolean {
+  return /(?:^|\n)(?: {0,3}(?:```|~~~)| {4}\S)|<pre\b/i.test(markdown);
 }
 
 /**
@@ -197,13 +262,13 @@ function preprocessMarkdown(
     }
   );
 
-  // 3. {% include arb.html filter = "..." %}
+  // 2. {% include arb.html filter = "..." %}
   text = text.replace(
     /\{%-?\s*include\s+arb\.html\s+filter\s*=\s*['"]([^'"]+)['"]\s*-?%\}/g,
     (_m, filter: string) => `\n${renderArbTable(filter, sourceDir)}\n`
   );
 
-  // 4. {% for list in page.lists %} ... {% include lists.html ... %} ... {% endfor %}
+  // 3. {% for list in page.lists %} ... {% include lists.html ... %} ... {% endfor %}
   text = text.replace(
     /\{%-?\s*for\s+list\s+in\s+page\.lists\s*-?%\}([\s\S]*?)\{%-?\s*endfor\s*-?%\}/g,
     (_m, loopBody: string) => {
@@ -217,7 +282,7 @@ function preprocessMarkdown(
     }
   );
 
-  // 5. {% include lists.html posts=page.<field> text="..." [date_format="..."] %}
+  // 4. {% include lists.html posts=page.<field> text="..." [date_format="..."] %}
   text = text.replace(
     /\{%-?\s*include\s+lists\.html\s+posts=page\.([A-Za-z0-9_]+)\s+text=['"]([^'"]+)['"](?:\s+date_format=['"]([^'"]+)['"])?\s*-?%\}/g,
     (_m, field: string, titleText: string, rawFormat?: string) => {
@@ -228,7 +293,7 @@ function preprocessMarkdown(
     }
   );
 
-  // 5.5 兼容 Kramdown 风格的中文标点相邻 **加粗** 与含空格/括号的图片路径
+  // 5. 兼容 Kramdown 风格的中文标点相邻 **加粗** 与含空格/括号的图片路径
   {
     const compatLines = text.split('\n');
     let compatFence = false;
@@ -246,7 +311,6 @@ function preprocessMarkdown(
         const needsBold = line.includes('**');
         const needsImage = line.includes('![');
         if (!needsBold && !needsImage) return line;
-        // 按行内反引号拆分，避免改动代码段
         const segments = line.split(/(`[^`]*`)/g);
         return segments
           .map((seg, idx) => {
@@ -303,14 +367,12 @@ function preprocessMarkdown(
     }
 
     if (!inFence && /^\s*\|/.test(line)) {
-      // 收集连续以 | 开头的行
       const blockStart = i;
       while (i < lines.length && /^\s*\|/.test(lines[i])) {
         i += 1;
       }
       const block = lines.slice(blockStart, i);
 
-      // 检查紧随其后的 Kramdown IAL（例如 {: .nowrap-col-1}）
       let ialClasses: string[] | null = null;
       if (i < lines.length) {
         ialClasses = parseIalClasses(lines[i]);
@@ -325,20 +387,25 @@ function preprocessMarkdown(
       if (isStandardGfm && !ialClasses) {
         outLines.push(...block);
       } else if (isStandardGfm && ialClasses) {
-        // 标准 GFM 表格但带 IAL 类名：直接渲染为 HTML 保留类名（不产生空行与 4 空格缩进）
         const headers = parseTableRow(block[0]);
+        const alignments = parseTableAlignments(block[1]);
         const bodyRows = block.slice(2).map(parseTableRow);
         const classAttr = ` class="${escapeHtml(ialClasses.join(' '))}"`;
-        const thead = `<thead><tr>${headers.map((c) => `<th>${renderInlineMarkdown(c)}</th>`).join('')}</tr></thead>`;
+        const alignAttr = (idx: number) =>
+          alignments[idx] ? ` style="text-align:${alignments[idx]}"` : '';
+        const thead = `<thead><tr>${headers
+          .map((c, idx) => `<th${alignAttr(idx)}>${renderInlineMarkdown(c)}</th>`)
+          .join('')}</tr></thead>`;
         const tbody = `<tbody>\n${bodyRows
           .map(
             (r) =>
-              `<tr>${r.map((c) => `<td>${renderInlineMarkdown(c)}</td>`).join('')}</tr>`
+              `<tr>${r
+                .map((c, idx) => `<td${alignAttr(idx)}>${renderInlineMarkdown(c)}</td>`)
+                .join('')}</tr>`
           )
           .join('\n')}\n</tbody>`;
         outLines.push(`<table${classAttr}>\n${thead}\n${tbody}\n</table>`);
       } else {
-        // Kramdown 无表头表格（|--|--| 开头或无分隔行）
         const dataLines = block.filter((l, idx) => !(idx === 0 && isSeparatorRow(l)));
         const classAttr = ialClasses ? ` class="${escapeHtml(ialClasses.join(' '))}"` : '';
         const tbody = dataLines
@@ -360,7 +427,7 @@ function preprocessMarkdown(
 }
 
 /**
- * 保证 Shiki 不会因文章里自定义/罕见的语言标识报错，同时保持终端代码块样式一致。
+ * 统一小写化代码语言标识并映射别名，避免 Bash/C#/C++ 等标识导致 Shiki 回退或不一致。
  */
 function rehypeNormalizeCodeLangs() {
   return (tree: Root) => {
@@ -377,7 +444,7 @@ function rehypeNormalizeCodeLangs() {
         if (lang === 'js') return 'language-javascript';
         if (lang === 'ts') return 'language-typescript';
         if (lang === 'py') return 'language-python';
-        return cls;
+        return `language-${lang}`;
       });
     });
   };
@@ -446,21 +513,27 @@ export async function renderMarkdown(
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
     .use(rehypeSlug)
-    .use(rehypeNormalizeCodeLangs)
-    .use(rehypeShiki, {
+    .use(rehypeNormalizeCodeLangs);
+
+  // 仅当正文含代码块时才加载精简语言集的 Shiki 高亮器，避免无代码文章与单测承受 200+ 语法开销
+  if (hasCodeBlockCandidate(markdown)) {
+    processor.use(rehypeShiki, {
       theme: 'monokai',
+      langs: SHIKI_LANGS,
       fallbackLanguage: 'text',
       defaultLanguage: 'text',
-    })
-    .use(rehypeWrapScrollContainers)
-    .use(rehypeResponsiveImages, {
-      sourceDir: options.sourceDir ?? process.cwd(),
-      baseurl: siteConfig.baseurl,
     });
+  }
+
+  processor.use(rehypeWrapScrollContainers).use(rehypeResponsiveImages, {
+    sourceDir: options.sourceDir ?? process.cwd(),
+    baseurl: siteConfig.baseurl,
+  });
 
   if (enableSections) {
     processor.use(rehypeSectionProcessor, {
       isPost: options.isPost,
+      title: options.title,
       categories: options.categories ?? [],
       date: options.dateSlash ?? '',
     });
@@ -477,6 +550,7 @@ export async function renderMarkdown(
   return {
     html,
     tocHtml: typeof file.data.tocHtml === 'string' ? file.data.tocHtml : '',
+    headings: Array.isArray(file.data.headings) ? (file.data.headings as string[]) : [],
     hasMermaid,
   };
 }
@@ -493,8 +567,10 @@ export function stripHtmlToExcerpt(html: string, maxLength = 200): string {
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
+    .replace(/&#38;/g, '&')
     .replace(/&#39;/g, "'")
     .replace(/&#x26;/gi, '&')
+    .replace(/&#x27;/gi, "'")
     .replace(/\s+/g, ' ')
     .trim();
 

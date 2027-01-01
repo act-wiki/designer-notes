@@ -1,6 +1,7 @@
 ---
 layout: post
 title: 动作设计参考·角色篇
+robots: noindex, nofollow
 # categories: [游戏开发]
 long-term-maintenance: true
 ---

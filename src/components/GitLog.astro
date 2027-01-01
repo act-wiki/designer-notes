@@ -26,7 +26,7 @@ const summaryText = summary
   ? `（本文编写于${formatGitDateYearMonth(summary.createdAt)}，最后修改于${formatGitDateYearMonth(summary.updatedAt)}，共修改${summary.count}次。）`
   : '';
 ---
-{siteConfig.gitLog && (
+{siteConfig.gitLog && revisions.length > 0 && (
   <div class="git-log-window">
     <pre class="post-log post-content controls__inner git-log"><output>{`~: git log${logLines ? `\n${logLines}` : ''}`}</output></pre>
     <div class="git-log__footer">

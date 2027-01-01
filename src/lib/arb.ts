@@ -13,24 +13,41 @@ export interface ArbRow {
   skills?: string;
 }
 
-let cachedRows: ArbRow[] | null = null;
+const arbRowsCache = new Map<string, ArbRow[]>();
+
+function isDevMode(): boolean {
+  return Boolean((import.meta as ImportMeta & { env?: { DEV?: boolean } }).env?.DEV);
+}
+
+export function resetArbCache(sourceDir?: string): void {
+  if (sourceDir) {
+    arbRowsCache.delete(path.resolve(sourceDir));
+  } else {
+    arbRowsCache.clear();
+  }
+}
 
 function loadArbRows(sourceDir = process.cwd()): ArbRow[] {
-  if (cachedRows) return cachedRows;
-  const csvPath = path.join(sourceDir, '_data', 'ARB.csv');
-  if (!fs.existsSync(csvPath)) {
-    cachedRows = [];
-    return cachedRows;
+  const key = path.resolve(sourceDir);
+  if (!isDevMode() && arbRowsCache.has(key)) {
+    return arbRowsCache.get(key)!;
   }
-  const raw = fs.readFileSync(csvPath, 'utf8');
-  cachedRows = parse(raw, {
-    columns: true,
-    bom: true,
-    relax_quotes: true,
-    relax_column_count: true,
-    skip_empty_lines: true,
-  }) as ArbRow[];
-  return cachedRows;
+  const csvPath = path.join(key, '_data', 'ARB.csv');
+  let rows: ArbRow[] = [];
+  if (fs.existsSync(csvPath)) {
+    const raw = fs.readFileSync(csvPath, 'utf8');
+    rows = parse(raw, {
+      columns: true,
+      bom: true,
+      relax_quotes: true,
+      relax_column_count: true,
+      skip_empty_lines: true,
+    }) as ArbRow[];
+  }
+  if (!isDevMode()) {
+    arbRowsCache.set(key, rows);
+  }
+  return rows;
 }
 
 function escapeHtml(value: string): string {
@@ -42,7 +59,7 @@ function escapeHtml(value: string): string {
 }
 
 function newlineToBr(value: string): string {
-  return value.replace(/\r?\n/g, '<br />');
+  return escapeHtml(value).replace(/\r?\n/g, '<br />');
 }
 
 function isPresent(value: string | undefined): value is string {

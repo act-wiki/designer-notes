@@ -3,186 +3,71 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { siteConfig } from '../config.ts';
 import { getPostRevisions, type PostRevisionData } from './git.ts';
-import { renderMarkdown, stripHtmlToExcerpt, type PostRef } from './markdown.ts';
+import { renderMarkdown, stripHtmlToExcerpt } from './markdown.ts';
+import {
+  formatDateFromValue,
+  normalizeCategories,
+  normalizePermalink,
+  readPostMetaFromFile,
+  walkMarkdownFiles,
+  type PostMeta,
+} from './post-meta.ts';
 import {
   findMissingPostListPaths,
   parsePostListGroups,
   resolvePostListGroups,
 } from './post-lists.ts';
 
-export interface PostMeta extends PostRef {
-  filePath: string;
-  routeSlug: string;
-  dateSlash: string; // YYYY/MM/DD
-  categories: string[];
-  layout: 'post' | 'page';
-  comments: boolean;
-  robots?: string;
-  summary?: string;
-  frontmatter: Record<string, unknown>;
-  rawContent: string;
-}
+export type { PostMeta };
 
 export interface RenderedPost extends PostMeta {
   html: string;
   tocHtml: string;
+  headings: string[];
   excerpt: string;
+  searchExcerpt: string;
   revisionData: PostRevisionData;
 }
 
-const POST_FILENAME_RE = /^(\d{4})-(\d{2})-(\d{2})-(.+)\.md$/;
-
-function walkMarkdownFiles(dir: string): string[] {
-  if (!fs.existsSync(dir)) return [];
-  const results: string[] = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      results.push(...walkMarkdownFiles(full));
-    } else if (entry.isFile() && entry.name.endsWith('.md')) {
-      results.push(full);
-    }
-  }
-  return results;
-}
-
-function normalizeCategories(raw: unknown): string[] {
-  if (Array.isArray(raw)) {
-    return raw.map((c) => String(c).trim()).filter(Boolean);
-  }
-  if (typeof raw === 'string' && raw.trim()) {
-    return raw.trim().split(/\s+/).filter(Boolean);
-  }
-  return [];
-}
-
-function normalizePermalink(permalink: string): string {
-  let normalized = permalink.trim();
-  if (!normalized.startsWith('/')) normalized = `/${normalized}`;
-  if (!normalized.endsWith('/')) normalized = `${normalized}/`;
-  return normalized;
-}
-
-function humanizeSlug(slug: string): string {
-  return slug
-    .replace(/[-_]+/g, ' ')
-    .replace(/\b\w/g, (ch) => ch.toUpperCase());
-}
-
-function formatDateFromValue(val: unknown, fallbackYmd: string): string {
-  if (val instanceof Date && !Number.isNaN(val.getTime())) {
-    const y = val.getUTCFullYear();
-    const m = String(val.getUTCMonth() + 1).padStart(2, '0');
-    const d = String(val.getUTCDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
-  }
-  if (typeof val === 'string') {
-    const m = val.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (m) return `${m[1]}-${m[2]}-${m[3]}`;
-  }
-  return fallbackYmd;
-}
-
-let cachedPostMetas: PostMeta[] | null = null;
-let cachedPostMap: Map<string, PostMeta> | null = null;
-let cachedHomeSections: Array<{ text: string; items: PostMeta[] }> | null = null;
+const postMetasCache = new Map<string, PostMeta[]>();
+const postMapCache = new Map<string, Map<string, PostMeta>>();
+const homeSectionsCache = new Map<string, Array<{ text: string; items: PostMeta[] }>>();
 const renderedCache = new Map<string, Promise<RenderedPost>>();
 
 function isDevMode(): boolean {
   return Boolean((import.meta as ImportMeta & { env?: { DEV?: boolean } }).env?.DEV);
 }
 
-function readPostMetaFromFile(filePath: string, sourceDir: string): PostMeta | null {
-  if (!fs.existsSync(filePath)) return null;
-
-  const basename = path.basename(filePath);
-  const match = basename.match(POST_FILENAME_RE);
-  const relPath = path.relative(sourceDir, filePath).split(path.sep).join('/');
-
-  // 跳过 _posts/TODO/ 目录下的历史草稿与主题示例文件
-  if (relPath.startsWith('_posts/TODO/')) return null;
-
-  const rawFile = fs.readFileSync(filePath, 'utf8');
-
-  let data: Record<string, unknown> = {};
-  let content = rawFile;
-  if (/^---\r?\n/.test(rawFile)) {
-    const parsed = matter(rawFile);
-    data = (parsed.data ?? {}) as Record<string, unknown>;
-    content = parsed.content;
-  }
-
-  // 跳过 _posts/index.md 等首页入口文档以及显式标记为草稿/未发布的文章
-  if (data.layout === 'home') return null;
-  if (data.draft === true || data.published === false) return null;
-
-  let fallbackDate = '';
-  let slug = '';
-  if (match) {
-    const [, year, month, day, matchedSlug] = match;
-    fallbackDate = `${year}-${month}-${day}`;
-    slug = matchedSlug;
+export function clearPostsCaches(sourceDir?: string): void {
+  if (sourceDir) {
+    const key = path.resolve(sourceDir);
+    postMetasCache.delete(key);
+    postMapCache.delete(key);
+    homeSectionsCache.delete(key);
+    for (const cacheKey of renderedCache.keys()) {
+      if (cacheKey.startsWith(`${key}::`)) {
+        renderedCache.delete(cacheKey);
+      }
+    }
   } else {
-    // 允许 _posts/ 顶层无日期前缀文章（如 _posts/collect.md），需在 frontmatter 中显式声明 date
-    const explicitDate = formatDateFromValue(data.date, '');
-    if (!explicitDate) return null;
-    fallbackDate = explicitDate;
-    slug = path.basename(basename, '.md');
+    postMetasCache.clear();
+    postMapCache.clear();
+    homeSectionsCache.clear();
+    renderedCache.clear();
   }
-
-  const date = formatDateFromValue(data.date, fallbackDate);
-  const [dYear, dMonth, dDay] = date.split('-');
-  const url =
-    typeof data.permalink === 'string' && data.permalink.trim()
-      ? normalizePermalink(data.permalink)
-      : `/${dYear}/${dMonth}/${dDay}/${slug}/`;
-
-  const title =
-    typeof data.title === 'string' && data.title.trim()
-      ? data.title.trim()
-      : humanizeSlug(slug);
-
-  const rawRedirect =
-    typeof data.redirect_to === 'string' && data.redirect_to.trim()
-      ? data.redirect_to.trim()
-      : content.match(/window\.location\.replace\(\s*['"]([^'"]+)['"]\s*\)/)?.[1]?.trim();
-  const redirectTo = rawRedirect || undefined;
-
-  return {
-    filePath,
-    relPath,
-    title,
-    url,
-    routeSlug: url.replace(/^\/|\/$/g, ''),
-    date,
-    dateSlash: `${dYear}/${dMonth}/${dDay}`,
-    categories: normalizeCategories(data.categories),
-    layout: data.layout === 'page' ? 'page' : 'post',
-    pro: Boolean(data.pro),
-    comments: redirectTo ? false : data.comments !== false,
-    robots:
-      typeof data.robots === 'string'
-        ? data.robots
-        : redirectTo
-          ? 'noindex, nofollow'
-          : undefined,
-    summary: typeof data.summary === 'string' ? data.summary : undefined,
-    redirectTo,
-    frontmatter: data,
-    rawContent: content,
-  };
 }
 
 export function getAllPostMetas(sourceDir = process.cwd()): PostMeta[] {
+  const key = path.resolve(sourceDir);
   const useCache = !isDevMode();
-  if (useCache && cachedPostMetas) return cachedPostMetas;
+  if (useCache && postMetasCache.has(key)) return postMetasCache.get(key)!;
 
-  const postsDir = path.join(sourceDir, '_posts');
+  const postsDir = path.join(key, '_posts');
   const files = walkMarkdownFiles(postsDir);
   const posts: PostMeta[] = [];
 
   for (const filePath of files) {
-    const meta = readPostMetaFromFile(filePath, sourceDir);
+    const meta = readPostMetaFromFile(filePath, key);
     if (meta) posts.push(meta);
   }
 
@@ -193,19 +78,20 @@ export function getAllPostMetas(sourceDir = process.cwd()): PostMeta[] {
   });
 
   if (useCache) {
-    cachedPostMetas = posts;
-    cachedPostMap = new Map(posts.map((p) => [p.relPath, p]));
+    postMetasCache.set(key, posts);
+    postMapCache.set(key, new Map(posts.map((p) => [p.relPath, p])));
   }
   return posts;
 }
 
 export function getPostMap(sourceDir = process.cwd()): Map<string, PostMeta> {
+  const key = path.resolve(sourceDir);
   if (isDevMode()) {
-    const posts = getAllPostMetas(sourceDir);
+    const posts = getAllPostMetas(key);
     return new Map(posts.map((p) => [p.relPath, p]));
   }
-  if (!cachedPostMap) getAllPostMetas(sourceDir);
-  return cachedPostMap!;
+  if (!postMapCache.has(key)) getAllPostMetas(key);
+  return postMapCache.get(key)!;
 }
 
 /**
@@ -214,20 +100,21 @@ export function getPostMap(sourceDir = process.cwd()): Map<string, PostMeta> {
 export function getHomeSections(
   sourceDir = process.cwd()
 ): Array<{ text: string; items: PostMeta[] }> {
+  const key = path.resolve(sourceDir);
   const useCache = !isDevMode();
-  if (useCache && cachedHomeSections) return cachedHomeSections;
+  if (useCache && homeSectionsCache.has(key)) return homeSectionsCache.get(key)!;
 
-  const indexPath = path.join(sourceDir, '_posts', 'index.md');
+  const indexPath = path.join(key, '_posts', 'index.md');
   if (!fs.existsSync(indexPath)) {
     const empty: Array<{ text: string; items: PostMeta[] }> = [];
-    if (useCache) cachedHomeSections = empty;
+    if (useCache) homeSectionsCache.set(key, empty);
     return empty;
   }
 
   const parsed = matter(fs.readFileSync(indexPath, 'utf8'));
   const groups = parsePostListGroups(parsed.data?.lists);
-  const resolved = resolvePostListGroups(groups, getPostMap(sourceDir));
-  if (useCache) cachedHomeSections = resolved;
+  const resolved = resolvePostListGroups(groups, getPostMap(key));
+  if (useCache) homeSectionsCache.set(key, resolved);
   return resolved;
 }
 
@@ -238,10 +125,11 @@ export function validateAllPostLists(
   sourceDir = process.cwd(),
   listFiles = ['_posts/index.md', '_posts/collect.md']
 ): Array<{ file: string; group: string; relPath: string }> {
-  const postMap = getPostMap(sourceDir);
+  const key = path.resolve(sourceDir);
+  const postMap = getPostMap(key);
   const missing: Array<{ file: string; group: string; relPath: string }> = [];
   for (const relFile of listFiles) {
-    const fullPath = path.join(sourceDir, relFile);
+    const fullPath = path.join(key, relFile);
     if (!fs.existsSync(fullPath)) continue;
     const parsed = matter(fs.readFileSync(fullPath, 'utf8'));
     const groups = parsePostListGroups(parsed.data?.lists);
@@ -254,57 +142,71 @@ export function validateAllPostLists(
 
 export async function renderPost(
   meta: PostMeta,
-  sourceDir = process.cwd()
+  sourceDir = process.cwd(),
+  options: { includeRevisions?: boolean } = {}
 ): Promise<RenderedPost> {
+  const key = path.resolve(sourceDir);
+  const includeRevisions = options.includeRevisions ?? true;
   const useCache = !isDevMode();
+
+  const fullKey = `${key}::${meta.relPath}::rev=1`;
+  const noRevKey = `${key}::${meta.relPath}::rev=0`;
+
   if (useCache) {
-    const existing = renderedCache.get(meta.relPath);
-    if (existing) return existing;
+    if (renderedCache.has(fullKey)) return renderedCache.get(fullKey)!;
+    if (!includeRevisions && renderedCache.has(noRevKey)) return renderedCache.get(noRevKey)!;
   }
 
+  const cacheKey = includeRevisions ? fullKey : noRevKey;
   const promise = (async () => {
     // 开发模式下从磁盘实时重读，避免 Astro getStaticPaths 缓存旧 frontmatter/正文
     const freshMeta = isDevMode()
-      ? readPostMetaFromFile(meta.filePath, sourceDir) ?? meta
+      ? readPostMetaFromFile(meta.filePath, key) ?? meta
       : meta;
-    const postMap = getPostMap(sourceDir);
+    const isRedirect = Boolean(freshMeta.redirectTo);
+    const shouldIncludeRevisions = includeRevisions && !isRedirect;
+    const postMap = getPostMap(key);
     const rendered = await renderMarkdown(freshMeta.rawContent, {
       isPost: freshMeta.layout === 'post',
-      enableSections: true,
+      enableSections: !isRedirect,
+      title: freshMeta.title,
       categories: freshMeta.categories,
       dateSlash: freshMeta.dateSlash,
       frontmatter: freshMeta.frontmatter,
       postMap,
-      sourceDir,
+      sourceDir: key,
     });
 
-    const revisionData = getPostRevisions(sourceDir, freshMeta.filePath, {
-      enabled: siteConfig.gitLog,
-      maxCount: siteConfig.revision?.maxCount,
-    });
+    const revisionData = shouldIncludeRevisions
+      ? getPostRevisions(key, freshMeta.filePath, {
+          enabled: siteConfig.gitLog,
+          maxCount: siteConfig.revision?.maxCount,
+        })
+      : { revisions: null, summary: null };
 
     return {
       ...freshMeta,
       html: rendered.html,
       tocHtml: rendered.tocHtml,
+      headings: rendered.headings,
       excerpt: stripHtmlToExcerpt(rendered.html, 200),
+      searchExcerpt: stripHtmlToExcerpt(rendered.html, 600),
       revisionData,
     };
   })();
 
   if (useCache) {
-    renderedCache.set(meta.relPath, promise);
+    renderedCache.set(cacheKey, promise);
   }
   return promise;
 }
 
-export async function getAllRenderedPosts(sourceDir = process.cwd()): Promise<RenderedPost[]> {
+export async function getAllRenderedPosts(
+  sourceDir = process.cwd(),
+  options: { includeRevisions?: boolean } = {}
+): Promise<RenderedPost[]> {
   const metas = getAllPostMetas(sourceDir);
-  const results: RenderedPost[] = [];
-  for (const meta of metas) {
-    results.push(await renderPost(meta, sourceDir));
-  }
-  return results;
+  return Promise.all(metas.map((meta) => renderPost(meta, sourceDir, options)));
 }
 
 export interface RenderedStandalonePage {
@@ -317,6 +219,7 @@ export interface RenderedStandalonePage {
   robots?: string;
   html: string;
   tocHtml: string;
+  headings: string[];
   revisionData: PostRevisionData;
 }
 
@@ -324,7 +227,8 @@ export async function renderStandaloneMarkdownFile(
   relFilePath: string,
   sourceDir = process.cwd()
 ): Promise<RenderedStandalonePage> {
-  const filePath = path.join(sourceDir, relFilePath);
+  const key = path.resolve(sourceDir);
+  const filePath = path.join(key, relFilePath);
   const rawFile = fs.readFileSync(filePath, 'utf8');
   const parsed = matter(rawFile);
   const data = (parsed.data ?? {}) as Record<string, unknown>;
@@ -333,6 +237,7 @@ export async function renderStandaloneMarkdownFile(
   const dateYmd = data.date ? formatDateFromValue(data.date, '') : '';
   const dateSlash = dateYmd ? dateYmd.replace(/-/g, '/') : '';
   const categories = normalizeCategories(data.categories);
+  const title = typeof data.title === 'string' ? data.title : '';
   const url =
     typeof data.permalink === 'string' && data.permalink.trim()
       ? normalizePermalink(data.permalink)
@@ -341,16 +246,16 @@ export async function renderStandaloneMarkdownFile(
   const rendered = await renderMarkdown(parsed.content, {
     isPost: layout === 'post',
     enableSections: layout === 'post' || layout === 'page',
+    title,
     categories,
     dateSlash,
     frontmatter: data,
-    postMap: getPostMap(sourceDir),
-    sourceDir,
+    postMap: getPostMap(key),
+    sourceDir: key,
   });
 
-  // 与 Jekyll log.rb 行为一致：页面（pages）不生成 revisions
   return {
-    title: typeof data.title === 'string' ? data.title : '',
+    title,
     url,
     layout,
     dateSlash,
@@ -359,6 +264,7 @@ export async function renderStandaloneMarkdownFile(
     robots: typeof data.robots === 'string' ? data.robots : undefined,
     html: rendered.html,
     tocHtml: rendered.tocHtml,
+    headings: rendered.headings,
     revisionData: { revisions: null, summary: null },
   };
 }

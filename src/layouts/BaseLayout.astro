@@ -14,7 +14,7 @@ export interface Props {
   tocHtml?: string;
   robots?: string;
   publishedDate?: string;
-  redirectTo?: string;
+  modifiedDate?: string;
   hasComments?: boolean;
 }
 
@@ -26,7 +26,7 @@ const {
   tocHtml = '',
   robots,
   publishedDate,
-  redirectTo,
+  modifiedDate,
   hasComments = false,
 } = Astro.props;
 
@@ -43,7 +43,7 @@ const showTocSidebar = (layoutType === 'post' || layoutType === 'page') && Boole
     robots={robots}
     type={layoutType === 'post' ? 'article' : 'website'}
     publishedDate={publishedDate}
-    redirectTo={redirectTo}
+    modifiedDate={modifiedDate}
     hasComments={hasComments}
   />
 
@@ -76,16 +76,6 @@ const showTocSidebar = (layoutType === 'post' || layoutType === 'page') && Boole
         <aside class="outline-sidebar toc-sidebar" aria-hidden="true"></aside>
       )}
     </div>
-    <script is:inline src="/assets/js/header.js" defer></script>
-    {hasSidebar && (
-      <>
-        <script is:inline src="/assets/js/search.js" defer></script>
-        <script is:inline src="/assets/js/sidebar.js" defer></script>
-        <script is:inline src="/assets/js/toc-sidebar.js" defer></script>
-        <script is:inline src="/assets/js/post-format.js" defer></script>
-        <script is:inline src="/assets/js/lightbox.js" defer></script>
-        <script is:inline src="/assets/js/enhance.js" defer></script>
-      </>
-    )}
+    <script src="../scripts/main.ts"></script>
   </body>
 </html>

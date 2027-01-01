@@ -131,7 +131,7 @@ function resolveLegacyEntries(
         'git',
         [
           '-C',
-          resolvedSource,
+          gitTopLevel,
           '-c',
           'core.quotepath=false',
           'log',
@@ -183,7 +183,7 @@ function getAllRevisions(sourceDir: string, filePath: string): RevisionEntry[] {
     try {
       output = execFileSync(
         'git',
-        ['-C', resolvedSource, 'log', '--follow', '--pretty=%H%x1f%ci%x1f%an%x1f%s', '--', relPath],
+        ['-C', gitTopLevel, 'log', '--follow', '--pretty=%H%x1f%ci%x1f%an%x1f%s', '--', relPath],
         {
           encoding: 'utf8',
           stdio: ['ignore', 'pipe', 'ignore'],

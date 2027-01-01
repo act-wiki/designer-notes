@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import GitLog from '../components/GitLog.astro';
 import Disqus from '../components/Disqus.astro';
 import { renderStandaloneMarkdownFile } from '../lib/posts.ts';
 
@@ -15,6 +14,5 @@ const page = await renderStandaloneMarkdownFile('src/data/pages/project.md');
   hasComments={page.comments}
 >
   <Fragment set:html={page.html} />
-  <GitLog revisionData={page.revisionData} />
   <Disqus url={page.url} enabled={page.comments} />
 </BaseLayout>

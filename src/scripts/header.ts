@@ -1,5 +1,5 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const header = document.querySelector('header');
+export function initHeader(): void {
+  const header = document.querySelector<HTMLElement>('header');
   if (!header) return;
 
   // 与 tokens/responsive 的宽屏三栏断点 - 1px（1319px）保持一致
@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let lastScrollY = Math.max(0, window.scrollY);
   let ticking = false;
 
-  function update() {
+  const update = () => {
     ticking = false;
     const currentScrollY = Math.max(0, window.scrollY);
 
@@ -29,15 +29,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     header.classList.toggle('header-hidden', delta > 0);
     lastScrollY = currentScrollY;
-  }
+  };
 
-  function onScroll() {
+  const onScroll = () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(update);
-  }
+  };
 
   window.addEventListener('scroll', onScroll, { passive: true });
   media.addEventListener('change', update);
   update();
-});
+}

@@ -1,24 +1,27 @@
-function setTocVisibility(sidebarToc, visible, scheduleAutoFit, syncActiveHeading) {
+function setTocVisibility(
+  sidebarToc: HTMLElement,
+  visible: boolean,
+  scheduleAutoFit?: (force?: boolean) => void,
+  syncActiveHeading?: () => void
+): void {
   sidebarToc.classList.toggle('visible', visible);
   sidebarToc.setAttribute('aria-hidden', String(!visible));
   sidebarToc.inert = !visible;
   if (visible) {
-    if (scheduleAutoFit) scheduleAutoFit();
-    if (syncActiveHeading) syncActiveHeading();
+    scheduleAutoFit?.();
+    syncActiveHeading?.();
   }
 }
 
-function initTocSidebar(scheduleAutoFit, syncActiveHeading) {
+function initTocVisibilityObserver(
+  scheduleAutoFit?: (force?: boolean) => void,
+  syncActiveHeading?: () => void
+): void {
   const inlineToc = document.getElementById('toc-inline');
   const sidebarToc = document.getElementById('toc-sidebar');
   if (!inlineToc || !sidebarToc) return;
 
-  if (inlineToc.hidden) {
-    setTocVisibility(sidebarToc, true, scheduleAutoFit, syncActiveHeading);
-    return;
-  }
-
-  if (!window.IntersectionObserver) {
+  if (inlineToc.hidden || !window.IntersectionObserver) {
     setTocVisibility(sidebarToc, true, scheduleAutoFit, syncActiveHeading);
     return;
   }
@@ -34,45 +37,77 @@ function initTocSidebar(scheduleAutoFit, syncActiveHeading) {
   observer.observe(inlineToc);
 }
 
-function initTocActiveHeading() {
-  const sidebarToc = document.getElementById('toc-sidebar');
-  if (!sidebarToc) return null;
+function createActiveVisibilityKeeper(sidebarToc: HTMLElement): (active: HTMLElement | null) => void {
+  let scrolling = false;
 
-  const links = Array.from(sidebarToc.querySelectorAll('.toc-nav a[href^="#"]'));
+  return (active) => {
+    if (scrolling || !active || !sidebarToc.classList.contains('toc-sidebar--overflowing')) return;
+
+    const sidebarRect = sidebarToc.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    const gap = 32;
+
+    if (activeRect.top < sidebarRect.top + gap) {
+      scrolling = true;
+      sidebarToc.scrollBy({ top: activeRect.top - sidebarRect.top - gap, behavior: 'instant' });
+      requestAnimationFrame(() => {
+        scrolling = false;
+      });
+    } else if (activeRect.bottom > sidebarRect.bottom - gap) {
+      scrolling = true;
+      sidebarToc.scrollBy({ top: activeRect.bottom - sidebarRect.bottom + gap, behavior: 'instant' });
+      requestAnimationFrame(() => {
+        scrolling = false;
+      });
+    }
+  };
+}
+
+function initTocActiveHeading(): (() => void) | undefined {
+  const sidebarToc = document.getElementById('toc-sidebar');
+  if (!sidebarToc) return undefined;
+
+  const keepActiveVisible = createActiveVisibilityKeeper(sidebarToc);
+  const links = Array.from(sidebarToc.querySelectorAll<HTMLAnchorElement>('.toc-nav a[href^="#"]'));
   const items = links
     .map((link) => {
-      const rawHash = link.getAttribute('href').slice(1);
+      const rawHash = (link.getAttribute('href') ?? '').slice(1);
       let id = rawHash;
       try {
         id = decodeURIComponent(rawHash);
-      } catch (_) {}
+      } catch {
+        // ignore malformed percent sequence
+      }
       const heading = document.getElementById(id);
       return heading ? { id, link, heading } : null;
     })
-    .filter(Boolean);
+    .filter((item): item is { id: string; link: HTMLAnchorElement; heading: HTMLElement } => Boolean(item));
 
-  if (!items.length) return null;
+  if (!items.length) return undefined;
 
   let currentId = '';
-  let lockedId = null;
-  let lockTimer = null;
+  let lockedId: string | null = null;
+  let lockTimer: ReturnType<typeof setTimeout> | undefined;
   let ticking = false;
 
-  function setActive(id) {
+  const setActive = (id: string) => {
     if (!id || id === currentId) return;
     currentId = id;
+    let activeLink: HTMLAnchorElement | null = null;
     items.forEach((item) => {
       const isActive = item.id === id;
       item.link.classList.toggle('active', isActive);
       if (isActive) {
         item.link.setAttribute('aria-current', 'location');
+        activeLink = item.link;
       } else {
         item.link.removeAttribute('aria-current');
       }
     });
-  }
+    keepActiveVisible(activeLink);
+  };
 
-  function computeActiveId() {
+  const computeActiveId = (): string => {
     if (lockedId && items.some((item) => item.id === lockedId)) {
       return lockedId;
     }
@@ -83,7 +118,6 @@ function initTocActiveHeading() {
     const atBottom = scrollY > 0 && scrollY + viewportH >= docHeight - 24;
 
     if (atBottom) {
-      // 滚到页底时，激活最后一个已进入视口或位于视口上方的章节标题
       for (let i = items.length - 1; i >= 0; i--) {
         if (items[i].heading.getBoundingClientRect().top <= viewportH - 16) {
           return items[i].id;
@@ -102,38 +136,40 @@ function initTocActiveHeading() {
       }
     }
     return active;
-  }
+  };
 
-  function sync() {
+  const sync = () => {
     ticking = false;
     setActive(computeActiveId());
-  }
+  };
 
-  function onScroll() {
+  const onScroll = () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(sync);
-  }
+  };
 
-  function lockHashTarget(rawHash) {
+  const lockHashTarget = (rawHash: string | null) => {
     if (!rawHash || !rawHash.startsWith('#')) return;
     let id = rawHash.slice(1);
     try {
       id = decodeURIComponent(id);
-    } catch (_) {}
+    } catch {
+      // ignore malformed percent sequence
+    }
     if (!items.some((item) => item.id === id)) return;
 
     lockedId = id;
     setActive(id);
-    clearTimeout(lockTimer);
+    if (lockTimer) clearTimeout(lockTimer);
     lockTimer = setTimeout(() => {
       lockedId = null;
     }, 800);
-  }
+  };
 
-  // 点击任意目录链接或地址栏 hash 变化时立即同步激活项
   document.addEventListener('click', (event) => {
-    const link = event.target.closest('.toc-nav a[href^="#"]');
+    const target = event.target as HTMLElement | null;
+    const link = target?.closest<HTMLAnchorElement>('.toc-nav a[href^="#"]');
     if (!link) return;
     lockHashTarget(link.getAttribute('href'));
   });
@@ -173,38 +209,34 @@ function initTocActiveHeading() {
  * 始终保持垂直居中与统一阅读质感，根据目录条目数与视口高度通过二分自动求取
  * 「一屏内完整展示、无需翻屏」的最大舒适间距；仅极端矮屏兜底允许滚动。
  */
-function initTocAutoFit() {
+function initTocAutoFit(): ((force?: boolean) => void) | undefined {
   const sidebarToc = document.getElementById('toc-sidebar');
-  if (!sidebarToc) return;
+  if (!sidebarToc) return undefined;
 
-  var scheduled = false;
-  var forceNext = true;
-  var lastWidth = 0;
-  var lastHeight = 0;
+  let scheduled = false;
+  let forceNext = true;
+  let lastWidth = 0;
+  let lastHeight = 0;
 
-  function applyDensity(t) {
-    var lerp = function (min, max) {
-      return min + (max - min) * t;
-    };
-    var fontRatio = t >= 0.2 ? 1 : t / 0.2;
-    var fontSize = 11 + (12.5 - 11) * fontRatio;
-    sidebarToc.style.setProperty('--toc-font-size', fontSize.toFixed(2) + 'px');
+  const applyDensity = (t: number) => {
+    const lerp = (min: number, max: number) => min + (max - min) * t;
+    const fontRatio = t >= 0.2 ? 1 : t / 0.2;
+    const fontSize = 11 + (12.5 - 11) * fontRatio;
+    sidebarToc.style.setProperty('--toc-font-size', `${fontSize.toFixed(2)}px`);
     sidebarToc.style.setProperty('--toc-line-height', lerp(1.18, 1.44).toFixed(3));
-    sidebarToc.style.setProperty('--toc-item-top', lerp(1, 7).toFixed(2) + 'px');
-    sidebarToc.style.setProperty('--toc-item-bottom', lerp(0.5, 3).toFixed(2) + 'px');
-    sidebarToc.style.setProperty('--toc-group-gap', lerp(2, 16).toFixed(2) + 'px');
-    sidebarToc.style.setProperty('--toc-root-gap', lerp(6, 26).toFixed(2) + 'px');
-    sidebarToc.style.setProperty('--toc-pad-y', lerp(14, 48).toFixed(1) + 'px');
-  }
+    sidebarToc.style.setProperty('--toc-item-top', `${lerp(1, 7).toFixed(2)}px`);
+    sidebarToc.style.setProperty('--toc-item-bottom', `${lerp(0.5, 3).toFixed(2)}px`);
+    sidebarToc.style.setProperty('--toc-group-gap', `${lerp(2, 16).toFixed(2)}px`);
+    sidebarToc.style.setProperty('--toc-root-gap', `${lerp(6, 26).toFixed(2)}px`);
+    sidebarToc.style.setProperty('--toc-pad-y', `${lerp(14, 48).toFixed(1)}px`);
+  };
 
-  function fitsViewport() {
-    return sidebarToc.scrollHeight <= sidebarToc.clientHeight + 1;
-  }
+  const fitsViewport = () => sidebarToc.scrollHeight <= sidebarToc.clientHeight + 1;
 
-  function updateDensity() {
+  const updateDensity = () => {
     scheduled = false;
-    var width = sidebarToc.offsetWidth;
-    var height = sidebarToc.offsetHeight;
+    const width = sidebarToc.offsetWidth;
+    const height = sidebarToc.offsetHeight;
     if (width === 0 || height === 0) {
       lastWidth = 0;
       lastHeight = 0;
@@ -234,10 +266,10 @@ function initTocAutoFit() {
       return;
     }
 
-    var lo = 0;
-    var hi = 1;
-    for (var i = 0; i < 6; i++) {
-      var mid = (lo + hi) * 0.5;
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 6; i++) {
+      const mid = (lo + hi) * 0.5;
       applyDensity(mid);
       if (fitsViewport()) {
         lo = mid;
@@ -246,80 +278,36 @@ function initTocAutoFit() {
       }
     }
     applyDensity(lo);
-  }
+  };
 
-  function scheduleAutoFit(force) {
+  const scheduleAutoFit = (force?: boolean) => {
     if (force === true) forceNext = true;
     if (scheduled) return;
     scheduled = true;
     requestAnimationFrame(updateDensity);
-  }
+  };
 
   scheduleAutoFit(true);
-  window.addEventListener('resize', function () {
-    scheduleAutoFit(false);
-  }, { passive: true });
+  window.addEventListener('resize', () => scheduleAutoFit(false), { passive: true });
 
   if (window.ResizeObserver) {
-    var resizeObserver = new ResizeObserver(function () {
-      scheduleAutoFit(false);
-    });
+    const resizeObserver = new ResizeObserver(() => scheduleAutoFit(false));
     try {
       resizeObserver.observe(sidebarToc, { box: 'border-box' });
-    } catch (_) {
+    } catch {
       resizeObserver.observe(sidebarToc);
     }
   }
 
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () {
-      scheduleAutoFit(true);
-    });
-  }
+  document.fonts?.ready.then(() => {
+    scheduleAutoFit(true);
+  });
 
   return scheduleAutoFit;
 }
 
-function initTocActiveVisibility() {
-  const sidebarToc = document.getElementById('toc-sidebar');
-  if (!sidebarToc || !window.MutationObserver) return;
-
-  var scrolling = false;
-
-  function keepActiveVisible() {
-    if (scrolling) return;
-    const active = sidebarToc.querySelector('.toc-nav a.active');
-    if (!active || !sidebarToc.classList.contains('toc-sidebar--overflowing')) return;
-
-    const sidebarRect = sidebarToc.getBoundingClientRect();
-    const activeRect = active.getBoundingClientRect();
-    const topGap = 32;
-    const bottomGap = 32;
-
-    if (activeRect.top < sidebarRect.top + topGap) {
-      scrolling = true;
-      sidebarToc.scrollBy({ top: activeRect.top - sidebarRect.top - topGap, behavior: 'instant' });
-      requestAnimationFrame(function () {
-        scrolling = false;
-      });
-    } else if (activeRect.bottom > sidebarRect.bottom - bottomGap) {
-      scrolling = true;
-      sidebarToc.scrollBy({ top: activeRect.bottom - sidebarRect.bottom + bottomGap, behavior: 'instant' });
-      requestAnimationFrame(function () {
-        scrolling = false;
-      });
-    }
-  }
-
-  const observer = new MutationObserver(keepActiveVisible);
-  sidebarToc.querySelectorAll('.toc-nav a').forEach((link) => {
-    observer.observe(link, { attributes: true, attributeFilter: ['class'] });
-  });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
+export function initTocSidebar(): void {
   const scheduleAutoFit = initTocAutoFit();
   const syncActiveHeading = initTocActiveHeading();
-  initTocSidebar(scheduleAutoFit, syncActiveHeading);
-  initTocActiveVisibility();
-});
+  initTocVisibilityObserver(scheduleAutoFit, syncActiveHeading);
+}
