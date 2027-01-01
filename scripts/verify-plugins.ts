@@ -260,7 +260,7 @@ withTempDir('responsive-plugin-', (dir) => {
   assert.match(String(file.data.tocHtml), /href="#s1-1"/, 'Sidebar TOC should include nested headings');
   assert.deepEqual(file.data.headings, ['Sec 1', 'Sub 1'], 'Searchable headings should collect h2-h4');
 
-  // No-H1 post: do NOT synthesize extra <h1>, still emit #pro and visible #toc-inline before first section
+  // No-H1 post: do NOT synthesize <h1>, do NOT emit #pro or #toc-inline; keep sidebar TOC intact
   const noH1Input = '<p>Lead intro</p><!--more--><h2 id="a">Part A</h2><p>Body</p>';
   const noH1File = unified()
     .use(remarkParse)
@@ -271,15 +271,15 @@ withTempDir('responsive-plugin-', (dir) => {
     .processSync(noH1Input);
   const noH1Html = String(noH1File);
   assert.equal(noH1Html.includes('<h1'), false, 'No-H1 post must not synthesize extra <h1>');
-  assert.match(noH1Html, /id="pro"/, 'No-H1 post must still render #pro badges');
-  assert.match(noH1Html, /<div class="inline-outline toc-inline" id="toc-inline">/, 'Inline TOC must be visible');
-  assert.ok(noH1Html.indexOf('id="toc-inline"') < noH1Html.indexOf('<section class="content-section">'));
+  assert.equal(noH1Html.includes('id="pro"'), false, 'No-H1 post must not emit #pro badges');
+  assert.equal(noH1Html.includes('id="toc-inline"'), false, 'No-H1 post must not emit #toc-inline');
+  assert.match(noH1Html, /<span class="heading-counter">1\.<\/span>/, 'No-H1 heading should still be numbered');
   assert.equal(
     String(noH1File.data.tocHtml),
     '<ul><li><a href="#a" data-toc-num="1">Part A</a></li></ul>'
   );
 
-  // Skipped heading level (only H3 without H1/H2, like gamefeeling.md): normalize depth to 1. instead of 0.1.
+  // Skipped heading level (only H3 without H1/H2, like gamefeeling.md): normalize depth to 1. instead of 0.1., no #pro or #toc-inline
   const skippedH2File = unified()
     .use(remarkParse)
     .use(remarkRehype, { allowDangerousHtml: true })
@@ -289,6 +289,8 @@ withTempDir('responsive-plugin-', (dir) => {
     .processSync('<h3 id="only-h3">动作向左</h3><p>Body</p>');
   const skippedH2Html = String(skippedH2File);
   assert.equal(skippedH2Html.includes('<h1'), false, 'Must not synthesize extra <h1>');
+  assert.equal(skippedH2Html.includes('id="pro"'), false, 'Must not emit #pro badges without <h1>');
+  assert.equal(skippedH2Html.includes('id="toc-inline"'), false, 'Must not emit #toc-inline without <h1>');
   assert.equal(skippedH2Html.includes('0.1.'), false, 'Skipped H2 must not produce 0.1. counter');
   assert.match(skippedH2Html, /<span class="heading-counter">1\.<\/span>/);
   assert.match(String(skippedH2File.data.tocHtml), /data-toc-num="1"/);

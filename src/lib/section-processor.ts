@@ -267,7 +267,6 @@ export function rehypeSectionProcessor(options: SectionProcessorOptions) {
   return (tree: Root, file: VFile) => {
     const bodyNodes = [...tree.children];
     const hasHeading = bodyNodes.some((n) => isHeading(n));
-    const hasH1 = bodyNodes.some((n) => isHeading(n) && headingLevel(n) === 1);
 
     if (!hasHeading) {
       file.data.tocHtml = '';
@@ -384,14 +383,6 @@ export function rehypeSectionProcessor(options: SectionProcessorOptions) {
             if (inlineToc) output.push(inlineToc);
           }
         } else {
-          if (!hasH1 && !metaInserted) {
-            metaInserted = true;
-            if (options.isPost) {
-              output.push(buildProElement(options.categories ?? [], options.date ?? ''));
-            }
-            const inlineToc = buildInlineTocElement(toc, false);
-            if (inlineToc) output.push(inlineToc);
-          }
           flush();
           current = { heading: node, nodes: [] };
         }

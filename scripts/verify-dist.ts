@@ -209,20 +209,23 @@ assert.equal(homeHtml.includes('id="search-input"'), false, 'Home page must not 
 assert.match(homeHtml, /"@type":"WebSite"/, 'Home page must emit WebSite JSON-LD');
 
 const resumeHtml = fs.readFileSync(path.join(distDir, 'Resume', 'index.html'), 'utf8');
-assert.equal(resumeHtml.includes('id="disqus_thread"'), false, 'Resume must not render Disqus');
+assert.equal(resumeHtml.includes('id="disqus_thread"'), true, 'Resume must render Disqus comments');
 assert.equal(resumeHtml.includes('git-log-window'), false, 'Resume must not render empty git-log');
 assert.match(resumeHtml, /"@type":"WebPage"/, 'Resume page must emit WebPage JSON-LD');
 
 const projectHtml = fs.readFileSync(path.join(distDir, 'project', 'index.html'), 'utf8');
 assert.equal(projectHtml.includes('git-log-window'), false, 'Project page must not render empty git-log');
 assert.equal(projectHtml.includes('<h1'), false, 'Project page must not synthesize extra H1');
-assert.match(projectHtml, /<div class="inline-outline toc-inline" id="toc-inline">/, 'Project page must render visible inline TOC');
+assert.equal(projectHtml.includes('id="pro"'), false, 'Project page without H1 must not render PRO badges');
+assert.equal(projectHtml.includes('id="toc-inline"'), false, 'Project page without H1 must not render inline TOC');
+assert.match(projectHtml, /id="toc-sidebar"[\s\S]*data-toc-num="1"/, 'Project page must keep sidebar TOC');
 assert.match(projectHtml, /"@type":"WebPage"/, 'Project page must emit WebPage JSON-LD');
 
 const vocabHtml = fs.readFileSync(path.join(distDir, '2018', '10', '08', 'game_design_vocabulary', 'index.html'), 'utf8');
 assert.equal(vocabHtml.includes('<h1'), false, 'No-H1 post must not synthesize extra H1');
-assert.match(vocabHtml, /id="pro"/, 'No-H1 post must render PRO badges');
-assert.match(vocabHtml, /<div class="inline-outline toc-inline" id="toc-inline">/, 'No-H1 post must render visible inline TOC');
+assert.equal(vocabHtml.includes('id="pro"'), false, 'No-H1 post must not render PRO badges');
+assert.equal(vocabHtml.includes('id="toc-inline"'), false, 'No-H1 post must not render inline TOC');
+assert.match(vocabHtml, /id="toc-sidebar"[\s\S]*data-toc-num="1"/, 'No-H1 post must keep sidebar TOC');
 
 const collectHtml = fs.readFileSync(path.join(distDir, '2025', '07', '05', 'collect', 'index.html'), 'utf8');
 assert.equal(collectHtml.includes('<h1'), false, 'Zero-heading collect archive must not synthesize extra H1');

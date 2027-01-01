@@ -19,9 +19,9 @@ function initTocVisibilityObserver(
 ): void {
   const inlineToc = document.getElementById('toc-inline');
   const sidebarToc = document.getElementById('toc-sidebar');
-  if (!inlineToc || !sidebarToc) return;
+  if (!sidebarToc) return;
 
-  if (inlineToc.hidden || !window.IntersectionObserver) {
+  if (!inlineToc || inlineToc.hidden || !window.IntersectionObserver) {
     setTocVisibility(sidebarToc, true, scheduleAutoFit, syncActiveHeading);
     return;
   }
