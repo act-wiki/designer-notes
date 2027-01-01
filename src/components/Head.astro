@@ -1,12 +1,16 @@
 ---
 import { siteConfig } from '../config.ts';
 
+export type SchemaPageType = 'WebSite' | 'BlogPosting' | 'WebPage' | 'none';
+
 export interface Props {
   title: string;
   description?: string;
   url: string;
   robots?: string;
   type?: 'website' | 'article';
+  schemaType?: SchemaPageType;
+  isErrorPage?: boolean;
   publishedDate?: string;
   modifiedDate?: string;
   image?: string;
@@ -19,6 +23,8 @@ const {
   url,
   robots,
   type = 'website',
+  schemaType = type === 'article' ? 'BlogPosting' : 'WebSite',
+  isErrorPage = false,
   publishedDate,
   modifiedDate,
   image,
@@ -29,8 +35,10 @@ const isProd = import.meta.env.PROD;
 
 const canonicalUrl = new URL(url, siteConfig.url).toString();
 const ogImageUrl = new URL(image || '/assets/img/logo.2.png', siteConfig.url).toString();
+const effectiveSchemaType: SchemaPageType = isErrorPage ? 'none' : schemaType;
+
 const jsonLd =
-  type === 'article'
+  effectiveSchemaType === 'BlogPosting'
     ? {
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
@@ -49,15 +57,29 @@ const jsonLd =
           '@id': canonicalUrl,
         },
       }
-    : {
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: siteConfig.title,
-        headline: title,
-        description,
-        url: canonicalUrl,
-      };
-const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+    : effectiveSchemaType === 'WebPage'
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: title,
+          description,
+          url: canonicalUrl,
+          isPartOf: {
+            '@type': 'WebSite',
+            name: siteConfig.title,
+            url: siteConfig.url,
+          },
+        }
+      : effectiveSchemaType === 'WebSite'
+        ? {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: siteConfig.title,
+            description,
+            url: canonicalUrl,
+          }
+        : null;
+const jsonLdString = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
 ---
 <head>
   <meta charset="utf-8" />
@@ -73,13 +95,9 @@ const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   {isProd && <link rel="preconnect" href="https://www.clarity.ms" />}
   {hasComments && <link rel="preconnect" href={`https://${siteConfig.disqus.shortname}.disqus.com`} />}
 
-  <!-- 字体异步加载，加载完成后切换 rel 为 stylesheet -->
-  <link rel="preload" as="style" href={siteConfig.fonts.cjkCss} onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="preload" as="style" href={siteConfig.fonts.monoCss} onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript>
-    <link rel="stylesheet" href={siteConfig.fonts.cjkCss} />
-    <link rel="stylesheet" href={siteConfig.fonts.monoCss} />
-  </noscript>
+  <!-- 字体样式表（缓存命中后站内切页首帧直接以目标等宽字体渲染，消除 preload 异步挂载导致的 FOUT 闪烁） -->
+  <link rel="stylesheet" href={siteConfig.fonts.cjkCss} />
+  <link rel="stylesheet" href={siteConfig.fonts.monoCss} />
 
   <!-- SEO & Open Graph -->
   <meta name="generator" content={Astro.generator} />
@@ -87,8 +105,8 @@ const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   <meta property="og:locale" content="zh_CN" />
   <meta name="description" content={description} />
   <meta name="twitter:description" property="og:description" content={description} />
-  <link rel="canonical" href={canonicalUrl} />
-  <meta property="og:url" content={canonicalUrl} />
+  {!isErrorPage && <link rel="canonical" href={canonicalUrl} />}
+  {!isErrorPage && <meta property="og:url" content={canonicalUrl} />}
   <meta property="og:site_name" content={siteConfig.title} />
   <meta property="og:type" content={type} />
   <meta property="og:image" content={ogImageUrl} />
@@ -96,7 +114,7 @@ const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   <meta name="twitter:title" content={title} />
   <meta name="twitter:image" content={ogImageUrl} />
   <link rel="alternate" type="application/rss+xml" title={siteConfig.title} href="/feed.xml" />
-  <script type="application/ld+json" set:html={jsonLdString} />
+  {jsonLdString && <script type="application/ld+json" set:html={jsonLdString} />}
 
   {robots && <meta name="robots" content={robots} />}
 

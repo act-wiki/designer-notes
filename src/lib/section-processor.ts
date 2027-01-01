@@ -6,11 +6,11 @@ export interface TocEntry {
   level: number;
   id: string;
   text: string;
+  num: string;
 }
 
 export interface SectionProcessorOptions {
   isPost: boolean;
-  title?: string;
   categories?: string[];
   date?: string; // YYYY/MM/DD
 }
@@ -23,93 +23,6 @@ function isHeading(node: RootContent): node is Element {
 
 function headingLevel(node: Element): number {
   return Number(node.tagName[1]);
-}
-
-function isMoreComment(node: RootContent): boolean {
-  return node.type === 'comment' && node.value.trim().toLowerCase() === 'more';
-}
-
-function slugifyHeadingId(text: string, usedIds: Set<string>): string {
-  const base =
-    text
-      .trim()
-      .toLowerCase()
-      .replace(/[^\p{L}\p{N}\s_-]+/gu, '')
-      .replace(/\s+/g, '-') || 'post-title';
-
-  let candidate = base;
-  let counter = 1;
-  while (usedIds.has(candidate)) {
-    candidate = `${base}-${counter}`;
-    counter += 1;
-  }
-  usedIds.add(candidate);
-  return candidate;
-}
-
-function collectExistingIds(nodes: RootContent[]): Set<string> {
-  const ids = new Set<string>();
-  const walk = (node: RootContent | ElementContent) => {
-    if (node.type !== 'element') return;
-    if (typeof node.properties?.id === 'string' && node.properties.id) {
-      ids.add(node.properties.id);
-    }
-    for (const child of node.children) {
-      walk(child);
-    }
-  };
-  for (const node of nodes) {
-    walk(node);
-  }
-  return ids;
-}
-
-function findSyntheticHeadingInsertIndex(bodyNodes: RootContent[], firstHeadingIndex: number): number {
-  const limit = firstHeadingIndex >= 0 ? firstHeadingIndex : bodyNodes.length;
-  for (let i = 0; i < limit; i++) {
-    if (isMoreComment(bodyNodes[i])) {
-      return i + 1;
-    }
-  }
-  return firstHeadingIndex >= 0 ? firstHeadingIndex : 0;
-}
-
-function updateCounters(counters: Record<number, number>, level: number): void {
-  switch (level) {
-    case 1:
-      counters[2] = counters[3] = counters[4] = counters[5] = 0;
-      break;
-    case 2:
-      counters[2] = (counters[2] ?? 0) + 1;
-      counters[3] = counters[4] = counters[5] = 0;
-      break;
-    case 3:
-      counters[3] = (counters[3] ?? 0) + 1;
-      counters[4] = counters[5] = 0;
-      break;
-    case 4:
-      counters[4] = (counters[4] ?? 0) + 1;
-      counters[5] = 0;
-      break;
-    case 5:
-      counters[5] = (counters[5] ?? 0) + 1;
-      break;
-  }
-}
-
-function headingNumber(level: number, counters: Record<number, number>): string {
-  switch (level) {
-    case 2:
-      return `${counters[2]}.`;
-    case 3:
-      return `${counters[2]}.${counters[3]}.`;
-    case 4:
-      return `${counters[2]}.${counters[3]}.${counters[4]}.`;
-    case 5:
-      return `${counters[2]}.${counters[3]}.${counters[4]}.${counters[5]}.`;
-    default:
-      return '';
-  }
 }
 
 function wrapHeading(node: Element, number: string): void {
@@ -215,13 +128,45 @@ function serializeTocAst(nodes: ElementContent[]): string {
       continue;
     }
     if (node.type !== 'element') continue;
-    const href = typeof node.properties?.href === 'string' ? ` href="${escapeHtml(node.properties.href)}"` : '';
-    out += `<${node.tagName}${href}>${serializeTocAst(node.children)}</${node.tagName}>`;
+    if (node.tagName === 'br') {
+      out += '<br>';
+      continue;
+    }
+    const href =
+      typeof node.properties?.href === 'string'
+        ? ` href="${escapeHtml(node.properties.href)}"`
+        : '';
+    const tocNum =
+      typeof node.properties?.dataTocNum === 'string' && node.properties.dataTocNum
+        ? ` data-toc-num="${escapeHtml(node.properties.dataTocNum)}"`
+        : '';
+    out += `<${node.tagName}${href}${tocNum}>${serializeTocAst(node.children)}</${node.tagName}>`;
   }
   return out;
 }
 
-export function buildTocAst(entries: TocEntry[]): Element[] {
+function buildLinkChildren(text: string, splitSlash: boolean): ElementContent[] {
+  if (!splitSlash || !text.includes('/')) {
+    return [{ type: 'text', value: text }];
+  }
+  const children: ElementContent[] = [];
+  const parts = text.split('/');
+  parts.forEach((part, idx) => {
+    const trimmed = part.trim();
+    if (trimmed) {
+      children.push({ type: 'text', value: trimmed });
+    }
+    if (idx !== parts.length - 1) {
+      children.push({ type: 'element', tagName: 'br', properties: {}, children: [] });
+    }
+  });
+  return children;
+}
+
+function buildTocAst(
+  entries: TocEntry[],
+  options: { splitRootSlash?: boolean } = {}
+): Element[] {
   if (entries.length === 0) return [];
   const rootUl: Element = { type: 'element', tagName: 'ul', properties: {}, children: [] };
   const stack: Array<{ level: number; ul: Element }> = [];
@@ -258,6 +203,15 @@ export function buildTocAst(entries: TocEntry[]): Element[] {
       targetUl = stack[stack.length - 1].ul;
     }
 
+    const shouldSplit = Boolean(options.splitRootSlash && e.level === 1 && !e.num && e.text.includes('/'));
+    const linkProps: Properties = { href: `#${e.id}` };
+    if (e.num) {
+      linkProps.dataTocNum = e.num;
+    }
+    if (shouldSplit) {
+      linkProps.ariaLabel = e.text;
+    }
+
     targetUl.children.push({
       type: 'element',
       tagName: 'li',
@@ -266,8 +220,8 @@ export function buildTocAst(entries: TocEntry[]): Element[] {
         {
           type: 'element',
           tagName: 'a',
-          properties: { href: `#${e.id}` },
-          children: [{ type: 'text', value: e.text }],
+          properties: linkProps,
+          children: buildLinkChildren(e.text, shouldSplit),
         },
       ],
     });
@@ -276,8 +230,8 @@ export function buildTocAst(entries: TocEntry[]): Element[] {
   return [rootUl];
 }
 
-export function buildTocHtml(entries: TocEntry[]): string {
-  return serializeTocAst(buildTocAst(entries));
+function buildTocHtml(entries: TocEntry[]): string {
+  return serializeTocAst(buildTocAst(entries, { splitRootSlash: false }));
 }
 
 function buildInlineTocElement(entries: TocEntry[], hidden = false): Element | null {
@@ -297,75 +251,85 @@ function buildInlineTocElement(entries: TocEntry[], hidden = false): Element | n
         type: 'element',
         tagName: 'nav',
         properties: { className: ['toc-nav'], ariaLabel: '本文目录' },
-        children: buildTocAst(entries),
+        children: buildTocAst(entries, { splitRootSlash: true }),
       },
     ],
   };
 }
 
 /**
- * 标题编号、分节与目录处理：
- * - 为 h2-h5 标题添加层级编号与装饰 span；
- * - 将每个 h2-h6 标题及其后续内容包裹为 <section class="content-section">；
- * - 无 h1 文档按 title 兜底合成 <h1>（保留导语在 h1 上方），未提供 title 时也在首个 section 前插入 #pro 与可见 #toc-inline；
- * - 零标题文章（如总集篇/归档页）若提供 title，仅合成 <h1> 与 #pro 徽章，不渲染空目录；
- * - 将侧栏目录 HTML 写入 file.data.tocHtml，h2-h4 标题数组写入 file.data.headings。
+ * 标题编号、分节与目录处理（忠于原文标题结构，不额外合成 <h1>）：
+ * - 基于活跃层级栈对跳级标题（如无 h2 直接写 h3）自动压缩有效深度，消除 0.1. 断层序号；
+ * - 为正文 h2-h5 与目录项同步注入同源编号（.heading-counter 与 a[data-toc-num]）；
+ * - 将每个 h2-h6 标题及其后续内容包裹为 <section class="content-section">。
  */
 export function rehypeSectionProcessor(options: SectionProcessorOptions) {
   return (tree: Root, file: VFile) => {
     const bodyNodes = [...tree.children];
-    const firstHeadingIndex = bodyNodes.findIndex((n) => isHeading(n));
-    const hasHeading = firstHeadingIndex !== -1;
+    const hasHeading = bodyNodes.some((n) => isHeading(n));
     const hasH1 = bodyNodes.some((n) => isHeading(n) && headingLevel(n) === 1);
-    const trimmedTitle = options.title?.trim() ?? '';
 
     if (!hasHeading) {
       file.data.tocHtml = '';
       file.data.headings = [];
-      if (options.isPost && trimmedTitle) {
-        const usedIds = collectExistingIds(bodyNodes);
-        const h1Node: Element = {
-          type: 'element',
-          tagName: 'h1',
-          properties: { id: slugifyHeadingId(trimmedTitle, usedIds) },
-          children: [{ type: 'text', value: trimmedTitle }],
-        };
-        wrapHeading(h1Node, '');
-        const insertAt = findSyntheticHeadingInsertIndex(bodyNodes, -1);
-        bodyNodes.splice(insertAt, 0, h1Node, buildProElement(options.categories ?? [], options.date ?? ''));
-        tree.children = bodyNodes;
-      }
       return;
-    }
-
-    if (!hasH1 && trimmedTitle) {
-      const usedIds = collectExistingIds(bodyNodes);
-      const h1Node: Element = {
-        type: 'element',
-        tagName: 'h1',
-        properties: { id: slugifyHeadingId(trimmedTitle, usedIds) },
-        children: [{ type: 'text', value: trimmedTitle }],
-      };
-      const insertAt = findSyntheticHeadingInsertIndex(bodyNodes, firstHeadingIndex);
-      bodyNodes.splice(insertAt, 0, h1Node);
     }
 
     const toc: TocEntry[] = [];
     const searchableHeadings: string[] = [];
     const counters: Record<number, number> = { 2: 0, 3: 0, 4: 0, 5: 0 };
+    const levelStack: Array<{ rawLevel: number; depth: number }> = [];
+    let seenH1Count = 0;
 
-    // 第一遍：编号 + 包裹 + 收集目录与可搜索小标题
+    // 第一遍：单源栈式编号 + 包裹 + 收集目录与可搜索小标题
     for (const node of bodyNodes) {
       if (!isHeading(node)) continue;
-      const level = headingLevel(node);
+      const rawLevel = headingLevel(node);
       const text = hastToString(node).trim();
       const id = typeof node.properties?.id === 'string' ? node.properties.id : '';
-      updateCounters(counters, level);
-      wrapHeading(node, headingNumber(level, counters));
-      if (level >= 1 && level <= 4) {
-        toc.push({ level, id, text });
+
+      let num = '';
+      if (rawLevel === 1) {
+        seenH1Count += 1;
+        levelStack.length = 0;
+        levelStack.push({ rawLevel: 1, depth: 1 });
+        // 多 H1 合集文档从第 2 个 H1 起开启新章计数；首个 H1 保留其上方前置导言 H2 的连续计数
+        if (seenH1Count > 1) {
+          counters[2] = counters[3] = counters[4] = counters[5] = 0;
+        } else {
+          counters[3] = counters[4] = counters[5] = 0;
+        }
+      } else {
+        while (levelStack.length > 0 && levelStack[levelStack.length - 1].rawLevel >= rawLevel) {
+          levelStack.pop();
+        }
+        const parentDepth = levelStack.length > 0 ? levelStack[levelStack.length - 1].depth : 1;
+        const depth = Math.min(parentDepth + 1, 5);
+        levelStack.push({ rawLevel, depth });
+
+        counters[depth] = (counters[depth] ?? 0) + 1;
+        for (let d = depth + 1; d <= 5; d++) {
+          counters[d] = 0;
+        }
+        if (rawLevel <= 5) {
+          const parts: number[] = [];
+          for (let d = 2; d <= depth; d++) {
+            parts.push(counters[d] || 1);
+          }
+          num = parts.join('.');
+        }
       }
-      if (level >= 2 && level <= 4 && text) {
+
+      wrapHeading(node, num ? `${num}.` : '');
+      if (rawLevel >= 1 && rawLevel <= 4) {
+        toc.push({
+          level: rawLevel,
+          id,
+          text,
+          num: rawLevel >= 2 && rawLevel <= 4 ? num : '',
+        });
+      }
+      if (rawLevel >= 2 && rawLevel <= 4 && text) {
         searchableHeadings.push(text);
       }
     }

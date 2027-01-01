@@ -88,3 +88,21 @@ const sections = getHomeSections();
     ))}
   </nav>
 </aside>
+<script is:inline>
+  (function () {
+    try {
+      var sb = document.getElementById('sidebar');
+      if (!sb || window.matchMedia('(max-width: 1319px)').matches) return;
+      var saved = sessionStorage.getItem('dn:sidebar-scroll');
+      if (saved !== null) sb.scrollTop = Number(saved) || 0;
+      var cur = sb.querySelector('.sidebar-group li.current');
+      if (cur) {
+        var sbRect = sb.getBoundingClientRect();
+        var curRect = cur.getBoundingClientRect();
+        if (curRect.top < sbRect.top || curRect.bottom > sbRect.bottom) {
+          cur.scrollIntoView({ block: 'nearest' });
+        }
+      }
+    } catch {}
+  })();
+</script>

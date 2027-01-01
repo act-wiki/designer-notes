@@ -20,7 +20,7 @@ function escapeHtml(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
-export function formatPostListDate(
+function formatPostListDate(
   ymd: string,
   format: PostListDateFormat = 'YYYY-MM'
 ): string {

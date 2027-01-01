@@ -20,7 +20,8 @@ import {
   rehypeResponsiveImages,
   resetResponsiveImagesManifestCache,
 } from '../src/lib/responsive-images.ts';
-import { renderMarkdown, type PostRef } from '../src/lib/markdown.ts';
+import { renderMarkdown, stripHtmlToExcerpt, type PostRef } from '../src/lib/markdown.ts';
+import { extractReferencedAssetsFromContent } from '../src/integrations/site-assets.ts';
 import {
   collectExcludedSitemapPaths,
   readPostMetaFromFile,
@@ -185,36 +186,38 @@ withTempDir('responsive-plugin-', (dir) => {
     manifestFile,
     JSON.stringify({
       '/assets/img/test.png': {
-        width: 800,
-        height: 600,
-        webp: [{ src: '/assets/generated/img/test.webp', width: 480 }],
+        width: 1600,
+        height: 900,
+        fullSrc: '/assets/generated/img/test-1600.webp',
+        webp: [{ src: '/assets/generated/img/test-600.webp', width: 600 }],
       },
     })
   );
 
   resetResponsiveImagesManifestCache(dir);
   const inputHtml =
-    '<div><img src="/notes/assets/img/test.png" alt="A &amp; B" class="diagram" style="width:50%" title="details" data-test="kept" loading="lazy"><picture><img src="/notes/assets/img/test.png"></picture></div>';
+    '<div><img src="/assets/img/test.png" alt="A &amp; B" class="diagram" style="width:50%" title="details" data-test="kept" loading="lazy"><picture><img src="/assets/img/test.png"></picture></div>';
 
   const output = String(
     unified()
       .use(remarkParse)
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeRaw)
-      .use(rehypeResponsiveImages, { sourceDir: dir, baseurl: '/notes' })
+      .use(rehypeResponsiveImages, { sourceDir: dir })
       .use(rehypeStringify, { allowDangerousHtml: true })
       .processSync(inputHtml)
   );
 
-  assert.match(output, /<picture><source type="image\/webp" srcset="\/notes\/assets\/generated\/img\/test\.webp 480w"/);
+  assert.match(output, /<picture><source type="image\/webp" srcset="\/assets\/generated\/img\/test-600\.webp 600w"/);
+  assert.match(output, /<img src="\/assets\/generated\/img\/test-1600\.webp"/);
   assert.match(output, /class="diagram"/);
   assert.match(output, /style="width:50%"/);
   assert.match(output, /title="details"/);
   assert.match(output, /data-test="kept"/);
   assert.match(output, /alt="A &#x26; B"|alt="A &amp; B"/);
   assert.match(output, /loading="lazy"/);
-  assert.match(output, /width="800"/);
-  assert.match(output, /height="600"/);
+  assert.match(output, /width="1600"/);
+  assert.match(output, /height="900"/);
   assert.equal((output.match(/<picture>/g) ?? []).length, 2, 'Existing picture must not be wrapped again');
   assert.equal((output.match(/<source /g) ?? []).length, 1, 'Existing picture must remain untouched');
 
@@ -257,56 +260,70 @@ withTempDir('responsive-plugin-', (dir) => {
   assert.match(String(file.data.tocHtml), /href="#s1-1"/, 'Sidebar TOC should include nested headings');
   assert.deepEqual(file.data.headings, ['Sec 1', 'Sub 1'], 'Searchable headings should collect h2-h4');
 
-  // No-H1 with title: synthesize <h1> after <!--more--> and nest h2 under it
-  const noH1WithTitle = '<p>Lead intro</p><!--more--><h2 id="a">Part A</h2><p>Body</p>';
+  // No-H1 post: do NOT synthesize extra <h1>, still emit #pro and visible #toc-inline before first section
+  const noH1Input = '<p>Lead intro</p><!--more--><h2 id="a">Part A</h2><p>Body</p>';
   const noH1File = unified()
-    .use(remarkParse)
-    .use(remarkRehype, { allowDangerousHtml: true })
-    .use(rehypeRaw)
-    .use(rehypeSectionProcessor, { isPost: true, title: '合成标题', categories: ['测试'], date: '2026/06/01' })
-    .use(rehypeStringify, { allowDangerousHtml: true })
-    .processSync(noH1WithTitle);
-  const noH1Html = String(noH1File);
-  assert.match(noH1Html, /<p>Lead intro<\/p><!--more--><h1 id="合成标题">/, 'Synthetic H1 should sit right after <!--more-->');
-  assert.match(noH1Html, /id="pro"/, 'No-H1 post with title must render #pro badges');
-  assert.equal(noH1Html.includes('id="toc-inline" hidden'), false, 'Inline TOC must be visible');
-  assert.match(String(noH1File.data.tocHtml), /^<ul><li><a href="#合成标题">合成标题<\/a><ul><li><a href="#a">Part A<\/a><\/li><\/ul><\/li><\/ul>$/);
-
-  // No-H1 without title: still emit #pro and visible #toc-inline before first section
-  const noH1NoTitle = '<p>Intro</p><h2 id="b">Part B</h2><p>Body</p>';
-  const noH1NoTitleFile = unified()
     .use(remarkParse)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
     .use(rehypeSectionProcessor, { isPost: true, categories: ['测试'], date: '2026/06/01' })
     .use(rehypeStringify, { allowDangerousHtml: true })
-    .processSync(noH1NoTitle);
-  const noH1NoTitleHtml = String(noH1NoTitleFile);
-  assert.match(noH1NoTitleHtml, /id="pro"/, 'No-H1 post without title must still render #pro badges');
-  assert.match(noH1NoTitleHtml, /<div class="inline-outline toc-inline" id="toc-inline">/, 'Inline TOC must be visible without hidden attr');
-  assert.ok(noH1NoTitleHtml.indexOf('id="toc-inline"') < noH1NoTitleHtml.indexOf('<section class="content-section">'));
+    .processSync(noH1Input);
+  const noH1Html = String(noH1File);
+  assert.equal(noH1Html.includes('<h1'), false, 'No-H1 post must not synthesize extra <h1>');
+  assert.match(noH1Html, /id="pro"/, 'No-H1 post must still render #pro badges');
+  assert.match(noH1Html, /<div class="inline-outline toc-inline" id="toc-inline">/, 'Inline TOC must be visible');
+  assert.ok(noH1Html.indexOf('id="toc-inline"') < noH1Html.indexOf('<section class="content-section">'));
+  assert.equal(
+    String(noH1File.data.tocHtml),
+    '<ul><li><a href="#a" data-toc-num="1">Part A</a></li></ul>'
+  );
 
-  // Zero-heading post with title: emit synthetic <h1> + #pro, no TOC
+  // Skipped heading level (only H3 without H1/H2, like gamefeeling.md): normalize depth to 1. instead of 0.1.
+  const skippedH2File = unified()
+    .use(remarkParse)
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(rehypeRaw)
+    .use(rehypeSectionProcessor, { isPost: true, categories: ['阅读笔记'], date: '2026/06/01' })
+    .use(rehypeStringify, { allowDangerousHtml: true })
+    .processSync('<h3 id="only-h3">动作向左</h3><p>Body</p>');
+  const skippedH2Html = String(skippedH2File);
+  assert.equal(skippedH2Html.includes('<h1'), false, 'Must not synthesize extra <h1>');
+  assert.equal(skippedH2Html.includes('0.1.'), false, 'Skipped H2 must not produce 0.1. counter');
+  assert.match(skippedH2Html, /<span class="heading-counter">1\.<\/span>/);
+  assert.match(String(skippedH2File.data.tocHtml), /data-toc-num="1"/);
+
+  // H1 with slash splits into <br> inside #toc-inline at build time (zero client-side DOM reflow)
+  const slashH1File = unified()
+    .use(remarkParse)
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(rehypeRaw)
+    .use(rehypeSectionProcessor, { isPost: true, categories: ['测试'], date: '2026/06/01' })
+    .use(rehypeStringify, { allowDangerousHtml: true })
+    .processSync('<h1 id="dual">中文 / English</h1><h2 id="s">节</h2>');
+  assert.match(String(slashH1File), /aria-label="中文 \/ English">中文<br>English<\/a>/);
+  assert.equal(String(slashH1File.data.tocHtml).includes('<br>'), false, 'Sidebar TOC keeps single-line root title');
+
+  // Zero-heading post: keep original content untouched (no synthetic <h1>, no empty TOC)
   const zeroHeadingFile = unified()
     .use(remarkParse)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
-    .use(rehypeSectionProcessor, { isPost: true, title: '总集篇', categories: ['游戏AI'], date: '2026/06/01' })
+    .use(rehypeSectionProcessor, { isPost: true, categories: ['游戏AI'], date: '2026/06/01' })
     .use(rehypeStringify, { allowDangerousHtml: true })
     .processSync('<p>Gallery</p>');
   const zeroHeadingHtml = String(zeroHeadingFile);
-  assert.match(zeroHeadingHtml, /<h1 id="总集篇">/, 'Zero-heading post should synthesize <h1>');
-  assert.match(zeroHeadingHtml, /id="pro"/, 'Zero-heading post should render #pro');
+  assert.equal(zeroHeadingHtml.includes('<h1'), false, 'Zero-heading post must not synthesize <h1>');
   assert.equal(zeroHeadingHtml.includes('id="toc-inline"'), false, 'Zero-heading post must not render empty TOC');
   assert.equal(zeroHeadingFile.data.tocHtml, '');
 
-  // Leading h2 before h1 (like save_cat.md): single #pro, single #toc-inline, h2 after h1 nested under h1
+  // Leading h2 before h1 (like save_cat.md): single #pro, single #toc-inline, continuous numbering without duplicate 1.
   const h2BeforeH1 = '<h2 id="pre">前言</h2><p>Intro</p><h1 id="main">主标题</h1><h2 id="sub">导论</h2><p>Body</p>';
   const h2BeforeH1File = unified()
     .use(remarkParse)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
-    .use(rehypeSectionProcessor, { isPost: true, title: 'Fallback', categories: ['阅读笔记'], date: '2026/06/01' })
+    .use(rehypeSectionProcessor, { isPost: true, categories: ['阅读笔记'], date: '2026/06/01' })
     .use(rehypeStringify, { allowDangerousHtml: true })
     .processSync(h2BeforeH1);
   const h2BeforeH1Html = String(h2BeforeH1File);
@@ -314,8 +331,8 @@ withTempDir('responsive-plugin-', (dir) => {
   assert.equal((h2BeforeH1Html.match(/id="toc-inline"/g) ?? []).length, 1, 'Leading h2 before h1 must emit only one #toc-inline');
   assert.equal(
     String(h2BeforeH1File.data.tocHtml),
-    '<ul><li><a href="#pre">前言</a></li><li><a href="#main">主标题</a><ul><li><a href="#sub">导论</a></li></ul></li></ul>',
-    'H2 following H1 must nest inside H1 ul even when an earlier H2 preceded H1'
+    '<ul><li><a href="#pre" data-toc-num="1">前言</a></li><li><a href="#main">主标题</a><ul><li><a href="#sub" data-toc-num="2">导论</a></li></ul></li></ul>',
+    'H2 following first H1 must continue numbering after leading H2 and nest inside H1 ul'
   );
 }
 
@@ -384,6 +401,52 @@ withTempDir('responsive-plugin-', (dir) => {
   assert.match(renderedPipe.html, /<td style="text-align:right">e<\/td>/);
   assert.match(renderedPipe.html, /<td style="text-align:left">a\|b<\/td>/);
   assert.match(renderedPipe.html, /<code>c\|d<\/code>/);
+
+  // Nested 4-backtick & ~~~ code fences must not leak inner tables or bold punctuation
+  const nestedFenceMd = [
+    '````markdown',
+    '```js',
+    '|不是表格|也不处理|',
+    '```',
+    '````',
+    '',
+    '~~~text',
+    '|同样不是表格|保持原样|',
+    '~~~',
+  ].join('\n');
+  const renderedNestedFence = await renderMarkdown(nestedFenceMd, {
+    isPost: false,
+    enableSections: false,
+  });
+  assert.equal(renderedNestedFence.html.includes('<table>'), false, 'Tables inside 4-backtick or ~~~ fences must not be converted');
+
+  // Build-time static Mermaid SVG rendering (zero client JS, zero Google Fonts import)
+  const renderedMermaid = await renderMarkdown(
+    '{% mermaid %}\ngraph LR;\nA[输入] --处理--> B(输出);\n{% endmermaid %}',
+    { isPost: false, enableSections: false }
+  );
+  assert.match(renderedMermaid.html, /<div class="mermaid"><svg\b/);
+  assert.match(renderedMermaid.html, /处理/);
+  assert.equal(renderedMermaid.html.includes('mermaid.min.js'), false);
+  assert.equal(renderedMermaid.html.includes('fonts.googleapis.com'), false);
+
+  // Excerpt stripping & asset scanner scope
+  const cleanExcerpt = stripHtmlToExcerpt(
+    '<h1>文章标题</h1><h2><span class="heading-counter">1.</span><span class="heading-label">小节</span></h2><p>正文摘要。</p>'
+  );
+  assert.equal(cleanExcerpt, '小节 正文摘要。');
+  assert.equal(
+    extractReferencedAssetsFromContent('{"excerpt":"示例 /assets/fake.drawio 路径"}', '.json').size,
+    0,
+    'Asset scanner must ignore plain-text paths inside JSON search index'
+  );
+  assert.equal(
+    extractReferencedAssetsFromContent('<img src="/assets/img/a.png" data-full-src="/assets/generated/img/a.webp">', '.html').has(
+      'generated/img/a.webp'
+    ),
+    true,
+    'Asset scanner must extract data-full-src high-res WebP references'
+  );
 }
 
 // 6. Kramdown image paths with spaces & parentheses + URL-encoded responsive srcset
@@ -422,8 +485,8 @@ await withTempDirAsync('space-image-fixture-', async (dir) => {
   );
   assert.match(
     rendered.html,
-    /<img src="\/assets\/img\/skill\/RandomInGameAI\/1%20\(9\)\.JPG"/,
-    'Kramdown image with spaces and parentheses must render as <img>'
+    /<img src="\/assets\/generated\/img\/skill\/RandomInGameAI\/1%20\(9\)\.JPG-hash-480\.webp"/,
+    'Kramdown image with spaces and parentheses must render as <img> pointing to generated WebP'
   );
   assert.match(rendered.html, /<img src="https:\/\/example\.com\/icon\.png" alt="alt" title="Logo Title">/);
   assert.match(rendered.html, /<code>!\[\]\(\/assets\/img\/skill\/RandomInGameAI\/1 \(9\)\.JPG\)<\/code>/);

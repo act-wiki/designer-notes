@@ -1,17 +1,4 @@
 export function initPostFormat(): void {
-  document.querySelectorAll<HTMLAnchorElement>('#toc-inline .toc-nav > ul > li > a').forEach((link) => {
-    const text = link.textContent;
-    if (!text || !text.includes('/')) return;
-
-    link.setAttribute('aria-label', text);
-    link.textContent = '';
-
-    text.split('/').forEach((part, index, parts) => {
-      if (part) link.appendChild(document.createTextNode(part.trim()));
-      if (index !== parts.length - 1) link.appendChild(document.createElement('br'));
-    });
-  });
-
   // 宽屏或移动端内联思维导图 TOC 发生横向溢出时，动态标记边缘渐变提示可滑动
   const inlineToc = document.getElementById('toc-inline');
   if (!inlineToc || inlineToc.hidden) return;
@@ -36,5 +23,6 @@ export function initPostFormat(): void {
     new ResizeObserver(scheduleUpdate).observe(inlineToc);
   }
   document.fonts?.ready.then(scheduleUpdate);
+  document.fonts?.addEventListener?.('loadingdone', scheduleUpdate);
   scheduleUpdate();
 }

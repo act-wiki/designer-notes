@@ -1,231 +1,12 @@
 /*
- * 目录（TOC）：右侧大纲栏（右对齐 + 正体淡色后置编号）+ 内联思维导图视图
+ * 内联思维导图目录（#toc-inline，基于 data-toc-num 的单源前缀编号）
  */
 
 @layer components {
-  .toc-sidebar {
-    --toc-pad-y: clamp(20px, 5vh, 48px);
-    --toc-font-size: var(--base-font-size);
-    --toc-line-height: 1.44;
-    --toc-item-top: 7px;
-    --toc-item-bottom: 3px;
-    --toc-group-gap: 16px;
-    --toc-root-gap: 26px;
-
-    padding: var(--toc-pad-y) 28px var(--toc-pad-y) 12px;
-    font-size: var(--toc-font-size);
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    box-sizing: border-box;
-    overflow-x: hidden;
-    overflow-y: hidden;
-    background: var(--background-color);
-    font-style: italic;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    text-align: right;
-    transition: opacity 260ms ease-out, visibility 0s linear 260ms;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(128, 128, 128, 0.28) transparent;
-
-    &::-webkit-scrollbar {
-      width: 3px;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background: rgba(128, 128, 128, 0.28);
-      border-radius: 3px;
-    }
-
-    &.visible {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transition: opacity 260ms ease-out, visibility 0s linear 0s;
-    }
+  .toc-inline .toc-nav a[data-toc-num]::before {
+    content: attr(data-toc-num) ".";
   }
 
-  .toc-nav {
-    width: 100%;
-
-    > ul {
-      counter-reset: toc2;
-    }
-
-    > ul > li {
-      counter-reset: toc2;
-    }
-
-    ul {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-evenly;
-      gap: clamp(8px, 1.8vh, 18px);
-      list-style: none;
-      padding-left: 0;
-      padding-inline-start: 0;
-      margin: 4px 0;
-
-      ul {
-        display: block;
-      }
-
-      ul ul {
-        padding-left: 28px;
-      }
-
-      li {
-        margin: 7px 0 3px;
-        line-height: 1.4;
-
-        &::before {
-          content: none !important;
-        }
-
-        > a::before {
-          content: none;
-        }
-
-        a {
-          text-decoration: underline;
-          text-underline-offset: 3px;
-          text-decoration-color: rgba(0, 0, 0, 0.3);
-          color: var(--text-color);
-          transition:
-            color 100ms ease,
-            background-color 100ms ease,
-            text-decoration-color 100ms ease;
-
-          &:hover {
-            color: var(--background-color);
-            background-color: var(--base-color);
-            text-decoration-color: transparent;
-          }
-        }
-      }
-    }
-
-    > ul > li > ul > li {
-      counter-increment: toc2;
-      counter-reset: toc3;
-    }
-
-    > ul > li > ul > li > ul > li {
-      counter-increment: toc3;
-      counter-reset: toc4;
-    }
-
-    > ul > li > ul > li > ul > li > ul > li {
-      counter-increment: toc4;
-    }
-  }
-
-  /* 内联思维导图 TOC：保持前缀编号（1. / 1.1. / 1.1.1.） */
-  .toc-inline .toc-nav {
-    > ul > li > ul > li > a::before {
-      content: counter(toc2) ".";
-    }
-
-    > ul > li > ul > li > ul > li > a::before {
-      content: counter(toc2) "." counter(toc3) ".";
-    }
-
-    > ul > li > ul > li > ul > li > ul > li > a::before {
-      content: counter(toc2) "." counter(toc3) "." counter(toc4) ".";
-    }
-  }
-
-  /* 右侧 TOC 侧栏：右对齐排版下将正体淡色编号置于标题右侧（1 / 1.1 / 1.1.1） */
-  .toc-sidebar .toc-nav {
-    > ul > li > ul > li > a::after {
-      content: counter(toc2);
-    }
-
-    > ul > li > ul > li > ul > li > a::after {
-      content: counter(toc2) "." counter(toc3);
-    }
-
-    > ul > li > ul > li > ul > li > ul > li > a::after {
-      content: counter(toc2) "." counter(toc3) "." counter(toc4);
-    }
-
-    > ul > li > ul > li > a::after,
-    > ul > li > ul > li > ul > li > a::after,
-    > ul > li > ul > li > ul > li > ul > li > a::after {
-      display: inline-block;
-      margin-left: 0.55em;
-      font-style: normal;
-      font-size: 0.88em;
-      font-variant-numeric: tabular-nums;
-      opacity: 0.55;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    > ul > li > ul > li > a:hover::after,
-    > ul > li > ul > li > a.active::after,
-    > ul > li > ul > li > ul > li > a:hover::after,
-    > ul > li > ul > li > ul > li > a.active::after,
-    > ul > li > ul > li > ul > li > ul > li > a:hover::after,
-    > ul > li > ul > li > ul > li > ul > li > a.active::after {
-      opacity: 0.85;
-    }
-  }
-
-  .toc-sidebar .toc-nav > ul > li > a {
-    font-size: calc(var(--toc-font-size) + 0.5px);
-    font-style: normal;
-    font-weight: bold;
-  }
-
-  .toc-sidebar .toc-nav > ul {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: var(--toc-root-gap);
-    min-height: 0;
-    margin: 0;
-  }
-
-  .toc-sidebar .toc-nav ul {
-    gap: var(--toc-group-gap);
-    margin: var(--toc-item-bottom) 0;
-  }
-
-  .toc-sidebar .toc-nav ul ul {
-    padding-left: 0;
-    padding-right: 0;
-    margin: 0;
-  }
-
-  .toc-sidebar .toc-nav ul li {
-    margin: var(--toc-item-top) 0 var(--toc-item-bottom);
-    line-height: var(--toc-line-height);
-  }
-
-  .toc-sidebar .toc-nav ul li a {
-    position: relative;
-    padding: 1px 4px;
-    margin: 0 -4px;
-  }
-
-  /* 仅当极端矮屏下压至最紧凑仍超出视口时启用安全滚动兜底 */
-  .toc-sidebar.toc-sidebar--overflowing {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    align-items: flex-start;
-  }
-
-  /* 内联 TOC（思维导图风格） */
   .toc-inline {
     margin: 12px 0 20px;
     padding: 0;
@@ -298,7 +79,12 @@
       align-items: center;
       column-gap: 8px;
       margin: 0;
-      line-height: 1.18;
+      line-height: 1.28;
+    }
+
+    .toc-nav li:has(> a:hover),
+    .toc-nav li:has(> a:focus-visible) {
+      z-index: 4;
     }
 
     .toc-nav ul ul {
@@ -333,7 +119,12 @@
       background: var(--background-color);
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
-      box-shadow: 0 0 0 2px var(--background-color);
+      box-shadow: 0 0 0 1px var(--background-color);
+    }
+
+    .toc-nav li > a:hover,
+    .toc-nav li > a:focus-visible {
+      z-index: 4;
     }
 
     .toc-nav li:has(> ul) {
@@ -350,7 +141,7 @@
       gap: 0;
     }
 
-    .toc-nav > ul > li > a {
+    .toc-nav > ul > li > a:not([data-toc-num]) {
       display: none;
       justify-self: start;
       width: max-content;
@@ -400,14 +191,31 @@
 
       .toc-nav > ul {
         flex-direction: column;
-        gap: 0;
+        gap: clamp(5px, 1.1vh, 11px);
       }
 
-      .toc-nav > ul:has(> li + li) {
+      /* 顶层含 H1 根标题的多篇章列表使用较大章距；无 H1 文档若含子级（H2+H3）使用适中组距 */
+      .toc-nav > ul:has(> li > a:not([data-toc-num])):has(> li + li) {
         gap: clamp(16px, 3vh, 32px);
       }
 
-      .toc-nav > ul > li {
+      .toc-nav > ul:not(:has(> li > a:not([data-toc-num]))):has(> li > ul) {
+        gap: 24px;
+      }
+
+      .toc-nav > ul > li:has(> a[data-toc-num]) {
+        display: grid;
+        grid-template-columns: max-content auto;
+        align-items: center;
+        column-gap: 22px;
+        width: auto;
+      }
+
+      .toc-nav > ul > li:has(> a[data-toc-num]):not(:has(> ul)) {
+        column-gap: 0;
+      }
+
+      .toc-nav > ul > li:has(> a:not([data-toc-num])) {
         display: grid;
         grid-template-columns: minmax(28px, max-content) minmax(0, 1fr);
         column-gap: 0;
@@ -421,7 +229,7 @@
         width: 100%;
       }
 
-      .toc-nav > ul > li > a {
+      .toc-nav > ul > li > a:not([data-toc-num]) {
         display: inline-block;
         justify-self: center;
         align-self: center;
@@ -453,7 +261,7 @@
       }
 
       &:has(.toc-nav > ul > li > ul > li > ul > li) {
-        .toc-nav > ul > li {
+        .toc-nav > ul > li:has(> a:not([data-toc-num])) {
           grid-template-columns: minmax(24px, max-content) minmax(0, 1fr);
           column-gap: 12px;
         }
@@ -469,7 +277,7 @@
       }
 
       &:not(:has(.toc-nav > ul > li > ul > li > ul > li)) {
-        .toc-nav > ul > li {
+        .toc-nav > ul > li:has(> a:not([data-toc-num])) {
           grid-template-columns: minmax(28px, max-content) minmax(0, 1fr);
           column-gap: 12px;
         }
@@ -495,42 +303,10 @@
       }
 
       /* 竖排根标题保留下划线：配合 1.45 行距与左侧偏移，避免多列竖排时下划线穿过相邻列字符 */
-      .toc-nav > ul > li > a:hover {
+      .toc-nav > ul > li > a:not([data-toc-num]):hover {
         text-underline-offset: 2px;
         text-underline-position: left;
       }
     }
-  }
-
-  /* TOC 滚动高亮 */
-  .toc-nav a.active {
-    position: relative;
-    padding: 1px 4px;
-    margin: 0 -4px;
-    font-weight: bold;
-    color: var(--text-color);
-    background-color: rgba(128, 128, 128, 0.18);
-  }
-
-  .toc-sidebar .toc-nav a.active::before {
-    content: "◀";
-    position: absolute;
-    left: calc(100% + 5px);
-    top: 50%;
-    transform: translateY(-50%);
-    font-weight: bold;
-    font-style: normal;
-    animation: toc-caret-in 160ms ease-out forwards;
-  }
-}
-
-@keyframes toc-caret-in {
-  from {
-    opacity: 0;
-    transform: translate(4px, -50%);
-  }
-  to {
-    opacity: 1;
-    transform: translate(0, -50%);
   }
 }

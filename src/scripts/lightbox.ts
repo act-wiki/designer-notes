@@ -1,9 +1,37 @@
+const TRANSPARENT_PIXEL =
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
 function isZoomable(img: HTMLImageElement): boolean {
   const src = img.getAttribute('src') || '';
   if (!src) return false;
   if (img.closest('#pro') || img.closest('.git-log-window') || img.closest('a')) return false;
   if (src.includes('img.shields.io') || src.includes('/assets/img/CC.png')) return false;
   return true;
+}
+
+/**
+ * 提取 <picture><source srcset="..."> 中最小尺寸的缩略图 URL，
+ * 供尚未滚入视口（loading="lazy" 未缓存）的图片在放大时先行快速呈现正确底图。
+ */
+function extractSmallestSrcsetUrl(img: HTMLImageElement): string {
+  const picture = img.parentElement?.tagName === 'PICTURE' ? img.parentElement : null;
+  const source = picture?.querySelector('source[srcset]');
+  const srcset = source?.getAttribute('srcset') || img.getAttribute('srcset') || '';
+  if (!srcset) return '';
+  let bestUrl = '';
+  let bestWidth = Infinity;
+  for (const part of srcset.split(',')) {
+    const tokens = part.trim().split(/\s+/);
+    const url = tokens[0];
+    if (!url) continue;
+    const wMatch = tokens[1]?.match(/^(\d+)w$/);
+    const w = wMatch ? Number(wMatch[1]) : Infinity;
+    if (w < bestWidth) {
+      bestWidth = w;
+      bestUrl = url;
+    }
+  }
+  return bestUrl;
 }
 
 export function initLightbox(): void {
@@ -40,6 +68,7 @@ export function initLightbox(): void {
       '</div>' +
     '</div>' +
     '<div class="img-lightbox__stage" data-lb-stage>' +
+      '<span class="img-lightbox__status" data-lb-status aria-live="polite" hidden>~: loading...</span>' +
       '<img class="img-lightbox__img" data-lb-img alt="" />' +
     '</div>';
   document.body.appendChild(overlay);
@@ -51,9 +80,13 @@ export function initLightbox(): void {
   const zoomBtn = overlay.querySelector<HTMLButtonElement>('[data-lb-zoom]')!;
   const closeBtn = overlay.querySelector<HTMLButtonElement>('[data-lb-close]')!;
   const stageEl = overlay.querySelector<HTMLElement>('[data-lb-stage]')!;
+  const statusEl = overlay.querySelector<HTMLElement>('[data-lb-status]')!;
   const imgEl = overlay.querySelector<HTMLImageElement>('[data-lb-img]')!;
 
   let currentIndex = -1;
+  let loadSeq = 0;
+  let prefetchTimer: ReturnType<typeof setTimeout> | undefined;
+  const prefetchedUrls = new Set<string>();
   let lastTrigger: HTMLElement | null = null;
   let isPointerDown = false;
   let didDrag = false;
@@ -61,7 +94,6 @@ export function initLightbox(): void {
   let dragStartY = 0;
   let startScrollLeft = 0;
   let startScrollTop = 0;
-
   let resetDragTimer: ReturnType<typeof setTimeout> | undefined;
 
   const stopDragging = () => {
@@ -91,16 +123,47 @@ export function initLightbox(): void {
     }
   };
 
-  imgEl.addEventListener('load', () => imgEl.classList.remove('is-loading'));
-  imgEl.addEventListener('error', () => imgEl.classList.remove('is-loading'));
   imgEl.addEventListener('dragstart', (e) => e.preventDefault());
+
+  const triggerFadeIn = () => {
+    imgEl.classList.remove('is-entering');
+    void imgEl.offsetWidth;
+    imgEl.classList.add('is-entering');
+  };
+
+  const prefetchAdjacent = (centerIdx: number) => {
+    if (prefetchTimer) clearTimeout(prefetchTimer);
+    prefetchTimer = setTimeout(() => {
+      if (!overlay.classList.contains('is-open')) return;
+      for (const neighborIdx of [centerIdx + 1, centerIdx - 1]) {
+        if (neighborIdx < 0 || neighborIdx >= images.length) continue;
+        const neighbor = images[neighborIdx];
+        const thumbUrl = extractSmallestSrcsetUrl(neighbor);
+        const fullUrl = neighbor.getAttribute('src') || '';
+        for (const url of [thumbUrl, fullUrl]) {
+          if (url && !prefetchedUrls.has(url)) {
+            prefetchedUrls.add(url);
+            const pre = new Image();
+            pre.decoding = 'async';
+            pre.src = url;
+          }
+        }
+      }
+    }, 120);
+  };
 
   const showIndex = (idx: number) => {
     if (idx < 0 || idx >= images.length) return;
     currentIndex = idx;
+    const seq = ++loadSeq;
     const sourceImg = images[idx];
-    // 使用原图 src（而非 srcset 的小尺寸 WebP 缩略图），保证放大清晰
     const fullSrc = sourceImg.getAttribute('src') || sourceImg.currentSrc || '';
+    const hasLoadedPageThumb =
+      sourceImg.complete && sourceImg.naturalWidth > 0 && Boolean(sourceImg.currentSrc);
+    const smallThumbSrc = hasLoadedPageThumb
+      ? sourceImg.currentSrc
+      : extractSmallestSrcsetUrl(sourceImg);
+
     const altText = (sourceImg.getAttribute('alt') || '').trim();
     let fileLabel = (fullSrc.split('/').pop() || '').split('?')[0];
     try {
@@ -108,13 +171,9 @@ export function initLightbox(): void {
     } catch {
       // ignore malformed percent sequence
     }
+    fileLabel = fileLabel.replace(/-[0-9a-f]{64}-\d+\.webp$/i, '');
 
     setZoomed(false);
-    if (imgEl.getAttribute('src') !== fullSrc) {
-      imgEl.classList.add('is-loading');
-      imgEl.src = fullSrc;
-      if (imgEl.complete) imgEl.classList.remove('is-loading');
-    }
     imgEl.alt = altText;
     captionEl.textContent = `~: view ${altText || fileLabel}`;
     counterEl.textContent = images.length > 1 ? `${idx + 1} / ${images.length}` : '';
@@ -124,6 +183,67 @@ export function initLightbox(): void {
     nextBtn.hidden = !multi;
     prevBtn.disabled = idx <= 0;
     nextBtn.disabled = idx >= images.length - 1;
+
+    let fullApplied = false;
+
+    if (hasLoadedPageThumb && smallThumbSrc) {
+      // 页面已缓存该图自己的缩略图：立即切换为该图正确底图并柔和渐显，绝不残留上一张图
+      statusEl.hidden = true;
+      imgEl.classList.remove('is-empty');
+      imgEl.classList.toggle('is-preview', smallThumbSrc !== fullSrc);
+      imgEl.src = smallThumbSrc;
+      triggerFadeIn();
+      if (smallThumbSrc === fullSrc) {
+        fullApplied = true;
+      }
+    } else {
+      // 页面尚未懒加载该图：立即清空上一张图的旧位图残影，展示加载态，随后先出小底图再无缝升级高清原图
+      imgEl.classList.remove('is-entering', 'is-preview');
+      imgEl.classList.add('is-empty');
+      imgEl.src = TRANSPARENT_PIXEL;
+      statusEl.textContent = '~: loading...';
+      statusEl.hidden = false;
+
+      if (smallThumbSrc && smallThumbSrc !== fullSrc) {
+        const thumbLoader = new Image();
+        thumbLoader.decoding = 'async';
+        thumbLoader.onload = () => {
+          if (seq !== loadSeq || fullApplied) return;
+          statusEl.hidden = true;
+          imgEl.classList.remove('is-empty');
+          imgEl.classList.add('is-preview');
+          imgEl.src = smallThumbSrc;
+          triggerFadeIn();
+        };
+        thumbLoader.src = smallThumbSrc;
+      }
+    }
+
+    if (!fullApplied && fullSrc) {
+      const hiRes = new Image();
+      hiRes.decoding = 'async';
+      hiRes.onload = () => {
+        if (seq !== loadSeq) return;
+        const wasEmpty = imgEl.classList.contains('is-empty');
+        fullApplied = true;
+        statusEl.hidden = true;
+        imgEl.classList.remove('is-empty', 'is-preview');
+        imgEl.src = fullSrc;
+        if (wasEmpty) {
+          triggerFadeIn();
+        }
+      };
+      hiRes.onerror = () => {
+        if (seq !== loadSeq) return;
+        if (imgEl.classList.contains('is-empty')) {
+          statusEl.textContent = '~: load failed';
+          statusEl.hidden = false;
+        }
+      };
+      hiRes.src = fullSrc;
+    }
+
+    prefetchAdjacent(idx);
   };
 
   const openLightbox = (idx: number, trigger?: HTMLElement) => {
@@ -139,9 +259,12 @@ export function initLightbox(): void {
 
   const closeLightbox = () => {
     if (!overlay.classList.contains('is-open')) return;
+    loadSeq += 1;
+    if (prefetchTimer) clearTimeout(prefetchTimer);
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden', 'true');
     overlay.inert = true;
+    statusEl.hidden = true;
     setZoomed(false);
     document.body.classList.remove('lightbox-open');
     lastTrigger?.focus();
@@ -204,6 +327,7 @@ export function initLightbox(): void {
       didDrag = false;
       return;
     }
+    if (imgEl.classList.contains('is-empty')) return;
     setZoomed(!overlay.classList.contains('is-zoomed'));
   });
 
@@ -212,7 +336,7 @@ export function initLightbox(): void {
       didDrag = false;
       return;
     }
-    if (e.target === stageEl) closeLightbox();
+    if (e.target === stageEl || e.target === statusEl) closeLightbox();
   });
 
   document.addEventListener('keydown', (e) => {

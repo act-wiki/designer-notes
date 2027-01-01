@@ -32,11 +32,13 @@ npm run images           # 响应式图片管线（Sharp -> WebP）
 - 构建管线插件：`src/lib/`
   - `post-meta.ts`：轻量共享元数据与路由解析（供 `posts.ts` 与 `astro.config.mjs` 复用）。
   - `post-lists.ts`：首页、归档页与侧栏共用的文章分组解析与列表渲染（支持 `YYYY-MM-DD` / `YYYY-MM` 日期格式参数）。
-  - `section-processor.ts`：Rehype 标题编号、`<section class="content-section">` 分节、无 `<h1>` 文档兜底合成、PRO 徽章与内联/侧栏 TOC。
+  - `section-processor.ts`：Rehype 单源标题编号、`<section class="content-section">` 分节、PRO 徽章与内联/侧栏 TOC（忠于原文标题结构，不额外合成 `<h1>`）。
   - `responsive-images.ts`：Rehype 响应式 `<picture>` 注入（读取 `_data/responsive_images.json`）。
   - `git.ts`：GitHub 仓库自动探测与 `git log --follow` 修订历史（自动合并 `_data/legacy_git_log.json` 中的历史记录）。
   - `arb.ts`：`_data/ARB.csv` BOSS 表格渲染（含 HTML 转义与按 `sourceDir` 隔离缓存）。
-  - `markdown.ts`：Markdown（Remark/Rehype + Shiki Monokai 按需语言加载）及历史 Liquid/Kramdown 语法兼容层。
+  - `mermaid.ts`：构建期零 DOM 静态 Mermaid SVG 渲染（兼容历史分号与紧凑边标签语法，零客户端 JS 开销）。
+  - `markdown-compat.ts`：历史 Liquid 标签与 Kramdown 表格/行内语法兼容预处理（含 CommonMark 嵌套代码围栏追踪）。
+  - `markdown.ts`：Markdown（Remark/Rehype + Shiki Monokai 按需语言加载）、首图提取与纯净摘要生成。
 - 静态资源集成：`src/integrations/site-assets.ts`（开发期直出 `assets/` 并与生产共用过滤规则、监听 `_data/` 热刷新；构建期仅拷贝被 `dist/` 实际引用且未被排除的资产，遇缺失或被排除引用直接中断构建，同时复制 `CNAME`）。
 - 生成物不入库：`dist/`、`.astro/`、`node_modules/`、`assets/generated/img/`、`_data/responsive_images.json`。
 

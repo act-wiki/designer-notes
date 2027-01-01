@@ -7,8 +7,7 @@ export interface Props {
   targetUrl: string;
 }
 
-const { title, url, targetUrl } = Astro.props;
-const canonicalUrl = new URL(url, siteConfig.url).toString();
+const { title, url: _url, targetUrl } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang={siteConfig.lang}>
@@ -18,7 +17,6 @@ const canonicalUrl = new URL(url, siteConfig.url).toString();
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="robots" content="noindex, nofollow" />
     <title>{title} | {siteConfig.title}</title>
-    <link rel="canonical" href={canonicalUrl} />
     <meta http-equiv="refresh" content={`0; url=${targetUrl}`} />
     <style is:inline>
       body.redirect-page {

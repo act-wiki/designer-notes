@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { siteConfig } from '../config.ts';
 import { resetArbCache } from '../lib/arb.ts';
+import { clearPostsCaches } from '../lib/posts.ts';
 import { resetResponsiveImagesManifestCache } from '../lib/responsive-images.ts';
 
 const MIME_TYPES: Record<string, string> = {
@@ -37,12 +38,23 @@ const EXCLUDED_EXTENSIONS = new Set([
   '.txt',
 ]);
 const EXCLUDED_DIRS = new Set(['draw.io']);
-const SCAN_EXTENSIONS = new Set(['.html', '.css', '.xml', '.json']);
+// 仅扫描实际承载静态资源引用的 HTML 与 CSS，避免 search.json / feed.xml 纯文本摘要中的示例路径误触发构建中断
+const SCAN_EXTENSIONS = new Set(['.html', '.css']);
 const SITE_ORIGIN = siteConfig.url.replace(/\/+$/, '');
 const ESCAPED_ORIGIN = SITE_ORIGIN.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const IS_WIN = process.platform === 'win32';
 
 function toPosix(filePath: string): string {
   return filePath.split(path.sep).join('/');
+}
+
+function isInsideDir(parentDir: string, candidatePath: string): boolean {
+  const normParent = IS_WIN ? path.resolve(parentDir).toLowerCase() : path.resolve(parentDir);
+  const normCandidate = IS_WIN
+    ? path.resolve(candidatePath).toLowerCase()
+    : path.resolve(candidatePath);
+  const rel = path.relative(normParent, normCandidate);
+  return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel);
 }
 
 function shouldCopyAsset(relativePosix: string): boolean {
@@ -87,7 +99,7 @@ function normalizeAssetRef(rawUrl: string): string | null {
   return decoded;
 }
 
-function extractReferencedAssetsFromContent(content: string, ext: string): Set<string> {
+export function extractReferencedAssetsFromContent(content: string, ext: string): Set<string> {
   const refs = new Set<string>();
   const addRef = (raw: string) => {
     const norm = normalizeAssetRef(raw);
@@ -96,9 +108,9 @@ function extractReferencedAssetsFromContent(content: string, ext: string): Set<s
 
   if (ext === '.html') {
     const stripped = content.replace(/<!--[\s\S]*?-->/g, '');
-    // src / href / content / poster 等属性
+    // src / href / content / poster / data-full-src 等属性
     const attrRe = new RegExp(
-      `(?:src|href|poster|content)=["']((?:${ESCAPED_ORIGIN})?/assets/[^"'?#]+)`,
+      `(?:src|href|poster|content|data-full-src)=["']((?:${ESCAPED_ORIGIN})?/assets/[^"'?#]+)`,
       'gi'
     );
     for (const m of stripped.matchAll(attrRe)) {
@@ -116,10 +128,10 @@ function extractReferencedAssetsFromContent(content: string, ext: string): Set<s
     for (const m of stripped.matchAll(urlRe)) {
       addRef(m[1]);
     }
-  } else {
-    const genericRe = new RegExp(`(?:${ESCAPED_ORIGIN})?/assets/[^"'\\s)<>?#]+`, 'gi');
-    for (const m of content.matchAll(genericRe)) {
-      addRef(m[0]);
+  } else if (ext === '.css') {
+    const urlRe = new RegExp(`url\\(["']?((?:${ESCAPED_ORIGIN})?/assets/[^"')?#]+)`, 'gi');
+    for (const m of content.matchAll(urlRe)) {
+      addRef(m[1]);
     }
   }
 
@@ -154,17 +166,29 @@ export function siteAssets(): AstroIntegration {
   const pagesDir = path.join(rootDir, 'src', 'data', 'pages');
   const dataDir = path.join(rootDir, '_data');
 
+  const hmrTargets = [
+    path.join(rootDir, 'src', 'pages', '[...slug].astro'),
+    path.join(rootDir, 'src', 'pages', 'index.astro'),
+    path.join(rootDir, 'src', 'pages', 'project.astro'),
+    path.join(rootDir, 'src', 'pages', 'Resume.astro'),
+    path.join(rootDir, 'src', 'components', 'Sidebar.astro'),
+    path.join(rootDir, 'src', 'pages', 'feed.xml.ts'),
+    path.join(rootDir, 'src', 'pages', 'search.json.ts'),
+  ];
+
   return {
     name: 'site-assets',
     hooks: {
       'astro:server:setup': ({ server }) => {
         server.watcher.add([postsDir, pagesDir, dataDir]);
         const invalidateAndReload = () => {
-          const slugPagePath = path.join(rootDir, 'src', 'pages', '[...slug].astro');
-          const mods = server.moduleGraph.getModulesByFile(slugPagePath);
-          if (mods) {
-            for (const mod of mods) {
-              server.moduleGraph.invalidateModule(mod);
+          clearPostsCaches(rootDir);
+          for (const target of hmrTargets) {
+            const mods = server.moduleGraph.getModulesByFile(target);
+            if (mods) {
+              for (const mod of mods) {
+                server.moduleGraph.invalidateModule(mod);
+              }
             }
           }
           server.ws.send({ type: 'full-reload' });
@@ -175,15 +199,16 @@ export function siteAssets(): AstroIntegration {
           const lower = resolved.toLowerCase();
           if (
             lower.endsWith('.md') &&
-            (resolved.startsWith(postsDir + path.sep) || resolved.startsWith(pagesDir + path.sep))
+            (isInsideDir(postsDir, resolved) || isInsideDir(pagesDir, resolved))
           ) {
             invalidateAndReload();
             return;
           }
-          if (resolved.startsWith(dataDir + path.sep)) {
-            if (path.basename(resolved) === 'ARB.csv') {
+          if (isInsideDir(dataDir, resolved)) {
+            const baseLower = path.basename(resolved).toLowerCase();
+            if (baseLower === 'arb.csv') {
               resetArbCache(rootDir);
-            } else if (path.basename(resolved) === 'responsive_images.json') {
+            } else if (baseLower === 'responsive_images.json') {
               resetResponsiveImagesManifestCache(rootDir);
             }
             invalidateAndReload();
@@ -210,7 +235,7 @@ export function siteAssets(): AstroIntegration {
           }
 
           const fullPath = path.resolve(assetsDir, relPosix);
-          if (!fullPath.startsWith(assetsDir + path.sep) && fullPath !== assetsDir) {
+          if (!isInsideDir(assetsDir, fullPath)) {
             return next();
           }
 
@@ -260,7 +285,7 @@ export function siteAssets(): AstroIntegration {
             continue;
           }
           const src = path.resolve(assetsDir, relPosix);
-          if (!src.startsWith(assetsDir + path.sep) || !fs.existsSync(src)) {
+          if (!isInsideDir(assetsDir, src) || !fs.existsSync(src)) {
             missingOrBlocked.push(`missing: /assets/${relPosix}`);
             continue;
           }

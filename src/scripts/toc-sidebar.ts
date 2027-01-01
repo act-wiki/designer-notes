@@ -302,6 +302,9 @@ function initTocAutoFit(): ((force?: boolean) => void) | undefined {
   document.fonts?.ready.then(() => {
     scheduleAutoFit(true);
   });
+  document.fonts?.addEventListener?.('loadingdone', () => {
+    scheduleAutoFit(true);
+  });
 
   return scheduleAutoFit;
 }

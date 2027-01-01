@@ -1,7 +1,7 @@
 ---
 import '../styles/main.css';
 import { siteConfig } from '../config.ts';
-import Head from '../components/Head.astro';
+import Head, { type SchemaPageType } from '../components/Head.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -11,6 +11,9 @@ export interface Props {
   description?: string;
   url: string;
   layoutType: 'home' | 'post' | 'page';
+  schemaType?: SchemaPageType;
+  isErrorPage?: boolean;
+  image?: string;
   tocHtml?: string;
   robots?: string;
   publishedDate?: string;
@@ -23,6 +26,9 @@ const {
   description,
   url,
   layoutType,
+  schemaType,
+  isErrorPage = false,
+  image,
   tocHtml = '',
   robots,
   publishedDate,
@@ -33,6 +39,15 @@ const {
 const env = import.meta.env.PROD ? 'production' : 'development';
 const hasSidebar = layoutType !== 'home';
 const showTocSidebar = (layoutType === 'post' || layoutType === 'page') && Boolean(tocHtml.trim());
+const resolvedSchemaType: SchemaPageType =
+  schemaType ??
+  (isErrorPage
+    ? 'none'
+    : layoutType === 'home'
+      ? 'WebSite'
+      : layoutType === 'post'
+        ? 'BlogPosting'
+        : 'WebPage');
 ---
 <!DOCTYPE html>
 <html lang={siteConfig.lang}>
@@ -41,7 +56,10 @@ const showTocSidebar = (layoutType === 'post' || layoutType === 'page') && Boole
     description={description}
     url={url}
     robots={robots}
-    type={layoutType === 'post' ? 'article' : 'website'}
+    type={resolvedSchemaType === 'BlogPosting' ? 'article' : 'website'}
+    schemaType={resolvedSchemaType}
+    isErrorPage={isErrorPage}
+    image={image}
     publishedDate={publishedDate}
     modifiedDate={modifiedDate}
     hasComments={hasComments}

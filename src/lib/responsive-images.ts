@@ -12,12 +12,17 @@ export interface ResponsiveImageEntry {
   src?: string;
   width: number;
   height: number;
+  fullSrc?: string;
   webp: ResponsiveImageVariant[];
 }
 
 export type ResponsiveImagesManifest = Record<string, ResponsiveImageEntry>;
 
-const EXCLUDED_PATHS = new Set(['/assets/img/logo.2.png', '/assets/img/CC.png']);
+export const EXCLUDED_RESPONSIVE_IMAGE_PATHS = new Set([
+  '/assets/img/logo.2.png',
+  '/assets/img/CC.png',
+]);
+
 const manifestCache = new Map<string, ResponsiveImagesManifest>();
 
 export function loadResponsiveImagesManifest(sourceDir = process.cwd()): ResponsiveImagesManifest {
@@ -47,13 +52,6 @@ export function resetResponsiveImagesManifestCache(sourceDir?: string): void {
 
 export interface RehypeResponsiveImagesOptions {
   sourceDir?: string;
-  baseurl?: string;
-}
-
-function stripBaseurl(src: string, baseurl: string): string {
-  if (!baseurl) return src;
-  const escaped = baseurl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return src.replace(new RegExp(`^${escaped}/`), '/');
 }
 
 function safeDecodeURI(value: string): string {
@@ -66,7 +64,6 @@ function safeDecodeURI(value: string): string {
 
 export function rehypeResponsiveImages(options: RehypeResponsiveImagesOptions = {}) {
   const sourceDir = options.sourceDir ?? process.cwd();
-  const baseurl = options.baseurl ?? '';
 
   return (tree: Root) => {
     const manifest = loadResponsiveImagesManifest(sourceDir);
@@ -85,20 +82,26 @@ export function rehypeResponsiveImages(options: RehypeResponsiveImagesOptions = 
       const rawSrc = props.src;
       if (typeof rawSrc !== 'string' || !rawSrc) return;
 
-      const srcPath = stripBaseurl(rawSrc, baseurl);
-      const decodedSrcPath = safeDecodeURI(srcPath);
-      if (EXCLUDED_PATHS.has(srcPath) || EXCLUDED_PATHS.has(decodedSrcPath)) return;
+      const decodedSrcPath = safeDecodeURI(rawSrc);
+      if (
+        EXCLUDED_RESPONSIVE_IMAGE_PATHS.has(rawSrc) ||
+        EXCLUDED_RESPONSIVE_IMAGE_PATHS.has(decodedSrcPath)
+      ) {
+        return;
+      }
 
-      const image = manifest[srcPath] ?? manifest[decodedSrcPath];
+      const image = manifest[rawSrc] ?? manifest[decodedSrcPath];
       if (!image || !Array.isArray(image.webp) || image.webp.length === 0) return;
 
       const srcset = image.webp
-        .map((variant) => `${baseurl}${encodeURI(variant.src)} ${variant.width}w`)
+        .map((variant) => `${encodeURI(variant.src)} ${variant.width}w`)
         .join(', ');
       const sizes =
         typeof props.sizes === 'string' && props.sizes
           ? props.sizes
           : '(max-width: 640px) calc(100vw - 32px), 600px';
+
+      const fullWebp = image.fullSrc || image.webp[image.webp.length - 1].src;
 
       if (props.width == null) props.width = String(image.width);
       if (props.height == null) props.height = String(image.height);
@@ -106,6 +109,9 @@ export function rehypeResponsiveImages(options: RehypeResponsiveImagesOptions = 
       if (props.decoding == null) props.decoding = 'async';
       if (props.fetchpriority == null && props.fetchPriority == null) {
         props.fetchpriority = firstContentImage ? 'high' : 'auto';
+      }
+      if (fullWebp) {
+        props.src = encodeURI(fullWebp);
       }
       firstContentImage = false;
 

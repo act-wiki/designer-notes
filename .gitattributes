@@ -1,7 +1,23 @@
 # https://github.com/github-linguist/linguist
-# docs:
-#   https://github.com/github-linguist/linguist/blob/master/lib/linguist/languages.yml
+* text=auto eol=lf
 
-
-# * linguist-vendored
 *.md linguist-detectable
+
+# Binary assets
+*.png binary
+*.PNG binary
+*.jpg binary
+*.JPG binary
+*.jpeg binary
+*.JPEG binary
+*.gif binary
+*.GIF binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.pptx binary
+*.xmind binary
+*.mp4 binary
+*.webm binary

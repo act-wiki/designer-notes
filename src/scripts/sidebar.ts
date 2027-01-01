@@ -56,8 +56,10 @@ export function initSidebar(): void {
   const placeSidebar = () => {
     setSidebarOpen(false, { skipFocus: true });
     if (narrowMedia.matches) {
-      document.body.append(sidebar, overlay);
-    } else {
+      if (sidebar.parentElement !== document.body) {
+        document.body.append(sidebar, overlay);
+      }
+    } else if (sidebar.parentElement === document.body) {
       anchor.after(sidebar);
       sidebar.after(overlay);
     }
@@ -66,11 +68,18 @@ export function initSidebar(): void {
   narrowMedia.addEventListener('change', placeSidebar);
   placeSidebar();
 
-  // 桌面端自动将当前文章滚入侧栏可视区域
-  const currentItem = sidebar.querySelector<HTMLElement>('.sidebar-group li.current');
-  if (currentItem && currentItem.scrollIntoView && !narrowMedia.matches) {
-    currentItem.scrollIntoView({ block: 'nearest' });
-  }
+  // 记录点击瞬间或离开页面时的侧栏滚动位置，交由 Sidebar.astro 首帧同步恢复，避免异步二次滚动微抖
+  const saveSidebarScroll = () => {
+    if (narrowMedia.matches) return;
+    try {
+      sessionStorage.setItem('dn:sidebar-scroll', String(sidebar.scrollTop));
+    } catch {
+      // ignore storage restrictions
+    }
+  };
+
+  sidebar.addEventListener('pointerdown', saveSidebarScroll, { passive: true });
+  window.addEventListener('pagehide', saveSidebarScroll);
 
   document.querySelectorAll<HTMLElement>('[aria-controls="sidebar"]').forEach((button) => {
     button.addEventListener('click', () => {

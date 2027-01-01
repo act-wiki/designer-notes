@@ -22,7 +22,6 @@
     top: 0;
     height: 100vh;
     background: var(--background-color);
-    animation: sidebar-fade-in 320ms ease-out;
     scrollbar-width: thin;
     scrollbar-color: rgba(128, 128, 128, 0.35) transparent;
 
@@ -66,15 +65,15 @@
         margin: 4px 0;
 
         li {
-          margin: 2px 0;
+          position: relative;
+          display: flex;
+          align-items: center;
+          width: fit-content;
+          margin: 0 0 0 -4px;
+          padding: 1px 4px;
           line-height: 1.4;
 
           &.current {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            padding: 1px 4px;
-            margin-left: -4px;
             font-weight: bold;
             background-color: rgba(128, 128, 128, 0.18);
 
@@ -82,8 +81,11 @@
               content: "◀";
               position: absolute;
               left: calc(100% + 5px);
+              top: 50%;
+              transform: translateY(-50%);
               font-weight: bold;
               font-style: normal;
+              line-height: 1;
             }
           }
 
@@ -111,6 +113,7 @@
 
     .pro-star {
       display: inline-block;
+      flex-shrink: 0;
       font-size: 10px;
       line-height: 1;
       margin-left: 2px;

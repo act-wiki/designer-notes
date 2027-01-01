@@ -26,6 +26,7 @@ export interface RenderedPost extends PostMeta {
   headings: string[];
   excerpt: string;
   searchExcerpt: string;
+  ogImage?: string;
   revisionData: PostRevisionData;
 }
 
@@ -84,7 +85,7 @@ export function getAllPostMetas(sourceDir = process.cwd()): PostMeta[] {
   return posts;
 }
 
-export function getPostMap(sourceDir = process.cwd()): Map<string, PostMeta> {
+function getPostMap(sourceDir = process.cwd()): Map<string, PostMeta> {
   const key = path.resolve(sourceDir);
   if (isDevMode()) {
     const posts = getAllPostMetas(key);
@@ -140,6 +141,13 @@ export function validateAllPostLists(
   return missing;
 }
 
+function resolveOgImage(frontmatter: Record<string, unknown>, firstImage?: string): string | undefined {
+  if (typeof frontmatter.image === 'string' && frontmatter.image.trim()) {
+    return frontmatter.image.trim();
+  }
+  return firstImage;
+}
+
 export async function renderPost(
   meta: PostMeta,
   sourceDir = process.cwd(),
@@ -191,6 +199,7 @@ export async function renderPost(
       headings: rendered.headings,
       excerpt: stripHtmlToExcerpt(rendered.html, 200),
       searchExcerpt: stripHtmlToExcerpt(rendered.html, 600),
+      ogImage: resolveOgImage(freshMeta.frontmatter, rendered.firstImage),
       revisionData,
     };
   })();
@@ -199,14 +208,6 @@ export async function renderPost(
     renderedCache.set(cacheKey, promise);
   }
   return promise;
-}
-
-export async function getAllRenderedPosts(
-  sourceDir = process.cwd(),
-  options: { includeRevisions?: boolean } = {}
-): Promise<RenderedPost[]> {
-  const metas = getAllPostMetas(sourceDir);
-  return Promise.all(metas.map((meta) => renderPost(meta, sourceDir, options)));
 }
 
 export interface RenderedStandalonePage {
@@ -220,6 +221,7 @@ export interface RenderedStandalonePage {
   html: string;
   tocHtml: string;
   headings: string[];
+  ogImage?: string;
   revisionData: PostRevisionData;
 }
 
@@ -265,6 +267,7 @@ export async function renderStandaloneMarkdownFile(
     html: rendered.html,
     tocHtml: rendered.tocHtml,
     headings: rendered.headings,
+    ogImage: resolveOgImage(data, rendered.firstImage),
     revisionData: { revisions: null, summary: null },
   };
 }

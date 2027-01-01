@@ -38,9 +38,9 @@ jobs:
           path: |
             assets/generated/img
             _data/responsive_images.json
-          key: responsive-images-v4-${{ runner.os }}-${{ hashFiles('scripts/generate-responsive-images.mjs', 'package.json', 'package-lock.json') }}-${{ hashFiles('assets/img/**/*') }}
+          key: responsive-images-v5-${{ runner.os }}-${{ hashFiles('scripts/generate-responsive-images.ts', 'package.json', 'package-lock.json') }}-${{ hashFiles('assets/img/**/*') }}
           restore-keys: |
-            responsive-images-v4-${{ runner.os }}-${{ hashFiles('scripts/generate-responsive-images.mjs', 'package.json', 'package-lock.json') }}-
+            responsive-images-v5-${{ runner.os }}-${{ hashFiles('scripts/generate-responsive-images.ts', 'package.json', 'package-lock.json') }}-
 
       - name: 安装依赖
         run: npm ci

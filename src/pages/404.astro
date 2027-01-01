@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="404" url="/404.html" layoutType="home" robots="noindex">
+<BaseLayout title="404" url="/404.html" layoutType="home" robots="noindex" isErrorPage={true}>
   <script is:inline>
     (function () {
       var p = window.location.pathname;

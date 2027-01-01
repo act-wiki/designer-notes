@@ -9,7 +9,8 @@
 @import "./global.css";
 @import "./layout.css";
 @import "./sidebar.css";
-@import "./toc.css";
+@import "./toc-sidebar.css";
+@import "./toc-inline.css";
 @import "./responsive.css";
 @import "./content.css";
 @import "./navigation.css";

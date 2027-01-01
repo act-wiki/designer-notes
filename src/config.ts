@@ -8,7 +8,6 @@ export interface SiteConfig {
   title: string;
   email: string;
   description: string;
-  baseurl: string;
   url: string;
   twitterUsername: string;
   githubUsername: string;
@@ -41,7 +40,6 @@ export const siteConfig: SiteConfig = {
   title: '设计者笔记',
   email: 'jskyzero@outlook.com',
   description: "jskyzero's notes about game designer.",
-  baseurl: '',
   url: 'https://design.jskyzero.com',
   twitterUsername: 'jskyzero',
   githubUsername: 'jskyzero',
